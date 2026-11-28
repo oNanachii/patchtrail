@@ -46,6 +46,10 @@ committed here. No rights to the projects or their test data are transferred.
 | mdurl | Vitaly Puzrin, Alex Kocharin, Taneli Hukkinen and contributors, MIT, `LICENSE` |
 | pyiso8601 | Michael Twomey and contributors, MIT, `LICENSE` |
 | affine | Sean C. Gillies and contributors, BSD-3-Clause, `LICENSE.txt` |
+| durationpy | Ilia Choly and contributors, MIT, `LICENSE` |
+| deepmerge | Yusuke Tsutsumi and contributors, MIT, `LICENSE` |
+| humps | Nick Ficano and contributors, MIT, `LICENSE` |
+| blinker | Jason Kirtland and contributors, MIT, `LICENSE.txt` |
 | more-itertools | Erik Rose and contributors, MIT, `LICENSE` |
 
 The screening manifest also records reviewed exclusions from python-humanize/humanize

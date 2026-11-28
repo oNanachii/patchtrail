@@ -368,6 +368,78 @@
       "omit": [],
       "map": {},
       "strip": ""
+    },
+    "icholy/durationpy": {
+      "license": "MIT",
+      "source": [
+        "durationpy"
+      ],
+      "tests": [
+        "test.py"
+      ],
+      "selectors": [
+        "test.py"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "toumorokoshi/deepmerge": {
+      "license": "MIT",
+      "source": [
+        "deepmerge"
+      ],
+      "tests": [
+        "deepmerge/tests"
+      ],
+      "selectors": [
+        "deepmerge/tests"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "nficano/humps": {
+      "license": "MIT",
+      "source": [
+        "humps"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "pallets-eco/blinker": {
+      "license": "MIT",
+      "source": [
+        "src/blinker"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE.txt"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": "src/"
     }
   },
   "candidates": [
@@ -910,6 +982,158 @@
       "fix_commit": "484ac5fe6408918036bdf200b47a2d2bd207623c",
       "date": "2016-05-14",
       "subject": "Fix rotation matrix and __mul__ op"
+    },
+    {
+      "repository": "icholy/durationpy",
+      "name": "durationpy-c459391704",
+      "base_commit": "0b41a2640898f8d516479179121c8a3aa5cb90ca",
+      "fix_commit": "c4593917049c2b43962c5387d3dc2b23fa311a49",
+      "date": "2026-11-24",
+      "subject": "Fix to_str printing float noise on large durations (#33)"
+    },
+    {
+      "repository": "icholy/durationpy",
+      "name": "durationpy-864bb2b744",
+      "base_commit": "81f9067dd0855b2f8ab76ff7e0bebbb639fc90dd",
+      "fix_commit": "864bb2b7446225e58767fd5dc6b7ed90f4de744e",
+      "date": "2026-11-24",
+      "subject": "Fix to_str using scientific notation for large values (#29)"
+    },
+    {
+      "repository": "icholy/durationpy",
+      "name": "durationpy-81f9067dd0",
+      "base_commit": "af49d1c606780fe642408a8bbe356e8d23ee9381",
+      "fix_commit": "81f9067dd0855b2f8ab76ff7e0bebbb639fc90dd",
+      "date": "2026-11-24",
+      "subject": "Fix to_str losing precision on the seconds component (#28)"
+    },
+    {
+      "repository": "icholy/durationpy",
+      "name": "durationpy-af49d1c606",
+      "base_commit": "0284c1c8e34c7aba2f064f569d3a5c87d5424116",
+      "fix_commit": "af49d1c606780fe642408a8bbe356e8d23ee9381",
+      "date": "2026-11-24",
+      "subject": "Disallow extra characters between duration components (#26)"
+    },
+    {
+      "repository": "icholy/durationpy",
+      "name": "durationpy-8b0a06edbd",
+      "base_commit": "d1dc87be6885bf8d3a6313742b0bcb0203f7297e",
+      "fix_commit": "8b0a06edbd36d0c1951e0982844c326c27c799fd",
+      "date": "2024-07-11",
+      "subject": "Fix Small Duration Formatting (#15)"
+    },
+    {
+      "repository": "icholy/durationpy",
+      "name": "durationpy-861e777404",
+      "base_commit": "f7586533bbe2da2b969301a76766e8fe7a44cd1b",
+      "fix_commit": "861e7774049a5a6d2b19672fe3f4d6c454ab090d",
+      "date": "2020-09-14",
+      "subject": "Fixed conversion for large negative durations."
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-f730bf3c86",
+      "base_commit": "35bc74d91ea9adabd6958a95d5a4a1f7df05ecc3",
+      "fix_commit": "f730bf3c8657b93c76a6ee5793f4875842c1fc29",
+      "date": "2026-11-27",
+      "subject": "Deduplicate equal dictionaries with equality-compatible hash buckets (#49)"
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-35bc74d91e",
+      "base_commit": "24aac28779aafd56d350838e2475675ce928bded",
+      "fix_commit": "35bc74d91ea9adabd6958a95d5a4a1f7df05ecc3",
+      "date": "2026-11-27",
+      "subject": "fix: dedupe identical NaN objects in append_unique, matching set semantics (#54)"
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-24aac28779",
+      "base_commit": "360f7ccbf109a18472aaacaa5444981259c85faf",
+      "fix_commit": "24aac28779aafd56d350838e2475675ce928bded",
+      "date": "2026-11-27",
+      "subject": "fix: make ExtendedSet's set protocol reflect its actual contents (#52)"
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-c6cd3521f6",
+      "base_commit": "6cd8d9d4a03534602caa6a7c413f73c9ccb5380a",
+      "fix_commit": "c6cd3521f62be3afddc7ab69c3c2175d0e5459e7",
+      "date": "2026-10-25",
+      "subject": "fix: handle unhashable tuples in append_unique (#47)"
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-6cd8d9d4a0",
+      "base_commit": "6e75612dfbef7a31d988ef01a3ad728b496281e3",
+      "fix_commit": "6cd8d9d4a03534602caa6a7c413f73c9ccb5380a",
+      "date": "2026-10-03",
+      "subject": "fix: handle mixed dictionary key types in append_unique (#44)"
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-d180db5850",
+      "base_commit": "f4822dec8ce4aec26fa142777ae949f543e341ad",
+      "fix_commit": "d180db58506391428b2adbdb245cd578f61d2eff",
+      "date": "2026-08-16",
+      "subject": "fix: override_if_not_empty should not skip falsy primitives (0, False, 0.0) (#41)"
+    },
+    {
+      "repository": "toumorokoshi/deepmerge",
+      "name": "deepmerge-fb716b6a2f",
+      "base_commit": "db7c653585b3795d7c7e3e4015264867c7533726",
+      "fix_commit": "fb716b6a2f35952995f45de37e562eef8245a80b",
+      "date": "2026-06-21",
+      "subject": "fix: compare by equality, not just hash, in ExtendedSet (#40)"
+    },
+    {
+      "repository": "nficano/humps",
+      "name": "humps-d71bf416de",
+      "base_commit": "0b9a4ef1ca7df3f57e309ca8570282332ff0e2f1",
+      "fix_commit": "d71bf416de81b9d2f6ae16230556f121c6b3c46c",
+      "date": "2021-09-13",
+      "subject": "Update `camelize` to handle single character segments"
+    },
+    {
+      "repository": "nficano/humps",
+      "name": "humps-2a462a7e40",
+      "base_commit": "0b9a4ef1ca7df3f57e309ca8570282332ff0e2f1",
+      "fix_commit": "2a462a7e4021365ad0712b00fc8d8fab4a13cb19",
+      "date": "2021-09-13",
+      "subject": "Adjust regex to properly handle single character segments"
+    },
+    {
+      "repository": "nficano/humps",
+      "name": "humps-fa93c31728",
+      "base_commit": "7835800802ddd5178cba09290914fcc66c35be23",
+      "fix_commit": "fa93c3172841ea048b5b9ce07356ea68ec12983a",
+      "date": "2018-11-26",
+      "subject": "Fix a bug for alphanumeric acronyms"
+    },
+    {
+      "repository": "nficano/humps",
+      "name": "humps-7835800802",
+      "base_commit": "724259dd7b05be9e428b3de0a9efd032fd87b27d",
+      "fix_commit": "7835800802ddd5178cba09290914fcc66c35be23",
+      "date": "2018-11-26",
+      "subject": "Fix a bug for acronyms"
+    },
+    {
+      "repository": "pallets-eco/blinker",
+      "name": "blinker-e27fc051ed",
+      "base_commit": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d",
+      "fix_commit": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "date": "2024-04-28",
+      "subject": "restore identity handling for str and int senders"
+    },
+    {
+      "repository": "python-hyper/uritemplate",
+      "name": "uritemplate-abb1308fa8",
+      "base_commit": "21afcf2c35f21034124a230abebd1157cbee8265",
+      "fix_commit": "abb1308fa8b7c50eb79e9f07ee448a76c7449847",
+      "date": "2019-07-11",
+      "subject": "Correct handling of empty/undef in list values"
     }
   ]
 }
