@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
 from .config import ROOT, Settings, load_local_env, runtime_code_hash
-from .service import RunService, ServiceError, public_run
+from .service import PUBLIC_MODES, RunService, ServiceError
 from .storage import RunNotFound, StoreConflict
 from .workspace import WorkspaceError
 from .web_imports import IMPORT_BODY_LIMIT, WebImportError, WebImportStore
@@ -31,7 +31,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; "
 class CreateRun(BaseModel):
     model_config = ConfigDict(extra="forbid")
     task_id: str = Field(pattern=r"^[a-z0-9-]{3,64}$")
-    mode: Literal["demo", "live"] = "demo"
+    mode: Literal["demo", "live", "curated"] = "demo"
     preflight_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
 
 
@@ -70,8 +70,9 @@ class CommitImport(BaseModel):
 
 
 def create_app(service=None):
-    load_local_env()
     owned = service is None
+    if owned:
+        load_local_env()
     active = service or RunService(Settings())
 
     @asynccontextmanager
@@ -158,7 +159,7 @@ def create_app(service=None):
 
     def access_run(request, row):
         current, _, role, _ = scope(request)
-        if (row["mode"] == "live" or not current.settings.public_demo) and role == "anonymous":
+        if role == "anonymous" and (row["mode"] not in PUBLIC_MODES or not current.settings.public_demo):
             operator(request)
 
     @app.middleware("http")
@@ -290,8 +291,15 @@ def create_app(service=None):
                 "web_import_available": True, "byok_available": True, "session_ttl_seconds": members.ttl,
                 "member_limits": {"active_runs": 2, "total_runs": 20, "snapshots": 5},
                 "web_import_limits": {"max_files": 200, "max_file_bytes": 128 * 1024, "max_source_bytes": 2 * 1024 * 1024, "max_request_bytes": IMPORT_BODY_LIMIT},
-                "demo_mode": "scripted provider; actual container verifier required",
+                "demo_mode": "scripted provider by default; actual container verifier required",
+                "curated_demo": active.curated_availability(),
                 "scope": "public curated demo; operator-only bounded source-file previews and private snapshots; fixed tests; no archives, remote Git or shell"}
+
+    @app.get("/api/demo/stats")
+    def curated_stats():
+        if not active.settings.public_demo:
+            raise ServiceError("public_demo_disabled", "Public demo is disabled", 404)
+        return active.curated_stats()
 
     @app.get("/api/tasks")
     def tasks(request: Request):
@@ -338,15 +346,15 @@ def create_app(service=None):
             operator(request)
         rows = current.store.list_runs()
         if role == "anonymous":
-            rows = [row for row in rows if row["mode"] == "demo"]
-        return {"runs": [public_run(row) for row in rows]}
+            rows = [row for row in rows if row["mode"] in PUBLIC_MODES]
+        return {"runs": [current.present(row, include_usage=False) for row in rows]}
 
     @app.get("/api/runs/{run_id}")
     def run(run_id: str, request: Request):
         current, _, _, _ = scope(request)
         row = current.store.get_run(run_id)
         access_run(request, row)
-        return public_run(row)
+        return current.present(row)
 
     @app.get("/api/runs/{run_id}/events")
     def events(run_id: str, request: Request, after: int = 0):
@@ -361,7 +369,7 @@ def create_app(service=None):
         current, _, _, _ = scope(request)
         row = current.store.get_run(run_id)
         access_run(request, row)
-        return {"run": public_run(row), "events": current.store.events(run_id),
+        return {"run": current.present(row), "events": current.store.events(run_id),
                 "evidence_boundary": "scripted runtime checks and live model outcomes are separate; no claim of general repair accuracy"}
 
     @app.get("/api/runs/{run_id}/patch.diff", response_class=PlainTextResponse)
@@ -391,6 +399,8 @@ def create_app(service=None):
     def create(body: CreateRun, request: Request,
                idempotency_key: str = Header(alias="Idempotency-Key", min_length=8, max_length=128)):
         current, _, role, credential = scope(request)
+        if body.mode == "curated" and (role == "member" or not current.settings.public_demo):
+            raise ServiceError("curated_only", "Use a public built-in task for the sponsored demonstration", 403)
         if body.mode == "live" or body.task_id.startswith("project-") or not current.settings.public_demo:
             operator(request)
         key = (role + ":" + (credential or "")) if role == "member" else request.client.host if request.client else "local"
@@ -404,25 +414,26 @@ def create_app(service=None):
                 if len(queue) >= 6:
                     raise ServiceError("rate_limited", "Please wait before starting another run", 429)
                 queue.append(now)
-        return public_run(current.create(body.task_id, body.mode, idempotency_key, body.preflight_id, credential))
+        return current.present(current.create(body.task_id, body.mode, idempotency_key, body.preflight_id,
+                                              credential, demo_peer=request.client.host if request.client else None))
 
     @app.post("/api/runs/{run_id}/approve")
     def approve(run_id: str, body: ApproveRun, request: Request):
         current, _, _, credential = scope(request)
         access_run(request, current.store.get_run(run_id))
-        return public_run(current.approve(run_id, body.proposal_digest, body.expected_version))
+        return current.present(current.approve(run_id, body.proposal_digest, body.expected_version))
 
     @app.post("/api/runs/{run_id}/cancel")
     def cancel(run_id: str, request: Request):
         current, _, _, credential = scope(request)
         access_run(request, current.store.get_run(run_id))
-        return public_run(current.cancel(run_id))
+        return current.present(current.cancel(run_id))
 
     @app.post("/api/runs/{run_id}/resume")
     def resume(run_id: str, body: ResumeRun, request: Request):
         current, _, _, credential = scope(request)
         access_run(request, current.store.get_run(run_id))
-        return public_run(current.resume(run_id, body.expected_version, credential))
+        return current.present(current.resume(run_id, body.expected_version, credential))
 
     web = ROOT / "web"
     app.mount("/assets", StaticFiles(directory=web), name="assets")

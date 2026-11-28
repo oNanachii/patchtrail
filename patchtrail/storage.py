@@ -121,6 +121,15 @@ class Store:
         finally:
             connection.close()
 
+    @_serialized_operation
+    def curated_states(self):
+        connection = self._connect()
+        try:
+            return [(row[0], row[1]) for row in
+                    connection.execute("SELECT id, state FROM runs WHERE mode = 'curated'")]
+        finally:
+            connection.close()
+
     def _connect(self):
         connection = sqlite3.connect(self.database, timeout=10, isolation_level=None)
         connection.row_factory = sqlite3.Row
