@@ -1,0 +1,4543 @@
+{
+  "schema_version": 1,
+  "kind": "real-bugs-offline-plan",
+  "created_at_utc": "2026-11-28T19:48:14.401438+00:00",
+  "external_model_calls": 0,
+  "environment": {
+    "runtime_sha256": "2be7515ef2f90217c2bdb3fcd01edd0e98a63a839bdb1e1529422e4751fabd1c",
+    "scripts_sha256": {
+      "benchmark_real_bugs.py": "ef8015fb56deb10400d439f6db28d3602be0fb80973f6a269df620d82fe172a7",
+      "benchmark_real_bugs_data.py": "28306f726f793bfbf7d6c3a74c758503479e2c2aa8fd016f4cbb0b72dde7a1dc",
+      "benchmark_quixbugs.py": "8b85442c2e164d14ca8e9ae7e5735ff7fa39dbc4ce00cd3caa5d94ba38955a4f",
+      "benchmark_meter.py": "c70f5d535cb3e44eda96956a2324ea6f86967791fb1433bd30e2a99483f66a45",
+      "check_quixbugs_benchmark.py": "3f735f444da07640b9fdd19dec247ec9f752923cd9ccfe1853b609e8054cf46b"
+    },
+    "candidate_manifest_sha256": "534a9c522bbd56ed8490c8f8449e1c9399df4f9608bbde8b4898900737aa0109",
+    "image": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
+    "container_binary": "podman",
+    "model": "deepseek-flash",
+    "limits": {
+      "max_calls": 8,
+      "max_steps": 12,
+      "max_seconds": 120,
+      "max_input_chars": 64000,
+      "max_output_tokens": 4096
+    }
+  },
+  "estimate_assumptions": {
+    "price_rechecked": "2026-11-28",
+    "peak_yuan_per_million": {
+      "cache_hit": "0.04",
+      "cache_miss": "2",
+      "output": "8"
+    },
+    "baseline_calls": 1,
+    "agent_calls": 4,
+    "agent_context_multiple_of_initial": 2,
+    "output_tokens_per_call": 512,
+    "cache_hit_assumption": 0
+  },
+  "cases": [
+    {
+      "name": "addict-302c8ae249",
+      "repository": "mewwts/addict",
+      "license": "MIT",
+      "base_commit": "a95585e021c56b452fda2f4c2795fe046b7ac0e4",
+      "fix_commit": "302c8ae2496505dc20aebe93b25132d51f89fcbc",
+      "eligible": true,
+      "task_id": "project-3bdd2f70ea0e003008ac83b6e4aa4b6aa7d3ec1bb528d94c291bc630",
+      "title": "addict-302c8ae249",
+      "source_hash": "7b870730cff156a886e73bd29b2b8b7b141179d56fc7b5a3c612a28acde9c94d",
+      "implementation_files": [
+        "addict/__init__.py",
+        "addict/addict.py"
+      ],
+      "test_paths": [
+        "test_addict.py"
+      ],
+      "manifest_sha256": "cff76f2ec510d59b9b9d75aafa28b64e0140ead9d54ed396fcfa1907f73a8b1e",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 46,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "301caee7184c53e69c323110bbcf9bef80bd466ae0b85378297fdc259269d989"
+      },
+      "reference_sha256": {
+        "addict/addict.py": "cd232c1f15869f431429207caf284c9d7dd79d524c15e6724eb92326020ffec2"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "af6b035a2a66605e03aaa79012e237ea830f56d05e7d881e4f299dca68d0accd",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 46,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8ee88c1888043638511a5047ae44e4e81aadafe669d7f1d38094dba2c3c59cde"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 9333,
+        "agent_initial_chars": 10156,
+        "largest_editable_bytes": 3552,
+        "estimated_input_tokens": 26294,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.073068,
+        "baseline_reservation_yuan": 0.059626
+      }
+    },
+    {
+      "name": "addict-3591a7f2c2",
+      "repository": "mewwts/addict",
+      "license": "MIT",
+      "base_commit": "1a9b80b2b3604d75ada305c3c0bb9a9de6a643b1",
+      "fix_commit": "3591a7f2c2fe4cd3f97bf457457cb830210cc8f5",
+      "eligible": false,
+      "task_id": "project-4d86a83f30d0df5938a36799ef0c80498095ae96fe2b28320c3d3290",
+      "title": "addict-3591a7f2c2",
+      "source_hash": "18e64fde05e39ab52fa110bf7b5382fce562bca9be3a9e4fbb8feb6899303587",
+      "implementation_files": [
+        "addict/__init__.py",
+        "addict/addict.py"
+      ],
+      "test_paths": [
+        "test_addict.py"
+      ],
+      "manifest_sha256": "dab1bc9c217fd82f966430b4d46d369a83515f712573dee1e553cd28903c2453",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 104,
+        "failed": 7,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a54d3e223af18e054ef993a5efc6ab487f742a8802bf8e9f0fe807a9a5a51979"
+      },
+      "reference_sha256": {
+        "addict/addict.py": "9f8f3328cf2e152a74790c3733fb2eb513df6af9ee5783a2f901585a273ff966"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "a08da762d375605e79326db0380d4780fcdc5cfb829ee5a74b9185c539627cf2",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 104,
+        "failed": 4,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "84681bd81579f812ed7b017b23fc2361cfa086bfe9f16bab12726e68226db11e"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "addict-67454531bc",
+      "repository": "mewwts/addict",
+      "license": "MIT",
+      "base_commit": "2540b0ed240643b2fc28e0d9045f8248e97c08e9",
+      "fix_commit": "67454531bc95ee9e8fc1f8afec4844ffd04723a5",
+      "eligible": false,
+      "task_id": "project-74ce07915e953a97aa9d3bdb4374253a3398a1de3c866bde6fcfb4d5",
+      "title": "addict-67454531bc",
+      "source_hash": "62423ac148bd764b22773bef19a5fa542fbc917e2e010a8294ceafd5c358ba8b",
+      "implementation_files": [
+        "addict/__init__.py",
+        "addict/addict.py"
+      ],
+      "test_paths": [
+        "test_addict.py"
+      ],
+      "manifest_sha256": "b1843d18d5e812b3497503912da22a2c042ff91ff41fa3db8f95df032517d83b",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 48,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "5dde0399661335ebbf64d26be434efaa109ee0b07143f7867799f1b48f78a9ac"
+      },
+      "reference_sha256": {
+        "addict/addict.py": "90354b840d0c8b921b29eb6c7e890f2d0179060b014c29deabfb265e88798aaf"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "f24989d599a032deb49341a503372cc1937bb9f4b6c3d146bae4774141006b3d",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 48,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "431e278b1015fee0238540cbedb1d8a6fa880f268692686a077b516dad44bd09"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "addict-aef31926d5",
+      "repository": "mewwts/addict",
+      "license": "MIT",
+      "base_commit": "4ee052dc82c3a9fe3ee71d4e5d6a5ab9e97ffefd",
+      "fix_commit": "aef31926d56cb76447263c57419bed5538fa012d",
+      "eligible": true,
+      "task_id": "project-d113569e4a4d014d6ab13a01ba62dd36403923ff28e6a56868880931",
+      "title": "addict-aef31926d5",
+      "source_hash": "63795470992f1cf934126a23d3be9e8485d31179ac61b0439feb1c30f9754eae",
+      "implementation_files": [
+        "addict/__init__.py",
+        "addict/addict.py"
+      ],
+      "test_paths": [
+        "test_addict.py"
+      ],
+      "manifest_sha256": "f46aa88181ffafdd620492bf0e101d453397dcca3a48b05d27e5dc8fb48503e4",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 67,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "b563313bc1ce4d41d98014327504a09e1373900dc3277b97018f4fad4dc0e1ba"
+      },
+      "reference_sha256": {
+        "addict/addict.py": "d438af2275826015d68d9e255747ccaf48ea429ee415e4513ff3fe9bd30dd2af"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "7910df0bebb6834111c42dfc5e12cb5cb4bf3b54478e37b71a037e39daf1208f",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 67,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "749d93d0d18bca9b5216f3483a5aa62a8c7f5b181e08c09831790e45a2490409"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 16088,
+        "agent_initial_chars": 13717,
+        "largest_editable_bytes": 8037,
+        "estimated_input_tokens": 35102,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.090684,
+        "baseline_reservation_yuan": 0.073136
+      }
+    },
+    {
+      "name": "affine-3d1a493ae0",
+      "repository": "sgillies/affine",
+      "license": "BSD-3-Clause",
+      "base_commit": "cd08004f9de7c19e04c1206f0f0a051850cc5e71",
+      "fix_commit": "3d1a493ae070ec88c92bfc919e580fe25e65ac6f",
+      "eligible": true,
+      "task_id": "project-e23951dc1a6c4cb70735d4bdaae2ca606906b1a1c04ef9fd88d87e2a",
+      "title": "affine-3d1a493ae0",
+      "source_hash": "2137725fca01420cfcd509736b658caf037b4ee099f386b2c21d09c312b5852f",
+      "implementation_files": [
+        "affine/__init__.py"
+      ],
+      "test_paths": [
+        "affine/tests"
+      ],
+      "manifest_sha256": "c2ee0e620250f42eb40a99b57783e3e8fdae56ce3102cbb6cc9082d3a2d86d1e",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 62,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "3fce4e73169d857910983c763b242153d9f044fdc377c1586c706e70a1ca984c"
+      },
+      "reference_sha256": {
+        "affine/__init__.py": "776331812eb815d562d4500c4010092d59a6377e8a66b660efde9a904a5e67eb"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "afb479dc55b0e65e0f5e18384ef44d1587ca08e3e392e8497154a4ad92ad8400",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 62,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "be9d178389d8b4fd56370b3c0f6da3691093812d6e9ab79defbebbeb138f5a96"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 28500,
+        "agent_initial_chars": 14764,
+        "largest_editable_bytes": 19254,
+        "estimated_input_tokens": 40301,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.101082,
+        "baseline_reservation_yuan": 0.09796
+      }
+    },
+    {
+      "name": "affine-484ac5fe64",
+      "repository": "sgillies/affine",
+      "license": "BSD-3-Clause",
+      "base_commit": "0cd1cf269879c561697f37cc9ac00a5276828c98",
+      "fix_commit": "484ac5fe6408918036bdf200b47a2d2bd207623c",
+      "eligible": false,
+      "task_id": "project-4032aa45a01bdc81823d90ac0accf953b1ddd5be6646ff83c8cecd2e",
+      "title": "affine-484ac5fe64",
+      "source_hash": "49dcb7ff42a62077c150d0973d93c56bcfc19524ff02af333c0ed4fa6b0f40b0",
+      "implementation_files": [
+        "affine/__init__.py"
+      ],
+      "test_paths": [
+        "affine/tests"
+      ],
+      "manifest_sha256": "dab84614ff563ea2a57af6454f000dc2b403aca94c2206756f1aa3d4f5bbff0a",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "1f3d72606337257145913134156326e51777d0fbc00e4fcbabc7cfa87196cb54"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "affine-cc71282906",
+      "repository": "sgillies/affine",
+      "license": "BSD-3-Clause",
+      "base_commit": "78c20a0cfbb5ece3dfadc1a5550465936a4fa731",
+      "fix_commit": "cc71282906f442fa8c203e44c185c68d798406ce",
+      "eligible": false,
+      "task_id": "project-898f29486cbf881d13e09ad3f132c16f6e9a5097f3c622f5beea197b",
+      "title": "affine-cc71282906",
+      "source_hash": "62440bcfaf9b8db6763e0815068614ad300622efb236bd00a9e0c4caefb908fd",
+      "implementation_files": [
+        "affine/__init__.py"
+      ],
+      "test_paths": [
+        "affine/tests"
+      ],
+      "manifest_sha256": "dbfb26051db1f32ab71b9d10b94260a4c18a0fdf55f75a226442d98ddeec48a3",
+      "before": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 65,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d5767f9bd1b903809ef37ea068b3806e189b3b2842b2d432a09d6217bf5e53f1"
+      },
+      "reason": "preflight_already_passed"
+    },
+    {
+      "name": "blinker-e27fc051ed",
+      "repository": "pallets-eco/blinker",
+      "license": "MIT",
+      "base_commit": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d",
+      "fix_commit": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "eligible": false,
+      "task_id": "project-10984f96aafd1c37fb9996b48888a2b8a8b8ee89298bdab7a6dda20c",
+      "title": "blinker-e27fc051ed",
+      "source_hash": "9e5fe06e482833bc7125ce6891de9856131381a06abec816fdd87578d1cbacee",
+      "implementation_files": [
+        "blinker/__init__.py",
+        "blinker/_utilities.py",
+        "blinker/base.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "3e2d1bf0cf822789e14e445a561ed5a42ca0fa9050f7dcc0cefe057ffef61f16",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 25,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "0eb8bc4f9ea6c1a8ac77a0988c5e26c98b6ac136002937f9ba5e4d9cdc23933b"
+      },
+      "reference_sha256": {
+        "blinker/_utilities.py": "8a5e0f0761bddcac114097558637d1087dfb12ce9b7ccd8b602fc337679b5225"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "3875181f7a3e736d70aa8c0a2fd8b3b359acbc64827d6f5b68eb59e742ec2920",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 25,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "c1113e65989ac33c6deb183611c4f92b7789d88cdb5048b9d1bbb2667dcfb686"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "bracex-159987a134",
+      "repository": "facelessuser/bracex",
+      "license": "MIT",
+      "base_commit": "bd859965534a87fdf5006e82b5cc025b0ebed2a6",
+      "fix_commit": "159987a1340e63ac6a86f296c35fda6306b99772",
+      "eligible": true,
+      "task_id": "project-4f032b67e2bc79102cdb611bd89fa1699b3e61c3aa36866627d75e21",
+      "title": "bracex-159987a134",
+      "source_hash": "8feb4ccf97637900ea5bd55a646da2a1ed319cffba7c73d5affb6f9897d0476b",
+      "implementation_files": [
+        "bracex/__init__.py",
+        "bracex/__main__.py",
+        "bracex/__meta__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "efbd7e2207cf1b380c3067013b917b9497de9a984c47d6f7ed1e0fd4518b0e45",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 296,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "45ed55b5c257da51f80a605a7eced2953204a88b805dc716d02285081cb26b34"
+      },
+      "reference_sha256": {
+        "bracex/__init__.py": "9df1d8189821acdc75e5cff1613ef2a9458029902def6faf401cfd34f2464790"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "e7b5636401193bcee4043a591cae499a2a1c316cf2d944e3280aa5bfd74522ad",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 296,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d1c65a7f332df698772813f39f3ab1d17a28a9c37fa1b96ad12447a6c7325c95"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 57119,
+        "agent_initial_chars": 57956,
+        "largest_editable_bytes": 17657,
+        "estimated_input_tokens": 133840,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.28816,
+        "baseline_reservation_yuan": 0.155198
+      }
+    },
+    {
+      "name": "bracex-974b595d7f",
+      "repository": "facelessuser/bracex",
+      "license": "MIT",
+      "base_commit": "b6f48f6293c55c66ce478ea8f2d9df4b15f9ff20",
+      "fix_commit": "974b595d7f48223a8f153c4f2e271a841fb0fa95",
+      "eligible": false,
+      "task_id": "project-245c7ffba3a5017460ba51a2d6470e8956a515879d180a9fa6c8a6bc",
+      "title": "bracex-974b595d7f",
+      "source_hash": "6bf742974fabd0a2181ad457d06b5b08426647d0d1bba057284c233739d943ab",
+      "implementation_files": [
+        "bracex/__init__.py",
+        "bracex/__main__.py",
+        "bracex/__meta__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "905ec9f025bc07d5c8b9dc8b4012f5e1102aff8bbc2668ea1c294c91cd8c5963",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 337,
+        "failed": 4,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "fa69335ac54ebbd7f77ed25afcff012a292489bb422b55ece2d0bbe90cc1be6e"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "bracex-98575daaf1",
+      "repository": "facelessuser/bracex",
+      "license": "MIT",
+      "base_commit": "6bfc03f4ee5d0506d8fe86e7010cc45520f4242c",
+      "fix_commit": "98575daaf1ef9234b1338435d2744bc07aa432e9",
+      "eligible": false,
+      "task_id": "project-8951c0e6e7ad5b9bd58ea83ab114afad1f7b5a85429649b02740b8d7",
+      "title": "bracex-98575daaf1",
+      "source_hash": "6304259fd5161503643181cdb389f39e8746725e3c03b7f3809c38bfa2a5625b",
+      "implementation_files": [
+        "bracex/__init__.py",
+        "bracex/__main__.py",
+        "bracex/__meta__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "4ab8612a604f23a0ab320292c1a4b0e1d5ef512d76a1a881493aa8fb351fa719",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 417,
+        "failed": 9,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "6da2804ded9cd3f15c9decc2be75a1912d3b4950ae7946ce7c7d49002cc6142b"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "bracex-b6f48f6293",
+      "repository": "facelessuser/bracex",
+      "license": "MIT",
+      "base_commit": "25d6d2c6391cdf9e7bc482f04c1cfbc70e6bcbfe",
+      "fix_commit": "b6f48f6293c55c66ce478ea8f2d9df4b15f9ff20",
+      "eligible": false,
+      "task_id": "project-0bf92e677b091358a162e855bc7d723f02e52241dcb26a99cf1673bc",
+      "title": "bracex-b6f48f6293",
+      "source_hash": "8de7174fe7435ccb0543eb7bd882302f814f6c2f70885340ec490b8a1889aa90",
+      "implementation_files": [
+        "bracex/__init__.py",
+        "bracex/__main__.py",
+        "bracex/__meta__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "26ab9eef70715a7ced82042cbd642a00e222e4ccd01265915afad3609e3229e0",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 331,
+        "failed": 7,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "f01fe36bdc0feb83895eade21c7e95fc4639bd81ee46722c8d8e49fbee85bdc6"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "bracex-dccf7a5b1c",
+      "repository": "facelessuser/bracex",
+      "license": "MIT",
+      "base_commit": "974b595d7f48223a8f153c4f2e271a841fb0fa95",
+      "fix_commit": "dccf7a5b1cddba8b7d5a7f3af01e89d0f7e7e37b",
+      "eligible": false,
+      "task_id": "project-7f58b9280a0687cb18b671b3a41dcb6a54a87bb635897b47a015cd3f",
+      "title": "bracex-dccf7a5b1c",
+      "source_hash": "d66875013ec94de4934256f612116fe7d4fb42b74a394169366f12f52f6fcdb1",
+      "implementation_files": [
+        "bracex/__init__.py",
+        "bracex/__main__.py",
+        "bracex/__meta__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "aa4a5437ef198e57668362b116e867045d09eedcb19ddc508ce7d3c22202cee5",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 360,
+        "failed": 23,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "1945708af9c2d9f339b0cea119bae53a651f88831db894ed7575542d01cca000"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "cachetools-01eba78f12",
+      "repository": "tkem/cachetools",
+      "license": "MIT",
+      "base_commit": "a14178f0cd3d03db5604e1518e0954cf4bd04645",
+      "fix_commit": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "eligible": false,
+      "task_id": "project-fa21a64e909a473e930d96ee2afa0c026a8fdd0e5a52525f8f064277",
+      "title": "cachetools-01eba78f12",
+      "source_hash": "0d0dc9de26df63c9e6e162c576466cbae2d8162ba176e71eaba70629c8240b68",
+      "implementation_files": [
+        "cachetools/__init__.py",
+        "cachetools/_cached.py",
+        "cachetools/_cachedmethod.py",
+        "cachetools/_decorator.py",
+        "cachetools/_descriptor.py",
+        "cachetools/func.py",
+        "cachetools/keys.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "bbd8efe809ee1579ba90350176a15203e10b111f2ae93f514c503742021aee06",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": -9,
+        "tests": 0,
+        "failed": null,
+        "skipped": null,
+        "runner": "podman",
+        "timed_out": true,
+        "truncated": false,
+        "output_sha256": "3836e39c67a4eb8688671e7638f58ba73fb5ac3e02227a5a9d83c3c16111e336"
+      },
+      "reason": "preflight_timed_out"
+    },
+    {
+      "name": "cachetools-163d67d7b1",
+      "repository": "tkem/cachetools",
+      "license": "MIT",
+      "base_commit": "56e0fd5c73ecc8a203618290238431b2f4e79570",
+      "fix_commit": "163d67d7b16287fb30a2986fd35898092a4d475c",
+      "eligible": false,
+      "task_id": "project-d44813ec55bc2f4583a12474a5d6bc61020266b19c45f4c9220d0c46",
+      "title": "cachetools-163d67d7b1",
+      "source_hash": "0b64732c2405226bced48b600b71b5c66b306a1faf08ea1b31f93af292599e6b",
+      "implementation_files": [
+        "cachetools/__init__.py",
+        "cachetools/_cached.py",
+        "cachetools/_cachedmethod.py",
+        "cachetools/_decorator.py",
+        "cachetools/_descriptor.py",
+        "cachetools/func.py",
+        "cachetools/keys.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "c8e6d37c65ef6198de2848247bc1520a8761609c0b0a73717e3e4e4711c7d43f",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 464,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "dc7f0cced7738ca4b2b5f4c720b03df4a3d587fa5bbe0537b9b8333c65ff79b9"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "cachetools-5af4208d6c",
+      "repository": "tkem/cachetools",
+      "license": "MIT",
+      "base_commit": "498bd83c1938d9dd5d9aaf4dab3043fb15fb1e42",
+      "fix_commit": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "eligible": false,
+      "task_id": "project-44c293b9f04202142245e63b54fb0f6ee0918f19200be4f08135fe10",
+      "title": "cachetools-5af4208d6c",
+      "source_hash": "9f516740fc85f0d15402d691d2aff7a16a2b353054fa0cd99bb615e773caaa99",
+      "implementation_files": [
+        "cachetools/__init__.py",
+        "cachetools/_cached.py",
+        "cachetools/_cachedmethod.py",
+        "cachetools/_decorator.py",
+        "cachetools/_descriptor.py",
+        "cachetools/func.py",
+        "cachetools/keys.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "c86172dde1e8c6a26e318397b5b72ffe5311b379037883679d23c49ac82a6ec0",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": -9,
+        "tests": 0,
+        "failed": null,
+        "skipped": null,
+        "runner": "podman",
+        "timed_out": true,
+        "truncated": false,
+        "output_sha256": "6998bdd6c6ca40d28df2b59884bd9b541b6b1bbf1b482636c5732df134d06b76"
+      },
+      "reason": "preflight_timed_out"
+    },
+    {
+      "name": "cachetools-a14178f0cd",
+      "repository": "tkem/cachetools",
+      "license": "MIT",
+      "base_commit": "115d06c7eba238efce3aabb878354aab23a8cecd",
+      "fix_commit": "a14178f0cd3d03db5604e1518e0954cf4bd04645",
+      "eligible": false,
+      "task_id": "project-cc1354c8cde18dd5787d981ea3d8dbdef62a075e2c5cdfb805f7059f",
+      "title": "cachetools-a14178f0cd",
+      "source_hash": "52fe62111498c210fbc4f656517f422dab209bfc676138e8f3711e34b944502e",
+      "implementation_files": [
+        "cachetools/__init__.py",
+        "cachetools/_cached.py",
+        "cachetools/_cachedmethod.py",
+        "cachetools/_decorator.py",
+        "cachetools/_descriptor.py",
+        "cachetools/func.py",
+        "cachetools/keys.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "bd84d12fbecbd1116e4b025b876812f7b91da7a09466dc82cc1ea22664b09afe",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": -9,
+        "tests": 0,
+        "failed": null,
+        "skipped": null,
+        "runner": "podman",
+        "timed_out": true,
+        "truncated": false,
+        "output_sha256": "664643cc18c57530e7fa43ec51eb2a36038640624f470698e64c07e4dfaaaf83"
+      },
+      "reason": "preflight_timed_out"
+    },
+    {
+      "name": "cachetools-e142483178",
+      "repository": "tkem/cachetools",
+      "license": "MIT",
+      "base_commit": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "fix_commit": "e142483178d6bfe522b54ec4b1ed59c7c48adf68",
+      "eligible": false,
+      "task_id": "project-c586984fb4d2170908f203630b27a35967a9f6e83ef733e692014cb2",
+      "title": "cachetools-e142483178",
+      "source_hash": "85d9e5ef2e5cc1d9b8130b629f7ffbce33a06cc28bb371b3c1c5522b97825c4b",
+      "implementation_files": [
+        "cachetools/__init__.py",
+        "cachetools/_cached.py",
+        "cachetools/_cachedmethod.py",
+        "cachetools/_decorator.py",
+        "cachetools/_descriptor.py",
+        "cachetools/func.py",
+        "cachetools/keys.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "ea924203ee5a747d7e9c7d44ed9416359113cbc2f7a8396fe553c9d9b3f17bf3",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": -9,
+        "tests": 0,
+        "failed": null,
+        "skipped": null,
+        "runner": "podman",
+        "timed_out": true,
+        "truncated": false,
+        "output_sha256": "1167b0db8708354d0d9b39567360c9803f63ac9c9e14613b1813c1b76ba3ce99"
+      },
+      "reason": "preflight_timed_out"
+    },
+    {
+      "name": "colorama-1244a00ae1",
+      "repository": "tartley/colorama",
+      "license": "BSD-3-Clause",
+      "base_commit": "27a3833f8e5e929b2c41ba4681a579f11c19367b",
+      "fix_commit": "1244a00ae1accfeca3b4b1a85a3b718a920dd6bd",
+      "eligible": false,
+      "task_id": "project-cabec058045cd5f597501569ff29342ed86141aeb847271c476b5398",
+      "title": "colorama-1244a00ae1",
+      "source_hash": "aa5d76d49b1e41c97dff69ee06fd43769971a6727ff68eb144c8052d483588be",
+      "implementation_files": [
+        "colorama/__init__.py",
+        "colorama/ansi.py",
+        "colorama/ansitowin32.py",
+        "colorama/initialise.py",
+        "colorama/win32.py",
+        "colorama/winterm.py"
+      ],
+      "test_paths": [
+        "colorama/tests"
+      ],
+      "manifest_sha256": "48c07f84f17b29a22e61c4a30f55bdb50620c12337773b10b7f779f959cb10bb",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "7fc9e889052e212ade513b72d80eb94f888f480cc72015d2e4a156d6ebb3aa45"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "colorama-44dc8af9bc",
+      "repository": "tartley/colorama",
+      "license": "BSD-3-Clause",
+      "base_commit": "c6f31017ebcbcb247c30f7f53096a3df067bd7a0",
+      "fix_commit": "44dc8af9bc8111b70dd046a822bb26c851ba3687",
+      "eligible": false,
+      "task_id": "project-ed3045344b79fb671a18988db764dca190288fd7d0fefc0ff12aed45",
+      "title": "colorama-44dc8af9bc",
+      "source_hash": "3fc91bc3baea221966bdfb38fdd9357da6213785d96d9c3923d7898d633d0d3a",
+      "implementation_files": [
+        "colorama/__init__.py",
+        "colorama/ansi.py",
+        "colorama/ansitowin32.py",
+        "colorama/initialise.py",
+        "colorama/win32.py",
+        "colorama/winterm.py"
+      ],
+      "test_paths": [
+        "colorama/tests"
+      ],
+      "manifest_sha256": "f330027e208bc42ac7afbbd13ce2d9b299b78e126f5e1c8a63b33a39b7a448a1",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "be3bab9d24e8cab6ea6956f3a8e2dde76489899813744ce0d9b1847f4bdddd71"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "colorama-bfa8c22e8f",
+      "repository": "tartley/colorama",
+      "license": "BSD-3-Clause",
+      "base_commit": "c784d79ef81e1ef6eab22b6f63fb94cfa65a2604",
+      "fix_commit": "bfa8c22e8f9b51ad3428c165087540cea5d44a1f",
+      "eligible": false,
+      "task_id": "project-296bc9e4eb8b0808ceb687e60c5032581c5e304439ab1c4c43f22737",
+      "title": "colorama-bfa8c22e8f",
+      "source_hash": "b2c4cc524e5551c564e43765e940496ee446eb8779be8ffb11321d2d35bc08a3",
+      "implementation_files": [
+        "colorama/__init__.py",
+        "colorama/ansi.py",
+        "colorama/ansitowin32.py",
+        "colorama/initialise.py",
+        "colorama/win32.py",
+        "colorama/winterm.py"
+      ],
+      "test_paths": [
+        "colorama/tests"
+      ],
+      "manifest_sha256": "1319ab2c3f1a164c622ea0751dca45ca7c9313d812a38983598c915509e42e2f",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "04c8f32a744a5839502519a91506992883a2387fe39d18ede21856dba06a5dc0"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "dacite-02ee99348d",
+      "repository": "konradhalas/dacite",
+      "license": "MIT",
+      "base_commit": "c076b8c3b3de3631f28db01f3ae41e4d69aa6c50",
+      "fix_commit": "02ee99348d4c8354fa309b8d1f3525dafda592e6",
+      "eligible": false,
+      "task_id": "project-7911fe7300f76fd0c30d3fa7c83a68d3b9480370eeb8a392f281241c",
+      "title": "dacite-02ee99348d",
+      "source_hash": "1ba3858bba1f13d630b69417dce25da3a9be80389c3b7a7af0b41a5713d8ca95",
+      "implementation_files": [
+        "dacite/__init__.py",
+        "dacite/cache.py",
+        "dacite/config.py",
+        "dacite/core.py",
+        "dacite/data.py",
+        "dacite/dataclasses.py",
+        "dacite/exceptions.py",
+        "dacite/frozen_dict.py",
+        "dacite/types.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "bef5e1ba7b196dd2381ba99b1afbfa703fcd16abee892c2cc91d90dd673a43d3",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 180,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "70de2f6b05c8d7f3601c9dddea65ef100d5f2158b5c70449d78fca6c8e8b8c80"
+      },
+      "reason": "preflight_unconfirmed"
+    },
+    {
+      "name": "dacite-202b176b7c",
+      "repository": "konradhalas/dacite",
+      "license": "MIT",
+      "base_commit": "9898ccbb783e7e6a35ae165e7deb9fa84edfe21c",
+      "fix_commit": "202b176b7cfc4dea849b99b42847775ffa41f6f8",
+      "eligible": false,
+      "task_id": "project-a20c1f158229c218e041e76ee68102c56d3823e830956f82928f1955",
+      "title": "dacite-202b176b7c",
+      "source_hash": "741fbd667f93d4e3fde77b3d63dc30f3b1fbcd91f04ed8b6f60bd75d76f26043",
+      "implementation_files": [
+        "dacite/__init__.py",
+        "dacite/cache.py",
+        "dacite/config.py",
+        "dacite/core.py",
+        "dacite/data.py",
+        "dacite/dataclasses.py",
+        "dacite/exceptions.py",
+        "dacite/frozen_dict.py",
+        "dacite/generics.py",
+        "dacite/types.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "08b8e66c6f93e17ef6b9c20a22dc357b43031130908f7dbbc72d43880bfcbac2",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 196,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "f0f2f072a65951eedf677301433ad5fb010796b32da70c1bed60a78c60c55cc9"
+      },
+      "reason": "preflight_unconfirmed"
+    },
+    {
+      "name": "dacite-3e122e9b45",
+      "repository": "konradhalas/dacite",
+      "license": "MIT",
+      "base_commit": "a440f2f0419d13f0fd0eb0f19f761984e455c4ba",
+      "fix_commit": "3e122e9b45f797ed99be7501518cdfc82bbd8178",
+      "eligible": true,
+      "task_id": "project-7cd6d62f96eb67b57f6f91b7074b5f4c7324ec71798f42ec768c2251",
+      "title": "dacite-3e122e9b45",
+      "source_hash": "1869e14f96ef9fa8bbd16c8a1be219ff837643e1224f2351e9dd215b3cd70c28",
+      "implementation_files": [
+        "dacite/__init__.py",
+        "dacite/config.py",
+        "dacite/core.py",
+        "dacite/data.py",
+        "dacite/dataclasses.py",
+        "dacite/exceptions.py",
+        "dacite/types.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "f223808138c39dd1cc78f8225880b14224db688aef0870cd05db57333b3d3f50",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 197,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "17eb9731ab22c624b6c1b0735f1676ee9c1438dea3a5fc87fe9fb067316584d9"
+      },
+      "reference_sha256": {
+        "dacite/types.py": "a886e09eedd95f4fb51b8d1f88c80f1d278c3ab2b58b6ee3522b1accebcc4375"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "5d82dade276a3af7cb5e9b735f8146d1731b7d08d7aa555c7686925141b21a05",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 197,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "68e656fc29874eabe8178b96dabaf7ea8218805d9e0c6bd380bdde3b17eeff4a"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 38111,
+        "agent_initial_chars": 42383,
+        "largest_editable_bytes": 6503,
+        "estimated_input_tokens": 97936,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.216352,
+        "baseline_reservation_yuan": 0.117182
+      }
+    },
+    {
+      "name": "dacite-45c2993c70",
+      "repository": "konradhalas/dacite",
+      "license": "MIT",
+      "base_commit": "10a9ec40fc5874ae434aa68b975d1b1bf667a42f",
+      "fix_commit": "45c2993c7075ae69659b956f89404ed5ee9ef118",
+      "eligible": false,
+      "task_id": "project-e3155e08a566219faeaf25ca78d104fec12dd769219836bb4b643f59",
+      "title": "dacite-45c2993c70",
+      "source_hash": "07ad9d555ae31d87f34f73800aa8567eb9371e1cfda1d12126e25517b625bd76",
+      "implementation_files": [
+        "dacite/__init__.py",
+        "dacite/cache.py",
+        "dacite/config.py",
+        "dacite/core.py",
+        "dacite/data.py",
+        "dacite/dataclasses.py",
+        "dacite/exceptions.py",
+        "dacite/frozen_dict.py",
+        "dacite/types.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "b34eab5bf942a17de9ef4201901f283f38c0fc239e4a1d624f60241ae08b3f70",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 181,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "4b7d55657929126083cf14022460f324579e3a37d7343667e9fc3bbd9bbfe782"
+      },
+      "reason": "preflight_unconfirmed"
+    },
+    {
+      "name": "dacite-6eecf29843",
+      "repository": "konradhalas/dacite",
+      "license": "MIT",
+      "base_commit": "e9e99e831b7f71fcbae21b7dca9856684a7093f7",
+      "fix_commit": "6eecf2984378523c1830fdb84ab3b4c280f71ab6",
+      "eligible": false,
+      "task_id": "project-8d4ae13da8e3556e901b0bae7c2fe147f48c05bfe578fb262b3a00df",
+      "title": "dacite-6eecf29843",
+      "source_hash": "b430b38a156481dedd514be49e91d557adf871a69f2bb205c80af51fdd75c8de",
+      "implementation_files": [
+        "dacite/__init__.py",
+        "dacite/config.py",
+        "dacite/core.py",
+        "dacite/data.py",
+        "dacite/dataclasses.py",
+        "dacite/exceptions.py",
+        "dacite/types.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "2bb0bce5c97724a55b9ab7ea7f0d9bbd8512e3743e5bd9aa21693b0c13fb0b05",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 179,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a81c3debc6b4a471d2b422764fb9eff939d89c8e2568144e4bcc088e255beafe"
+      },
+      "reason": "preflight_unconfirmed"
+    },
+    {
+      "name": "dacite-fb481a7e37",
+      "repository": "konradhalas/dacite",
+      "license": "MIT",
+      "base_commit": "82f1052c3f80b2e61d24322736bad8daed26efe8",
+      "fix_commit": "fb481a7e37ed1d8b6d3285f0759d20d61dbdb414",
+      "eligible": true,
+      "task_id": "project-f94d3c855b5c7503224ad2a4fe717cc5d554dd3f7533bdac519500c1",
+      "title": "dacite-fb481a7e37",
+      "source_hash": "0e8038be108a471c5c63f58f1da2602ef86acfd989a31e743b1ae1734b409419",
+      "implementation_files": [
+        "dacite/__init__.py",
+        "dacite/config.py",
+        "dacite/core.py",
+        "dacite/data.py",
+        "dacite/dataclasses.py",
+        "dacite/exceptions.py",
+        "dacite/types.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "e4dc0581b65757e47554967e99016472c8d0836b2686130c89272775840966d0",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 189,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "5f4fffe0f0efb231b0fd5f38b7f21ec191bd0b92881c4b3f278b0fcd22c562bc"
+      },
+      "reference_sha256": {
+        "dacite/core.py": "f18622fce6a84084b4fc5a6f327068b15a3004be93474752bf5522f5fb4867ae",
+        "dacite/types.py": "2fc4b30f68ac6ac38b716d81a5cb833f629cfbefc8fddbd5c52f774e22feba86"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "9d74d5dc582eb5ce6a0427b7e00aeda2f58009dc479d30939d7074a3db2109c6",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 189,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "f5dd88220c2bc0059cbaa798b25991cab55b084f18b81af77457ab94ff74f4be"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 37942,
+        "agent_initial_chars": 41348,
+        "largest_editable_bytes": 6664,
+        "estimated_input_tokens": 95830,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.21214,
+        "baseline_reservation_yuan": 0.116844
+      }
+    },
+    {
+      "name": "deepmerge-24aac28779",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "360f7ccbf109a18472aaacaa5444981259c85faf",
+      "fix_commit": "24aac28779aafd56d350838e2475675ce928bded",
+      "eligible": true,
+      "task_id": "project-f212634b1ceaff5741aa633244a77123ddda310903105014231bad9c",
+      "title": "deepmerge-24aac28779",
+      "source_hash": "d7edb555c33009b5124af0cf16a355d30b14f1523a812292dba030405ba4c133",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "74fda89a9e0258b89728c641229cf316f1b72f9468230306621056b175b9e693",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 53,
+        "failed": 6,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a637b1ff46d5435dfd8b637b7e8db283c6315c376aae705ab8466d435645e16a"
+      },
+      "reference_sha256": {
+        "deepmerge/extended_set.py": "d2e95cfaa86ebf3886781148ce02f1c55bb12f11c2053751150c032ddbf43e36"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "a01fdb026637b1657ac3355bcd5d35e9baca85944a63bcaf5401abf4d1cbfcc5",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 53,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "803238d8a5140044feca89fe53db11a8871e6d89e477af7935935760e92a9db8"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 24412,
+        "agent_initial_chars": 14560,
+        "largest_editable_bytes": 1824,
+        "estimated_input_tokens": 38871,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.098222,
+        "baseline_reservation_yuan": 0.089784
+      }
+    },
+    {
+      "name": "deepmerge-35bc74d91e",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "24aac28779aafd56d350838e2475675ce928bded",
+      "fix_commit": "35bc74d91ea9adabd6958a95d5a4a1f7df05ecc3",
+      "eligible": true,
+      "task_id": "project-b7394cc5dfe7b1b01f3e676689f32943e491719bb0183f84479fa42a",
+      "title": "deepmerge-35bc74d91e",
+      "source_hash": "5834f2a4fc9a7048cffef20ae73a7402c99e3f1d2f0816e44dc6c7cbe0d86684",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "7463b98ddbcac3516f3d436eaafcdc0528af6b56ca68628177547da92fd3a034",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 56,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "e814928bc934a0f53701434ddee01e48ac4d4e3df2e438be3301949516ea162d"
+      },
+      "reference_sha256": {
+        "deepmerge/extended_set.py": "cf9c67f68c745d6b7af9939913a9fb48b9b6930a0b8e850c842a2e5f7916e741"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "573aee23a09989ea105d857c37a77db1be76e41350a5fed3a1569c1ab83f7705",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 56,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "55107d4ab0bbced5e50e73db0aadb99087c00063e2ff9029a471145a43a9eec2"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 24432,
+        "agent_initial_chars": 13764,
+        "largest_editable_bytes": 2947,
+        "estimated_input_tokens": 37284,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.095048,
+        "baseline_reservation_yuan": 0.089824
+      }
+    },
+    {
+      "name": "deepmerge-6cd8d9d4a0",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "6e75612dfbef7a31d988ef01a3ad728b496281e3",
+      "fix_commit": "6cd8d9d4a03534602caa6a7c413f73c9ccb5380a",
+      "eligible": true,
+      "task_id": "project-65d5396dd06a6622a32eed38a1f97b57cc3925e3acc5e0d06920e7e6",
+      "title": "deepmerge-6cd8d9d4a0",
+      "source_hash": "bbd0ebd8e034b2e800bf3194e2533174c954dfe7917b77e6726418a0f2b45dd7",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "65371f9222c3009082a5f805198b33b1fdfc261ea6d2248826b9bd0d3eef16bc",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 35,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "f617de74628cc233399c5ce02fed6539f9d97f26732204f9378a82d497bdd450"
+      },
+      "reference_sha256": {
+        "deepmerge/extended_set.py": "dec602c560353ac31e4232ee8937622ab8ad1446cb12f52ea3698679c2228c95"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "83c48896fa8d7bd6055d2440d33def3e504ae980d2533501c783bd88ec291194",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 35,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "77f976993b297715e096e9ef7e5014749c3f0a351c2e007641a231442f4b4d26"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 21136,
+        "agent_initial_chars": 9298,
+        "largest_editable_bytes": 1632,
+        "estimated_input_tokens": 27524,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.075528,
+        "baseline_reservation_yuan": 0.083232
+      }
+    },
+    {
+      "name": "deepmerge-c6cd3521f6",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "6cd8d9d4a03534602caa6a7c413f73c9ccb5380a",
+      "fix_commit": "c6cd3521f62be3afddc7ab69c3c2175d0e5459e7",
+      "eligible": true,
+      "task_id": "project-62b932531e39f78a108979ddaeede7e7be26ef25cd159be8c1cbdff1",
+      "title": "deepmerge-c6cd3521f6",
+      "source_hash": "b6853ed2a34aa9436c24d38e26a3a8af77bfecf3e7c100cdba79b8d8af845d4a",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "67a159668f3b9fc7436d38a23da26079fcf543d6d31cce6a8b62253d65ac0834",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 42,
+        "failed": 7,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "cb747d95a575ff08720367b71761fd54f806d6aeb78ce45349c02591fb37c589"
+      },
+      "reference_sha256": {
+        "deepmerge/extended_set.py": "d710d2a92e5ca332e272234d0221b937318ba179ba76a90982e539b02c00a7a8"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "dd362bb01e8b5b884c4f9fbd6f7bdca041990c6f46469b5f3eafb7ab69b9b404",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 42,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "67331c53395f39de5620cd423f7f9be87e11f25150d470ed1dd8441e865f9ff8"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 29589,
+        "agent_initial_chars": 18700,
+        "largest_editable_bytes": 1642,
+        "estimated_input_tokens": 48446,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.117372,
+        "baseline_reservation_yuan": 0.100138
+      }
+    },
+    {
+      "name": "deepmerge-d180db5850",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "f4822dec8ce4aec26fa142777ae949f543e341ad",
+      "fix_commit": "d180db58506391428b2adbdb245cd578f61d2eff",
+      "eligible": true,
+      "task_id": "project-26233cf39c62ae037342a262144c6f56c6178df264ed4dafa32fe20d",
+      "title": "deepmerge-d180db5850",
+      "source_hash": "49da178185c00db6efe6d9fc6e363ee34cc93e7f3e388e228f89acd9a5615aa0",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "0743890fcdbecd8ebd66dc5761c1120e54a7a87f29ac9079c7e7b5e407c09bf8",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 34,
+        "failed": 4,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "ec697c31029e56a0dbb8d92cbedfd9bddbad5988e044e004a372e22f77c15567"
+      },
+      "reference_sha256": {
+        "deepmerge/strategy/type_conflict.py": "04cca7687f1a3c140a89034b5503e5e4b564214995c6b37a77b6633af616ab18"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "1dce17d1d2454e9f1ce60709c0d06e651ab49e9af3f5d9fadf0adc4b9f6a3c3d",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 34,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "3811ebfd28a3ded9a28b508313c4c6e534ae75d30ac7f7b2fdea52c2ca0ac115"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 20380,
+        "agent_initial_chars": 9102,
+        "largest_editable_bytes": 997,
+        "estimated_input_tokens": 26943,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.074366,
+        "baseline_reservation_yuan": 0.08172
+      }
+    },
+    {
+      "name": "deepmerge-f730bf3c86",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "35bc74d91ea9adabd6958a95d5a4a1f7df05ecc3",
+      "fix_commit": "f730bf3c8657b93c76a6ee5793f4875842c1fc29",
+      "eligible": true,
+      "task_id": "project-5890985b3d85877dcb5f22989a6bd516f6273e937c157f682129a4e8",
+      "title": "deepmerge-f730bf3c86",
+      "source_hash": "e1436ee637353f03b5da8404bd7f46db9713ab8671ce171cc42535264236e277",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "7d8b6d7c74d48a2558ca3c9360a744cf63fc720262b468725fb38d7643a88a64",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 85,
+        "failed": 22,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "dbc17d7a39a3a5330b6f4d23a5c551b571700157737e8121d6ae4d474c43b325"
+      },
+      "reference_sha256": {
+        "deepmerge/extended_set.py": "736d6f6a4cc5fe3ab4a872e39e62840d140c7d58ec18762915b457e115674f2d"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "bf13ffec56e1f3c0f0eece6b8d83ebbd02621743c7aaef738d75e07978b47900",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 85,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "01e340275611a70e7b5f79b65bdddd144c2754dbd58ae4c27ce0ee33303d7fb6"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 40965,
+        "agent_initial_chars": 33755,
+        "largest_editable_bytes": 3375,
+        "estimated_input_tokens": 81394,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.183268,
+        "baseline_reservation_yuan": 0.12289
+      }
+    },
+    {
+      "name": "deepmerge-fb716b6a2f",
+      "repository": "toumorokoshi/deepmerge",
+      "license": "MIT",
+      "base_commit": "db7c653585b3795d7c7e3e4015264867c7533726",
+      "fix_commit": "fb716b6a2f35952995f45de37e562eef8245a80b",
+      "eligible": true,
+      "task_id": "project-b91fc59a1d6034266d8c6ab87a00244416014f537a8a2ed1987d6c9b",
+      "title": "deepmerge-fb716b6a2f",
+      "source_hash": "0265d2cc2a3a6b0adda4035909723b600c924410584ff2abb878ea754a7203d0",
+      "implementation_files": [
+        "deepmerge/__init__.py",
+        "deepmerge/exception.py",
+        "deepmerge/extended_set.py",
+        "deepmerge/merger.py",
+        "deepmerge/strategy/__init__.py",
+        "deepmerge/strategy/core.py",
+        "deepmerge/strategy/dict.py",
+        "deepmerge/strategy/fallback.py",
+        "deepmerge/strategy/list.py",
+        "deepmerge/strategy/set.py",
+        "deepmerge/strategy/type_conflict.py"
+      ],
+      "test_paths": [
+        "deepmerge/tests"
+      ],
+      "manifest_sha256": "d539cea48bf77af45af3d13e7a424bc41b984dc7527bac36ce5c5ea8f14f1575",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 19,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "240166316f4b0ab3c13a24c6636f07828eee812e120f179dfefc02cdb62ef798"
+      },
+      "reference_sha256": {
+        "deepmerge/extended_set.py": "f11111d52075721a5dfe65309df3fe5db517a474866fba684feb1118b65f37d5",
+        "deepmerge/strategy/fallback.py": "06163184ec153eff7744731cb5d0558e17b29fe563b625a1a3b3d935915f1508"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "4df515839567b78055eaff3b2070760ce0789cfc85484b2502376a52159f371e",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 19,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "27c2fec73d2ce0252bf303830662c98a274d42bc03541babb221b22707773e98"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 18155,
+        "agent_initial_chars": 7212,
+        "largest_editable_bytes": 1067,
+        "estimated_input_tokens": 22611,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.065702,
+        "baseline_reservation_yuan": 0.07727
+      }
+    },
+    {
+      "name": "durationpy-81f9067dd0",
+      "repository": "icholy/durationpy",
+      "license": "MIT",
+      "base_commit": "af49d1c606780fe642408a8bbe356e8d23ee9381",
+      "fix_commit": "81f9067dd0855b2f8ab76ff7e0bebbb639fc90dd",
+      "eligible": true,
+      "task_id": "project-1a964d41bf6cf43d217e49e466b69e8b0bfe53e855ab4f4341604690",
+      "title": "durationpy-81f9067dd0",
+      "source_hash": "78d602243eb507d1d4d2d5b77c89e7c6de681a56238420f22e24601cca2ed544",
+      "implementation_files": [
+        "durationpy/__init__.py",
+        "durationpy/duration.py"
+      ],
+      "test_paths": [
+        "test.py"
+      ],
+      "manifest_sha256": "17466ff007445f0dcf97f8ab0148acf131de5725dabab94b30d0ec158bcc58d9",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 2,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a512321f1a808447484f52fbfe773ff9a295dddc35c54be4f7ed22e9797cd86c"
+      },
+      "reference_sha256": {
+        "durationpy/duration.py": "809f458784a6755bfbcbe873207967c697045159949594979372fd85d8d5f1fa"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "ff7d1bd04a648afcd0bb21602cb6dfcda950603a934c0c261e650d1648ffcbc4",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d3d4f0e5a0150381e6fb50e88b7020637e61e34e2c21f5ca5e4df79fe18e9bb4"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 6891,
+        "agent_initial_chars": 2903,
+        "largest_editable_bytes": 4439,
+        "estimated_input_tokens": 11171,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.042822,
+        "baseline_reservation_yuan": 0.054742
+      }
+    },
+    {
+      "name": "durationpy-861e777404",
+      "repository": "icholy/durationpy",
+      "license": "MIT",
+      "base_commit": "f7586533bbe2da2b969301a76766e8fe7a44cd1b",
+      "fix_commit": "861e7774049a5a6d2b19672fe3f4d6c454ab090d",
+      "eligible": true,
+      "task_id": "project-cd212dafe2862f3fae372ffa4de6a0899008cd5ed155c986fb8343a1",
+      "title": "durationpy-861e777404",
+      "source_hash": "64fe48b5bb5d6a80b0b83a8b5b52bf97ed2001a1874385777ce048f9347c345f",
+      "implementation_files": [
+        "durationpy/__init__.py",
+        "durationpy/duration.py"
+      ],
+      "test_paths": [
+        "test.py"
+      ],
+      "manifest_sha256": "2cc90d34735d8dea234cdc96614265ea6913ec17dc8e384ce8371fb96cbbc9b0",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 2,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8de031e4f7852e39644a3170b591a7c93bcc101b4fc06745ea43f9b3c607e537"
+      },
+      "reference_sha256": {
+        "durationpy/duration.py": "ef6364e70574e7914f70fa9c96edf3a78d51a7adcf4e2cd7425572cab04e7dc7"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "e0ebf7bcbea367eaf173875b8962393fe8f41cc80369acba76297a1af32016ba",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d105cc9942ffe6746361ede62f7756fec594b42bfd6ecdea6a8debd9d105c1d7"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 6262,
+        "agent_initial_chars": 3020,
+        "largest_editable_bytes": 3745,
+        "estimated_input_tokens": 11254,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.042988,
+        "baseline_reservation_yuan": 0.053484
+      }
+    },
+    {
+      "name": "durationpy-864bb2b744",
+      "repository": "icholy/durationpy",
+      "license": "MIT",
+      "base_commit": "81f9067dd0855b2f8ab76ff7e0bebbb639fc90dd",
+      "fix_commit": "864bb2b7446225e58767fd5dc6b7ed90f4de744e",
+      "eligible": true,
+      "task_id": "project-0bbc8a2546132b6e756ff18336c2d1020edd49f8e1be0d0a1561290e",
+      "title": "durationpy-864bb2b744",
+      "source_hash": "3b300f190022fd6ffb755832b992647a3cbc5574ffaad6a93c647092f8155ac5",
+      "implementation_files": [
+        "durationpy/__init__.py",
+        "durationpy/duration.py"
+      ],
+      "test_paths": [
+        "test.py"
+      ],
+      "manifest_sha256": "2940d35ab6ad57e19f35323d4ce6e7395f08a237671c8e5593019fb845d43896",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 2,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "22207758e9e9dfb4dbf0ec7cccc76fdd885f4b917c3fe2e52dd7fed95a2aebec"
+      },
+      "reference_sha256": {
+        "durationpy/duration.py": "c9eaab77fde5000dbb56c8a3ce91f58cfce314bc105b2cab6c70ed5c8fe5d482"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "2f8c4eb45e5e4a2027e0468c14a4cd351bd5b7ff3b2e407bd491cc17fcef381e",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d105cc9942ffe6746361ede62f7756fec594b42bfd6ecdea6a8debd9d105c1d7"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 7169,
+        "agent_initial_chars": 3015,
+        "largest_editable_bytes": 4581,
+        "estimated_input_tokens": 11465,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.04341,
+        "baseline_reservation_yuan": 0.055298
+      }
+    },
+    {
+      "name": "durationpy-8b0a06edbd",
+      "repository": "icholy/durationpy",
+      "license": "MIT",
+      "base_commit": "d1dc87be6885bf8d3a6313742b0bcb0203f7297e",
+      "fix_commit": "8b0a06edbd36d0c1951e0982844c326c27c799fd",
+      "eligible": true,
+      "task_id": "project-fc8c56998380b3dbe4942564f99dbcf88aed1fbb0976b51903b953b7",
+      "title": "durationpy-8b0a06edbd",
+      "source_hash": "34668525bfb559977b7c63826cced48fe77b1ec5bcb04953fd8c80341334b651",
+      "implementation_files": [
+        "durationpy/__init__.py",
+        "durationpy/duration.py"
+      ],
+      "test_paths": [
+        "test.py"
+      ],
+      "manifest_sha256": "caf98b7687d1378592ee98a30c85e11b3d78c98dea32c238f5576e4e795a334b",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 2,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "c74cb3e1eb2a22ec25d4b9c955a4da91c9f043d24cbf5b33aa7b6ea32446b899"
+      },
+      "reference_sha256": {
+        "durationpy/duration.py": "5e5e57ab4c6fcd12069876ec099505f3e9ec4496585edef3d770f890bbc043a2"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "199245e0101923f50898994a4ca4197285f4e8ea0b43eed6ee222799d4739847",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "9a2515290d9a6bc9cf4781ef726b05bb0ff1d4afbbe9c1b2943483ac148aa39b"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 6629,
+        "agent_initial_chars": 3027,
+        "largest_editable_bytes": 4083,
+        "estimated_input_tokens": 11354,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.043188,
+        "baseline_reservation_yuan": 0.054218
+      }
+    },
+    {
+      "name": "durationpy-af49d1c606",
+      "repository": "icholy/durationpy",
+      "license": "MIT",
+      "base_commit": "0284c1c8e34c7aba2f064f569d3a5c87d5424116",
+      "fix_commit": "af49d1c606780fe642408a8bbe356e8d23ee9381",
+      "eligible": true,
+      "task_id": "project-e195b3e915db4a2b57ace3a5e40643a1e16d418a67effcd73c3fe05b",
+      "title": "durationpy-af49d1c606",
+      "source_hash": "359965fef5073a859a6794a0078fbb0b19ae4f2fadd33f9ee828538adb87d597",
+      "implementation_files": [
+        "durationpy/__init__.py",
+        "durationpy/duration.py"
+      ],
+      "test_paths": [
+        "test.py"
+      ],
+      "manifest_sha256": "8a57f76bb42ac039738e5af8e7c84e9804cdf40f0147554919bff987f78d837e",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 2,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "5fc5b8040b53b03f73d94b16363ed2cc2e3a6f76db8460a573f2e060a1c6b20a"
+      },
+      "reference_sha256": {
+        "durationpy/duration.py": "3e6fe68012498397a01e042c93cd28c24576f7a254c3a55cae4e5f7abf9f3eaf"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "aca1804135de1ac2a9c7321ada6c7a53877874ae4c608f977aa26b8c8fea4c30",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d3d4f0e5a0150381e6fb50e88b7020637e61e34e2c21f5ca5e4df79fe18e9bb4"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 6999,
+        "agent_initial_chars": 2981,
+        "largest_editable_bytes": 4477,
+        "estimated_input_tokens": 11358,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.043196,
+        "baseline_reservation_yuan": 0.054958
+      }
+    },
+    {
+      "name": "durationpy-c459391704",
+      "repository": "icholy/durationpy",
+      "license": "MIT",
+      "base_commit": "0b41a2640898f8d516479179121c8a3aa5cb90ca",
+      "fix_commit": "c4593917049c2b43962c5387d3dc2b23fa311a49",
+      "eligible": true,
+      "task_id": "project-0ac2fca6027ce4ddc4c60d6624ef811094be2be1050b40501009d777",
+      "title": "durationpy-c459391704",
+      "source_hash": "07fb243d50a470ef7d4f8d0e32a2c105a61846b13230932eb55b3afa4abab9b2",
+      "implementation_files": [
+        "durationpy/__init__.py",
+        "durationpy/duration.py"
+      ],
+      "test_paths": [
+        "test.py"
+      ],
+      "manifest_sha256": "0d08cd0c17b0426dd0b1ece529a9fe361e2e0eb1667c73d5d1ac25578639f37d",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 3,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "3f62f6748603cf4064ad4f182e1343f1ecf4407c14c4cd51968b1ea31292a2c1"
+      },
+      "reference_sha256": {
+        "durationpy/duration.py": "88b149bb63d5620cfe79513243ad0ac92b1aa7082019a68fcb210db7f961abbf"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "c53bae1fa9fdde65cc073dca9f78cf75076a967626434bb98654905d767d43a6",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 3,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "5fcd3fe5cf767f49393d43a721f0d97b93701277b88a761f0ee85cee2ecb5640"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 7245,
+        "agent_initial_chars": 3186,
+        "largest_editable_bytes": 4571,
+        "estimated_input_tokens": 11828,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.044136,
+        "baseline_reservation_yuan": 0.05545
+      }
+    },
+    {
+      "repository": "Suor/funcy",
+      "name": "funcy-2da8b5e048",
+      "base_commit": "40011cc3b9344d2c4e6ad2e3cff54b41ac7015f7",
+      "fix_commit": "2da8b5e048002a6bef7f608aafdaf5e6c35e8170",
+      "date": "2026-10-08",
+      "subject": "Fix deletion of wrapped properties",
+      "reason": "The unmodified tests import the third-party whatever package, unavailable in the fixed pytest image.",
+      "license": "BSD-3-Clause",
+      "eligible": false
+    },
+    {
+      "repository": "python-humanize/humanize",
+      "name": "humanize-ca892b368a",
+      "base_commit": "f971127ce7e7770d3ff5be05cfc484bdf9302e04",
+      "fix_commit": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "date": "2026-09-16",
+      "subject": "Fix `intword()` rounding carry for very large numbers (#346)",
+      "reason": "Complete locale suite needs gettext resources outside the text import profile.",
+      "license": "MIT",
+      "eligible": false
+    },
+    {
+      "name": "humps-2a462a7e40",
+      "repository": "nficano/humps",
+      "license": "MIT",
+      "base_commit": "0b9a4ef1ca7df3f57e309ca8570282332ff0e2f1",
+      "fix_commit": "2a462a7e4021365ad0712b00fc8d8fab4a13cb19",
+      "eligible": true,
+      "task_id": "project-3c81800bbe1b51cd97671ea5a80eeb54792096f9408d114b432979c9",
+      "title": "humps-2a462a7e40",
+      "source_hash": "4908a7d8e8cbe0f76ad566ad9e1ce555a2b8c79f7c9014dd4aa98face8895e13",
+      "implementation_files": [
+        "humps/__init__.py",
+        "humps/main.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "105a2a1cfc5ae1a1f28edfb4dbf5fa1085c0310808f993830029ed9a5eb96b3f",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 76,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "b8a657d573a9f7a8a6541b9e8120be9ca01a1308fae87363afabedb5a370b652"
+      },
+      "reference_sha256": {
+        "humps/main.py": "d13a10b2ec7cdceab0f3b5fe70ebdd57167f87d291207270100b487a56201da0"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "f793747996e093aed57a15ca58ca89083c25bbc94401f04884e7738a7a7117c8",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 76,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "cf4b49136c975ec8d00d022356c43d1e17245472e8eaf9f0c67e838a5df66854"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 15436,
+        "agent_initial_chars": 17537,
+        "largest_editable_bytes": 5554,
+        "estimated_input_tokens": 42579,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.105638,
+        "baseline_reservation_yuan": 0.071832
+      }
+    },
+    {
+      "name": "humps-7835800802",
+      "repository": "nficano/humps",
+      "license": "MIT",
+      "base_commit": "724259dd7b05be9e428b3de0a9efd032fd87b27d",
+      "fix_commit": "7835800802ddd5178cba09290914fcc66c35be23",
+      "eligible": false,
+      "task_id": "project-55aaec439b71b0faa3fd0f57c3cc534daec92c1dab820a0df5c79944",
+      "title": "humps-7835800802",
+      "source_hash": "059b832c160569573d26811258d57480ffc6b4346463d0a1c5466a2cae10eb8f",
+      "implementation_files": [
+        "humps/__init__.py",
+        "humps/main.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "2070d12f2c6302b8baf26ca0d940b14cce542ab79335cf7eecc09f71c9241675",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "34351b9a87f1228af5ef5d8b33a9d5cb1613cb02b4db644d5b374781b825f927"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "humps-d71bf416de",
+      "repository": "nficano/humps",
+      "license": "MIT",
+      "base_commit": "0b9a4ef1ca7df3f57e309ca8570282332ff0e2f1",
+      "fix_commit": "d71bf416de81b9d2f6ae16230556f121c6b3c46c",
+      "eligible": true,
+      "task_id": "project-dc17d1effb821e116a4ccc30d870ccaef7e5cb5a3900ffc6d1b606e5",
+      "title": "humps-d71bf416de",
+      "source_hash": "377ea77ebf8b473f8dad54ed940dc2d53146382c81daea9784bfc6a4acfa4c88",
+      "implementation_files": [
+        "humps/__init__.py",
+        "humps/main.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "e1a78f0c1f7656d1cfe4ee7e2fe205a1f4cd8f80ea16bc681c8c89ad3e9675d3",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 77,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "c312bf13956ee97cd23709c5cec5aefbd1ec30c4bb9e994ecf001aaefa47519c"
+      },
+      "reference_sha256": {
+        "humps/main.py": "48b224760ffe8cfa89cc3c378d712acf397442af98a550f268a5a22c06e1ad22"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "b9c12acf1e80ed4d733353cbfc43d3cced1034a5f3b9661f2b7944a938886811",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 77,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "2e5356d871eb5757817a58a0e41508455b07280a69ad1aca9a0b26abc217fc40"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 16123,
+        "agent_initial_chars": 18360,
+        "largest_editable_bytes": 5554,
+        "estimated_input_tokens": 44399,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.109278,
+        "baseline_reservation_yuan": 0.073206
+      }
+    },
+    {
+      "name": "humps-fa93c31728",
+      "repository": "nficano/humps",
+      "license": "MIT",
+      "base_commit": "7835800802ddd5178cba09290914fcc66c35be23",
+      "fix_commit": "fa93c3172841ea048b5b9ce07356ea68ec12983a",
+      "eligible": false,
+      "task_id": "project-6c1df66edbc91a9dfc33311266b386e9748fae8a616ff2e217f388fa",
+      "title": "humps-fa93c31728",
+      "source_hash": "26d7e73af556a443328dc35d3578bc6d6c16d6881c5a1764a0c32f845da46b40",
+      "implementation_files": [
+        "humps/__init__.py",
+        "humps/main.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "00464d33a99435c1da866728431f3a8f8256ace61f305c3ed8e60f8c331339be",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "e2d3c3e8d0702720648173784cd4a1526daa28c54521032cc26ddd3697c6c742"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "inflection-03b137cfab",
+      "repository": "jpvanhal/inflection",
+      "license": "MIT",
+      "base_commit": "619d29fa4c1b163441f7928fb5b06628f37fa9f1",
+      "fix_commit": "03b137cfab11b7c0fdd2ea2fa33584344812c2d8",
+      "eligible": false,
+      "task_id": "project-e52be19a4823f8b36d7250a1f91bbf7b1cf27b217ce0c76a2e1d8c34",
+      "title": "inflection-03b137cfab",
+      "source_hash": "3eef0b4dfcc5ded37ade6f953ce17eeba904c564cd92ad6d04f07690703362b2",
+      "implementation_files": [
+        "inflection.py"
+      ],
+      "test_paths": [
+        "test_inflection.py"
+      ],
+      "manifest_sha256": "a79e4a6d418e52a05e6ccd04cccce0b5caad4d9f0b3ced53da36b634a884aa1e",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 450,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "7fc93f8927e1318deb8b99c126b63b3f46427c3a0d66fb14017bf6b85a976887"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "inflection-1969b3a06a",
+      "repository": "jpvanhal/inflection",
+      "license": "MIT",
+      "base_commit": "2d2d37951f6c8871d27a1c74a2c0c1fe6a9354fb",
+      "fix_commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "eligible": false,
+      "task_id": "project-5bf9280c0aa7c9fb307d80e36542033a78efaf5c22dd539b9c5c24d3",
+      "title": "inflection-1969b3a06a",
+      "source_hash": "4d6e57d5a3b6edac86a3470aba8717dba6d1f9429f9a73118513ec3b1c3e5cfa",
+      "implementation_files": [
+        "inflection.py"
+      ],
+      "test_paths": [
+        "test_inflection.py"
+      ],
+      "manifest_sha256": "3271a8f8db1ac61c01baef8837ba088bbe1590d4360871b703b7b83831bf285a",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 453,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "b4444a3898e4635f1d0d4d1b4dbc8502874a57d66330cce324ea68eb0ddd9bc3"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "inflection-d85ee5df61",
+      "repository": "jpvanhal/inflection",
+      "license": "MIT",
+      "base_commit": "1c64f63da2e4819ba95580948f4bcc0bc318409c",
+      "fix_commit": "d85ee5df61e2d58d42798a07ec93d1f1f7fd14ad",
+      "eligible": false,
+      "task_id": "project-cd9cd523c03bb17ecd9316ec7b569fd85f584639f5480bf78008ed44",
+      "title": "inflection-d85ee5df61",
+      "source_hash": "a805a9a4cf2b262d8e9b0185248de5b098d46d1b8d7d04fab26fc8de6b26bf16",
+      "implementation_files": [
+        "inflection.py"
+      ],
+      "test_paths": [
+        "test_inflection.py"
+      ],
+      "manifest_sha256": "a98c50b538a5d27876b8f609175d9fa563480adb3e3bf1e048e71997c698a1a8",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 447,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "5a9952aefa90a864afdd17e45107d466cb16834a565602e112790a2597b4d3f0"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "inflection-e32443bb7d",
+      "repository": "jpvanhal/inflection",
+      "license": "MIT",
+      "base_commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "fix_commit": "e32443bb7dc1ba91a15336b5baab908d25f4b93a",
+      "eligible": false,
+      "task_id": "project-30b6d348d454d499bfd846ff07e4580122b121f4404b7805fa00db2c",
+      "title": "inflection-e32443bb7d",
+      "source_hash": "37b2b8aeba0802dda0936bc706db120eb07d850bdfd7a2c42a1041fada996e93",
+      "implementation_files": [
+        "inflection.py"
+      ],
+      "test_paths": [
+        "test_inflection.py"
+      ],
+      "manifest_sha256": "3b3f2278f026e4d063221f46dcb2281c77f433667b684cd220bfe7ed40d0d704",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 455,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "50831e9ce9d1a0f7b36288e3a42290af0c763ad5bcc015c8426452d6beac9fde"
+      },
+      "reason": "reference_proposal_context_budget"
+    },
+    {
+      "name": "mccabe-6a4b8df9cf",
+      "repository": "PyCQA/mccabe",
+      "license": "MIT",
+      "base_commit": "9e1c150f4dfda47145df9dc7bad691870f070b44",
+      "fix_commit": "6a4b8df9cf112c4e53c75f8dd59eaa9705dfbb3b",
+      "eligible": false,
+      "task_id": "project-5e41f52becf8e049c9b787ccfe537aafb1b264bd5e80ea60c874ccca",
+      "title": "mccabe-6a4b8df9cf",
+      "source_hash": "5f2434a908836f78be7116f6cc4f1576b5cdc3dd5c65fd6359ff59fa6b77a8f4",
+      "implementation_files": [
+        "mccabe.py"
+      ],
+      "test_paths": [
+        "test_mccabe.py"
+      ],
+      "manifest_sha256": "e3716c5c99ccb28d9051c582340f1ff56155396063579058b04801c96af76d59",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 10,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "fb6e3c829c9c8f84c30df1839d6152a99ccb1f4253ef9d315713a75fe1f04a04"
+      },
+      "reference_sha256": {
+        "mccabe.py": "7ddbeab5b2182749cf24104978e55280e9168ea42d45ea7ba6817a7151023c75"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "8430a91307fd3b739efc5e8465352b642d3bda0a42879069bb5bcd6c81a479c2",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 10,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "bc94a30e139578c8b9e3b2e10ddcf0c58c756b6e6028135738caf776cd9683d0"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "mccabe-a0b780e37c",
+      "repository": "PyCQA/mccabe",
+      "license": "MIT",
+      "base_commit": "f31a7cd9ca7dbf6685eae2f4dc0d4298387e8a19",
+      "fix_commit": "a0b780e37cba8e666089775dc2922ab5ef64665d",
+      "eligible": true,
+      "task_id": "project-dce8d2014d6c3c77b11264d08a9d2edb927e2e8ffdd99d8b9d9661ab",
+      "title": "mccabe-a0b780e37c",
+      "source_hash": "099928571fb052adc62fef1fe1830cdde9204e85152f6661a25056bad6171622",
+      "implementation_files": [
+        "mccabe.py"
+      ],
+      "test_paths": [
+        "test_mccabe.py"
+      ],
+      "manifest_sha256": "336cb4718dc3d51b49882a5c97f7634849ea4d36dc3d94dd06640a1aab62908a",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 11,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "6350af31a85d5648e237a86bf9ad3124f67e632ecc490b34f9ff5b068ee66f9d"
+      },
+      "reference_sha256": {
+        "mccabe.py": "33a83adfec760c60ff664b4a8905508ce20d0ad5dc817ec5b6235e8873a4ad17"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "02eb670a4150793273554d45b983c3c00534b1be2d51897b155a4ec8fde9afd3",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 11,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "9fc4adc5461fdc3e8bb0213f58cbd4d3b52670d7e888158ccfb8905072a2ff27"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 12975,
+        "agent_initial_chars": 4560,
+        "largest_editable_bytes": 9536,
+        "estimated_input_tokens": 16012,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.052504,
+        "baseline_reservation_yuan": 0.06691
+      }
+    },
+    {
+      "name": "mccabe-c306935131",
+      "repository": "PyCQA/mccabe",
+      "license": "MIT",
+      "base_commit": "5a0758c1567891c910cb568719739a4528447d00",
+      "fix_commit": "c306935131d64b9c075c1949254abf1abd9f6967",
+      "eligible": false,
+      "task_id": "project-93c1071a24dffd41928ea9e17197a684ebf5bbc1a76cc8fd3aca16f4",
+      "title": "mccabe-c306935131",
+      "source_hash": "c0d4b2ce69c0ec1ba393304faac0e78bc0ea14b607942c956f82245c29708d13",
+      "implementation_files": [
+        "mccabe.py"
+      ],
+      "test_paths": [
+        "test_mccabe.py"
+      ],
+      "manifest_sha256": "ed4cbca3d78c397f18ae6fcbfaca695e9da928d6d0c5375f69be4ccfdfa11275",
+      "before": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 8,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d8babb6acec68f830c5f4bb56dfb7020e7ce8e79e4d6818d012d57c99d8ade81"
+      },
+      "reason": "preflight_already_passed"
+    },
+    {
+      "name": "mdurl-26aa23b513",
+      "repository": "executablebooks/mdurl",
+      "license": "MIT",
+      "base_commit": "5c2b361d9cb8de7b46e21821bf2a1ac418f70fd8",
+      "fix_commit": "26aa23b5133a357037f10f7c28bc2c0ba782626a",
+      "eligible": true,
+      "task_id": "project-67c653c11e726d74c97aed66dd6178b41ffcb11b935befe9c57e5bcd",
+      "title": "mdurl-26aa23b513",
+      "source_hash": "568de689bd50f070dffb2076f38ede3010c117d2452930699db3bfbfe8c70912",
+      "implementation_files": [
+        "mdurl/__init__.py",
+        "mdurl/_decode.py",
+        "mdurl/_encode.py",
+        "mdurl/_format.py",
+        "mdurl/_parse.py",
+        "mdurl/_url.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "c27aa57272b87ca6fb8e283fad53bbf39f95aab6d98862cf4a6d4c736bc94c98",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 187,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "bdfdc4a0ad90584f1a5165c430102ac784cdff524a7316fad2d124dea765fc72"
+      },
+      "reference_sha256": {
+        "mdurl/_parse.py": "7b365290cdbfe0d436671d38eec11d7091bb3584111478992bb63c20d1c5cf06"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "0e7c6132197d4bc6eecbea8d3f2296191cbad61ba833fb106efa7863ace3961f",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 187,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "f27e07567da91595dcae5676b3ed7fc0552f51de6d45bd25ea3c9997417d779e"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 40729,
+        "agent_initial_chars": 39899,
+        "largest_editable_bytes": 11357,
+        "estimated_input_tokens": 93623,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.207726,
+        "baseline_reservation_yuan": 0.122418
+      }
+    },
+    {
+      "name": "mdurl-41ae21bae1",
+      "repository": "executablebooks/mdurl",
+      "license": "MIT",
+      "base_commit": "35209bb34de59d7b56fd8c00b91bcb33f980a0d3",
+      "fix_commit": "41ae21bae1f809b2aca823edd6406c3d19a7a146",
+      "eligible": true,
+      "task_id": "project-54409996a3dd8a6ea0180ba988241ed63c667c936cccbd1ece4373a4",
+      "title": "mdurl-41ae21bae1",
+      "source_hash": "e36511c8d91602fb277b9b1565362eba578c249ea7491b77273c2fb20b235aae",
+      "implementation_files": [
+        "mdurl/__init__.py",
+        "mdurl/_decode.py",
+        "mdurl/_encode.py",
+        "mdurl/_format.py",
+        "mdurl/_parse.py",
+        "mdurl/_url.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "c20cfaf4b0f0b2094c8c787f9a3d0982b700fbb329324a9ed3e2ab4cf3b48676",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 188,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "1299f5256a25675d20fd1f6bef02f3b2189345a48aa0e3f0b8529b351f903b7e"
+      },
+      "reference_sha256": {
+        "mdurl/_decode.py": "dd0fe00d0a94fff4ef0dbbbbc7e6fd2e36d5978416cb983fa85c258dcbaf37f6"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "b48f3f237e798002a27be083151411179f335970426f113921cea059d6550ecc",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 188,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "50a828ef6dfc5f3332e541a0e0acdae95de010fc4085fa7cccebdad8a737dfba"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 40445,
+        "agent_initial_chars": 39713,
+        "largest_editable_bytes": 3322,
+        "estimated_input_tokens": 93184,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.206848,
+        "baseline_reservation_yuan": 0.12185
+      }
+    },
+    {
+      "repository": "executablebooks/mdurl",
+      "name": "mdurl-c61ab1f598",
+      "base_commit": "18604390c25ddc71a95b00c327fdd9e641f2a73e",
+      "fix_commit": "c61ab1f598a42cf4a9e966ea855f055f3eef8e95",
+      "date": "2021-08-17",
+      "subject": "Fix re.Match <-> str handling",
+      "license": "MIT",
+      "reason": "Only allowlisted text source and test files can be imported",
+      "eligible": false
+    },
+    {
+      "repository": "more-itertools/more-itertools",
+      "name": "more-itertools-c629214760",
+      "base_commit": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "fix_commit": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "date": "2026-10-31",
+      "subject": "Fix numeric_range equality and hashing above sys.maxsize",
+      "license": "MIT",
+      "reason": "128 KiB per-file import limit exceeded: more_itertools/more.py",
+      "eligible": false
+    },
+    {
+      "name": "multimethod-34de4c9f15",
+      "repository": "coady/multimethod",
+      "license": "Apache-2.0",
+      "base_commit": "4cc6dc5e373772252b3b4237efc70d10bc1d00ad",
+      "fix_commit": "34de4c9f15ff704a7a45ffc3742f38bafdabc106",
+      "eligible": true,
+      "task_id": "project-9dd159796416204d58bbd9fdf25e58f5280a7ce290216a8718976b51",
+      "title": "multimethod-34de4c9f15",
+      "source_hash": "f70fc2648ae2d9583a35015519242da95df5ad0cdfbac9ba2b632f53f6725717",
+      "implementation_files": [
+        "multimethod/__init__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "87e6ce327a0606f361e07866a2b38c2e1205acc82cdc520321818d21d4055d45",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 32,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "da38217c8ca7741c332647175cc42704bc04f2b970e4e3619ac6f24ebe08f280"
+      },
+      "reference_sha256": {
+        "multimethod/__init__.py": "78378dbf43f63efc652dda99dc46234e5b23dc4c25af5b0f0625f9c1b1578ede"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "33e0089747eae8aab261a9853612ec38445928f5d3fd9e29e8d0a09b58400845",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 32,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "ae125b71e5db0e19e1c6da62d595cabc268a2fef78496d63562ceb57cb736fbd"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 25044,
+        "agent_initial_chars": 9560,
+        "largest_editable_bytes": 17557,
+        "estimated_input_tokens": 29029,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.078538,
+        "baseline_reservation_yuan": 0.091048
+      }
+    },
+    {
+      "name": "multimethod-8196b7604b",
+      "repository": "coady/multimethod",
+      "license": "Apache-2.0",
+      "base_commit": "9978dad4773d114393c9dec19cc822bf36300c3d",
+      "fix_commit": "8196b7604ba30d4f2f3b3e703c5d8546ddc0c7e9",
+      "eligible": true,
+      "task_id": "project-18da87ce7369df7c83d3a42bd133bcde80202dd2a4138ebc1fcfd491",
+      "title": "multimethod-8196b7604b",
+      "source_hash": "dcbf06a750a5e782f100f164cc78398474e467e0eb7514d3b43023c59e541cae",
+      "implementation_files": [
+        "multimethod/__init__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "0d28c8bc62c680207ef8f364fa1a40d35bbe96d596c4ec62f08829ae8f3d19d8",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 29,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "67ef1a41bee172557d73e569a95e7934d88dbaebc78f6c4e61c6f3227cebb061"
+      },
+      "reference_sha256": {
+        "multimethod/__init__.py": "7d8921bcc69bafa5cae6daa21821ae6062d33f158795fc099bf0eaed343728f8"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "73e249717afd18128267cc3a52261facc7700f72b336c245ad88da759b6f8229",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 29,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8e3aab7e5c9923605b0f708737ab1c9505ed3bf1e2515b8cb577c25a53df8c0f"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 23737,
+        "agent_initial_chars": 8712,
+        "largest_editable_bytes": 17037,
+        "estimated_input_tokens": 27007,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.074494,
+        "baseline_reservation_yuan": 0.088434
+      }
+    },
+    {
+      "name": "multimethod-c39221c471",
+      "repository": "coady/multimethod",
+      "license": "Apache-2.0",
+      "base_commit": "2e2f67db09a8525439d796141287da0537d22e71",
+      "fix_commit": "c39221c47175b6627aca09ad7ca8f304d330b635",
+      "eligible": true,
+      "task_id": "project-78342d3a89d3a91b6c8d3ae5cc7560344c4d0fa9bc4f79708318ef3c",
+      "title": "multimethod-c39221c471",
+      "source_hash": "58ab5204e3580e0cad936be20de38f59b6439c799db59a7a6cb73769ea0a9054",
+      "implementation_files": [
+        "multimethod/__init__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "fcd1c1901d189d1f8fa072977fcbf9c41068322ea86d1018673bfe782231ad4f",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 33,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "529321959a4ad802f0fb18a4c8935f868d871423d8b89eaea36baac65180269f"
+      },
+      "reference_sha256": {
+        "multimethod/__init__.py": "35528dbaacec3318292b05632ff6229b8c185e9784c452360d210cf54b1905a8"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "3dd2d1ec36e662056cde848a93cc2e018e21dc5b0f877d4aeb193161ac488a3e",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 33,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "2120d55324f955751c879e9f8971adf6de75178bb8704c5fb8fefa04b0affb75"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 24148,
+        "agent_initial_chars": 9287,
+        "largest_editable_bytes": 17069,
+        "estimated_input_tokens": 28253,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.076986,
+        "baseline_reservation_yuan": 0.089256
+      }
+    },
+    {
+      "name": "multimethod-e34ff7361c",
+      "repository": "coady/multimethod",
+      "license": "Apache-2.0",
+      "base_commit": "8b548a3a65bcb4fa028e8c430e3f38956ef53664",
+      "fix_commit": "e34ff7361c73fcaeea26e11c97a74019bb75ef76",
+      "eligible": true,
+      "task_id": "project-fe23957e6f8da924ac574d1e562cc03b5cc8d4d377ab02e7b7c2ed77",
+      "title": "multimethod-e34ff7361c",
+      "source_hash": "f699121330182c586a3ede0b7f2483bf0a174d75b4bcdb12d8726035bac5ff7a",
+      "implementation_files": [
+        "multimethod/__init__.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "99ab03b45189f52979b0f682519a4fbe8e2180e9aaf0e417a532a930309a4ddd",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 32,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a331102e32b05b37ad8302c8e33927b0241b0323c3e5c5d642c8fef797678a50"
+      },
+      "reference_sha256": {
+        "multimethod/__init__.py": "c36a2b3d588ec9e4c4d75df9b9f037ad25b738929eb9894ca54502008cb0d75e"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "957111de807b1ed5e73bea378fbad2820f1cc28b5fe2ae9e40654509a4b64126",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 32,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a474b716aec50a8bcbf42c1933d2b59621cc1100480290ac33ccf2ea265a5a0c"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 24551,
+        "agent_initial_chars": 9308,
+        "largest_editable_bytes": 17358,
+        "estimated_input_tokens": 28402,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.077284,
+        "baseline_reservation_yuan": 0.090062
+      }
+    },
+    {
+      "name": "pyiso8601-81ff287384",
+      "repository": "micktwomey/pyiso8601",
+      "license": "MIT",
+      "base_commit": "e2b4fb06529044a47baa09409e620247daee719a",
+      "fix_commit": "81ff287384424cda10f087a25e2e104d2c02532a",
+      "eligible": true,
+      "task_id": "project-4b015bb72a912e07271d6345c859e733780074e3b26c5c63e9b811b8",
+      "title": "pyiso8601-81ff287384",
+      "source_hash": "7a90e78bf38e96593d28bf03ffd5abd7ae5de1ba4d00cc30e5e2fc17c0e6cf41",
+      "implementation_files": [
+        "iso8601/__init__.py",
+        "iso8601/iso8601.py"
+      ],
+      "test_paths": [
+        "iso8601/test_iso8601.py"
+      ],
+      "manifest_sha256": "1207a93d3c06126570c64dafd8b84db48753f73d037994d5d87083bbd8c19fbc",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 25,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8e13dc4bee940515caa12531d0e1a882f92d914cbbc0e06fed7565a4106d2c91"
+      },
+      "reference_sha256": {
+        "iso8601/iso8601.py": "888f73d67c809ab9ce4c1daab9c910170c4db5ea06759eba749f3629e2f1ff5b"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "14e7bdcda06d0bae93c202bcac068e5a14d965f789f296afd08ad132e9f97fad",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 25,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "9efcaf0464f1c946c10b0d5340fa33fa0279aacdf7c54ddfd94b4f2ab05f79d0"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 9963,
+        "agent_initial_chars": 8190,
+        "largest_editable_bytes": 4922,
+        "estimated_input_tokens": 22515,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.06551,
+        "baseline_reservation_yuan": 0.060886
+      }
+    },
+    {
+      "name": "pyiso8601-b6ca8b0740",
+      "repository": "micktwomey/pyiso8601",
+      "license": "MIT",
+      "base_commit": "d724fec9ab004cf4e7fa8159764c12990a1050db",
+      "fix_commit": "b6ca8b0740a37a344eaa372a451040d287b9f80e",
+      "eligible": true,
+      "task_id": "project-d255b626e3acb1ded26c8c4be08f0609fc2fc41265c274ede417ca0d",
+      "title": "pyiso8601-b6ca8b0740",
+      "source_hash": "547b3e3cae39f54d3ae3d55b1c2b4ee21cbc6140cfcce266f7f27a78a4077550",
+      "implementation_files": [
+        "iso8601/__init__.py",
+        "iso8601/iso8601.py"
+      ],
+      "test_paths": [
+        "iso8601/test_iso8601.py"
+      ],
+      "manifest_sha256": "ae5044fc9a1b18adbc51e3b67973a7d7d1e4c527131ff2c2641d2a0e6879769f",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 37,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "2fc8251ff9ef694f75bba3b13deaacb5d5be9d4883cb25144af08656a6defde3"
+      },
+      "reference_sha256": {
+        "iso8601/iso8601.py": "ff6e8481d4255ca56491a0d15fba6ae237a5bea42107d0f7b64973e5b9c333f1"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "0858a87e14ce9e8583b30c6d69e4e7e7a0d70effb3d80be333e5a6777e073d8a",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 37,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "74bcba94912ff88b8cfd10aaec7c92a693211cb9ffe077802895fcceeb52b51f"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 11683,
+        "agent_initial_chars": 11036,
+        "largest_editable_bytes": 5273,
+        "estimated_input_tokens": 28641,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.077762,
+        "baseline_reservation_yuan": 0.064326
+      }
+    },
+    {
+      "name": "pyiso8601-d724fec9ab",
+      "repository": "micktwomey/pyiso8601",
+      "license": "MIT",
+      "base_commit": "25002f384a2ca05b7d1e0e647e61d82ee1b6d642",
+      "fix_commit": "d724fec9ab004cf4e7fa8159764c12990a1050db",
+      "eligible": true,
+      "task_id": "project-950f3bed6e446fb9c68ad997d23ae48254c91e5c28c58d7eb1a5035a",
+      "title": "pyiso8601-d724fec9ab",
+      "source_hash": "228557cf5fbeef2d5b4e4ac2a676f203611f6a1f51976faa33253defaa272d2d",
+      "implementation_files": [
+        "iso8601/__init__.py",
+        "iso8601/iso8601.py"
+      ],
+      "test_paths": [
+        "iso8601/test_iso8601.py"
+      ],
+      "manifest_sha256": "ee889c5a8d3989fdcb7badbf0668c0fa11c0ae4f52167c0d5b3b13667a3eb424",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 36,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "bc632bc939ca8652d0b33a507e3aea7744a24f0ed3c38a4e254b7372d076aaf0"
+      },
+      "reference_sha256": {
+        "iso8601/iso8601.py": "b0815f23b8f5171c9524f10b2ebb234df43b219a44383031ff580777b0427544"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "48fb6a18dd2e3273ae948daf66415b4e466f42c268d3e2f8649929f1a0b60336",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 36,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "c698ff69913db92eec3fd04507263e67c2d79a9f6bf793e090c269f60c20964d"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 12783,
+        "agent_initial_chars": 12024,
+        "largest_editable_bytes": 5246,
+        "estimated_input_tokens": 30892,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.082264,
+        "baseline_reservation_yuan": 0.066526
+      }
+    },
+    {
+      "name": "pyiso8601-dc7f577cff",
+      "repository": "micktwomey/pyiso8601",
+      "license": "MIT",
+      "base_commit": "e29be0891825a04a377e726b9a8c8331d3b95024",
+      "fix_commit": "dc7f577cff153b9890337645a4e5ca7ba35bd785",
+      "eligible": true,
+      "task_id": "project-7b88f236798183a1d1580d8c2587565f43f724c7486dd7cbb35ae690",
+      "title": "pyiso8601-dc7f577cff",
+      "source_hash": "9fb3c8820f49d7c736e6057f89e0fa35d2565fb65207785d74247ae2b875bc89",
+      "implementation_files": [
+        "iso8601/__init__.py",
+        "iso8601/iso8601.py"
+      ],
+      "test_paths": [
+        "iso8601/test_iso8601.py"
+      ],
+      "manifest_sha256": "6575be69f5bc381b761db5110b82150621598ebc53eb88028877a3585dd67383",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 36,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "0ef3a7914758d2fadbdcd1436ebd53058e5ad77be2e2bfa38a67ee6a2532d18f"
+      },
+      "reference_sha256": {
+        "iso8601/iso8601.py": "dc8b00ea06080528dbfd753552ff390411b3ca1cc1c7221055d8a871306749c1"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "9e6ac308e6bc9415dc93dfb3513df0a887b82953b881c2991bcdb434f7e5ea97",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 36,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "9374cca52c711aa0689db1b23bcc92effd88e8a3935e9fdf41fc30fb470f2991"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 13319,
+        "agent_initial_chars": 12359,
+        "largest_editable_bytes": 5250,
+        "estimated_input_tokens": 31690,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.08386,
+        "baseline_reservation_yuan": 0.067598
+      }
+    },
+    {
+      "name": "pyiso8601-f6cd524499",
+      "repository": "micktwomey/pyiso8601",
+      "license": "MIT",
+      "base_commit": "95e4f414fa3e99cc78d8fb76ab14d9bb3c83685d",
+      "fix_commit": "f6cd524499d6801ca1133106bcd01eb4add99776",
+      "eligible": false,
+      "task_id": "project-cb79bbed1ee6a141ed24d0bce8193976866a6974e13d03e97a53df04",
+      "title": "pyiso8601-f6cd524499",
+      "source_hash": "22c8d5ae096693ce74b599ccfaf655f6e19b10e4df630376fae0535d9b331cd6",
+      "implementation_files": [
+        "iso8601/__init__.py",
+        "iso8601/iso8601.py"
+      ],
+      "test_paths": [
+        "iso8601/test_iso8601.py"
+      ],
+      "manifest_sha256": "3092d102bfbdbf4c8b205ae7a06e11422f6e07a69467e716588cd8e16286cc98",
+      "before": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 46,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "10fc0737ee2a45b04c040ac1283626dc95ccb40960b78efc95df07f084dbc11e"
+      },
+      "reason": "preflight_already_passed"
+    },
+    {
+      "repository": "python-semver/python-semver",
+      "name": "python-semver-9f6894daaf",
+      "base_commit": "f3c7138120d7f49e190bd7c555c6e7eb155b482d",
+      "fix_commit": "9f6894daaf62d55fc37cece10948e7e1cc3dc369",
+      "date": "2026-11-09",
+      "subject": "Fix Version subscripts to honor __index__ (#508)",
+      "reason": "The full test tree contains symlinks to example modules, unsupported by the import profile.",
+      "license": "BSD-3-Clause",
+      "eligible": false
+    },
+    {
+      "name": "tinydb-19066e0313",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "4aa53111d72c9cbaafcdc039211caf49f4face6f",
+      "fix_commit": "19066e03139e904c24410e23901e4b069d715a2e",
+      "eligible": true,
+      "task_id": "project-33866c56e7e4176a7fc2cf47dd7db328c5ee9125d86da28b56f55c84",
+      "title": "tinydb-19066e0313",
+      "source_hash": "81bbf6858990edbbb55989e1b7955c12c0df7d5c76accceaa93752eec89aa365",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "235a79662b63629913442b3de0351dadc21085f951ad78d650c7ce26402e9fd9",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 223,
+        "failed": 1,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "763a4d932a33d2e80e82820503f9492b6f4375e2b2784c8091498cb3a025dc10"
+      },
+      "reference_sha256": {
+        "tinydb/utils.py": "f36c561496bcc5d331ca031ad24ca5c75e3dd728570203f7501d2cb2fe9a2a76"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "7afe91e82fb926907248d0fa8de915cc5035995bd5f1413644fbb16402d14b33",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 223,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "818277d9f576732856fa99c5c6b522afaeee442bf584585462cd947fc869472b"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 98024,
+        "agent_initial_chars": 40158,
+        "largest_editable_bytes": 4861,
+        "estimated_input_tokens": 108466,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.237412,
+        "baseline_reservation_yuan": 0.237008
+      }
+    },
+    {
+      "name": "tinydb-6d7c4fc3e0",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "9c861c410f1069b51a4da8e49aa969230c47d306",
+      "fix_commit": "6d7c4fc3e04d398b1282876514660a33a7897b41",
+      "eligible": true,
+      "task_id": "project-727adcaa03e842dac88c38cf4e40745202e9ac4fd52b92bd717693ea",
+      "title": "tinydb-6d7c4fc3e0",
+      "source_hash": "960ee9a2c9f4a03f8fd9f0d8afec17fbaff4febd977b60fb825d23a988a2db62",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "dbe8ed8862881873905f903377abfec4edcce71e479c20547c3c29752ddba6c1",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 228,
+        "failed": 2,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "de625563ba444f13294bfe7a2022744570f481a2a7fcbaa576cbc9e7b2f7781f"
+      },
+      "reference_sha256": {
+        "tinydb/queries.py": "846d94c7406ef66baf9e45a7401f015b49a39253fb2000f81be818fdeb7f6c23"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "cabb71d4c784c9a745a793559c64e333130811c6116acfd9dc88d0e1c7cb35cd",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 228,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "14414f8dcb7c6f633f02b9562cbacc1cfc9ee860447c180e810a685b58de8d1e"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 100905,
+        "agent_initial_chars": 41499,
+        "largest_editable_bytes": 16535,
+        "estimated_input_tokens": 111867,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.244214,
+        "baseline_reservation_yuan": 0.24277
+      }
+    },
+    {
+      "name": "tinydb-717616bc3a",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+      "fix_commit": "717616bc3a74baa4da4dd75092b6039d427f4f16",
+      "eligible": true,
+      "task_id": "project-2240f0fe8a74699e554069e1c5094b13b49c1999ebc518be92082fe6",
+      "title": "tinydb-717616bc3a",
+      "source_hash": "6fb36ce0e203d18cafd858a5ef295bd5e65c2ab326feb24c062092f7b96fb0ab",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "d42f7a658cc8f30a4fff2f88292f0dcee62530b5ac8a0e404ee02d85699d3f05",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 228,
+        "failed": 1,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "ffd6c746bad67c1d92400ec8ff561eb5eae0a69461a3193141a9c89b985d893a"
+      },
+      "reference_sha256": {
+        "tinydb/table.py": "fb0568fd2005fadbc7192ea7f681ff7bdec6124747eeba1a649ff6bd71fe217c"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "aa9472d24f8f449848949fb816f3223561112a2b7a54a274edef25cbfbb1f0ae",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 228,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "edccdd7b9c0e8cc35195714847e4aa2850f29634cc5aae3dac59d9f224ac1599"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 100073,
+        "agent_initial_chars": 41202,
+        "largest_editable_bytes": 29587,
+        "estimated_input_tokens": 111067,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.242614,
+        "baseline_reservation_yuan": 0.241106
+      }
+    },
+    {
+      "name": "tinydb-811910ccf6",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "f296847b2440f24b595e0b2c9751875179363ef6",
+      "fix_commit": "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+      "eligible": true,
+      "task_id": "project-40bca0d8e484a4ba32a9b023b2c8325dd0805d63d56341c0c0d8a2f0",
+      "title": "tinydb-811910ccf6",
+      "source_hash": "38c3affa173d6b2005d16ac3725fddc17d22830887bda939425578620001313f",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "65dbc420df07c7dfc4f7c5cbd26c4ad2fa77939065b4798dd8b11ac8b68fc6b0",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 233,
+        "failed": 3,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "035853999af7457e6451f2f134279d80f3fabdfb057b91920f9611eceefb6309"
+      },
+      "reference_sha256": {
+        "tinydb/queries.py": "32030e31535e6915fa3bd903716456bc109679746304aa28cf00bcff15327830"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "354711cc1cca8c42d70e82ede9040bb959bedc4b35014d824b05c5b590a86f01",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 233,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "67462ae1d8bdfb7c9c6a738428807db771cc86ce8a7f49b291b9ea91e9d6430a"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 103117,
+        "agent_initial_chars": 43572,
+        "largest_editable_bytes": 17202,
+        "estimated_input_tokens": 116572,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.253624,
+        "baseline_reservation_yuan": 0.247194
+      }
+    },
+    {
+      "name": "tinydb-bd034d0e95",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "19066e03139e904c24410e23901e4b069d715a2e",
+      "fix_commit": "bd034d0e95d64a1da0e86387daa950eed3534fff",
+      "eligible": true,
+      "task_id": "project-774ee875573db474e4f57372400b7679599ae552afc7bb62901b4861",
+      "title": "tinydb-bd034d0e95",
+      "source_hash": "057ab66c679eafe9c60b798f23c9d3c4029179798635a32bcebe9700b5d1a753",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "440eb94e274285c2b6ebbe88fff43b0edb3e57ea7369057d0870d57e027a40ab",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 225,
+        "failed": 2,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "17a6eee72c244291e737946c518c6031b2f1f32dd0122d4e52474f16cf184cb7"
+      },
+      "reference_sha256": {
+        "tinydb/table.py": "cbca9927fa6a85e65e481f776f402de358fffa761775634b6db2c4a1b347ce4c"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "c27df8d688edfd2c825bd774df158dfcb34dffc493388724c0d1d7e38b3fb1f6",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 225,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "96fe25b44311e2e79030c3d5a8b3e345c6558ed8edddf8e68ddcc9ba70d286c2"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 99124,
+        "agent_initial_chars": 41233,
+        "largest_editable_bytes": 29041,
+        "estimated_input_tokens": 110893,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.242266,
+        "baseline_reservation_yuan": 0.239208
+      }
+    },
+    {
+      "name": "tinydb-e83efcdf7d",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "18d73a15066a04c77f19ae9a8c03d582bd344c0d",
+      "fix_commit": "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+      "eligible": true,
+      "task_id": "project-c666ab0d8c9e68de54b0ee33c89a27361863f3d12b54501d390d2ae1",
+      "title": "tinydb-e83efcdf7d",
+      "source_hash": "c5fb4e6345290c7b13897f9d9af7484c96e09cbd2011c3acfc0e86cc16352a7e",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "ff879ad29962cf822462bee265489f0ce4c666f003f1491c4dfcbf32dff9d553",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 227,
+        "failed": 1,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "2d4ee4b495e2934e35cdaf36a0d12ba678b5dab21ca49ca7799f0186b0d9003b"
+      },
+      "reference_sha256": {
+        "tinydb/queries.py": "8377d4af99c27581eef1a41a7229eb641f40c32f1a3cb531986289ae2809a10c"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "48f77b8af355bbc6a084b03fb752444a1363ab36fef157e1cf1bf8d57cbf645c",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 227,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "7e19678ba91ff7b817044eb7c23526bafc0281af0eb38134761d9945fcb0d994"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 99855,
+        "agent_initial_chars": 41178,
+        "largest_editable_bytes": 16238,
+        "estimated_input_tokens": 110964,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.242408,
+        "baseline_reservation_yuan": 0.24067
+      }
+    },
+    {
+      "name": "tinydb-f296847b24",
+      "repository": "msiemens/tinydb",
+      "license": "MIT",
+      "base_commit": "89dd439d394b61228d6ee39f59f6466a1bf4028e",
+      "fix_commit": "f296847b2440f24b595e0b2c9751875179363ef6",
+      "eligible": true,
+      "task_id": "project-2c4473a990065329bc8d39f03b8afaf41225753336e86f78e6047a7a",
+      "title": "tinydb-f296847b24",
+      "source_hash": "ae968ce260af71ff45590997af039af9267c66ca0c16dc2140de36a45327ef7d",
+      "implementation_files": [
+        "tinydb/__init__.py",
+        "tinydb/database.py",
+        "tinydb/middlewares.py",
+        "tinydb/mypy_plugin.py",
+        "tinydb/operations.py",
+        "tinydb/queries.py",
+        "tinydb/storages.py",
+        "tinydb/table.py",
+        "tinydb/utils.py",
+        "tinydb/version.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "416a65d2f7255b59850704cefb1efa4a55efecf9159cdb951b598fbe57a22a43",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 230,
+        "failed": 2,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "e1dd4b1a4f8137f2fd0aa5d901007185ec926a97f5158fbee8371ca6e2d1d297"
+      },
+      "reference_sha256": {
+        "tinydb/queries.py": "e58259158a4f2168002fd8dd7c92411b49af8035ff2b9914944eaa0a628ccc1a"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "0799e6a152ef63553fa0ef84614b5ae98bbef284117a470ecf0e37769103d4e0",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 230,
+        "failed": 0,
+        "skipped": 1,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8da56ffb3afa7bef70a578e145faa5c41e07fb6017b7bd1f2a03068127826ee3"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 101531,
+        "agent_initial_chars": 42065,
+        "largest_editable_bytes": 16813,
+        "estimated_input_tokens": 113159,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.246798,
+        "baseline_reservation_yuan": 0.244022
+      }
+    },
+    {
+      "name": "tokenize-rt-00b1b27f1b",
+      "repository": "asottile/tokenize-rt",
+      "license": "MIT",
+      "base_commit": "92fa4712eea44db57b3b3543d0fde8bbe3bf0315",
+      "fix_commit": "00b1b27f1b2c78bef19a76e3a6de68c6e3ac3381",
+      "eligible": false,
+      "task_id": "project-b542149ae39320c6686c7504ef8fae70df4f470b86aa3c73edd668b6",
+      "title": "tokenize-rt-00b1b27f1b",
+      "source_hash": "427d9d1704f6197ffe958b3dbfe998a61bc8c257ae885931c6430a726a461e78",
+      "implementation_files": [
+        "tokenize_rt.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "a0fbfc2f888426b12f493e0f5afba0f7a9a10fa6d0d89ed903fbac551db3ff41",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 44,
+        "failed": 4,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "b2d520c36148b2858a53fc190f85ec83430d074801edb8dcfb40f3e7e47358d5"
+      },
+      "reference_sha256": {
+        "tokenize_rt.py": "986198447125b64bc4ffaba01219856293f6642ef8800f5d9b0b82f3db3c37f8"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "9071179828571185cbe3b6120b20d7e612f6448b3d1bb1eb6bb2c1465badad36",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 44,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "70fdee51cd266a217e54385ebd8fd16514764678ed94aec1e7fb8ce339ca234a"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "tokenize-rt-0c1b213176",
+      "repository": "asottile/tokenize-rt",
+      "license": "MIT",
+      "base_commit": "cc52eed143799d7b3d3b300aa7a9b0db10d6ed95",
+      "fix_commit": "0c1b2131766c88619923ed392875d1f85eb97835",
+      "eligible": false,
+      "task_id": "project-7e083525e59a40da50001bcf565f3cab75b62d9b91e444e17f07bd1c",
+      "title": "tokenize-rt-0c1b213176",
+      "source_hash": "18b8649459378cbfb017720fb146526f311414214a12ca3ad43154a9b5636374",
+      "implementation_files": [
+        "tokenize_rt.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "6514c61fa02e0a81204de7bdf795747496a2303f6cb615b68e570f04526171b4",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 46,
+        "failed": 4,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "4a36ffb0e19d3a5a91ebc71dd43c91d9dff199517d12a8e4068cdb92b60e9717"
+      },
+      "reference_sha256": {
+        "tokenize_rt.py": "4f7a4acc7ac093ea27b8ab91a87f9947b18be9a3e1436d9d2f36d9d912e21227"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "7ee338382b9a9007966e5423cd781e2cc350764339758038df19d07ee8ce15d8",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 46,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "32ce04de8576acb6a869ba2606c6fa710ba4a833c359b6bef67d262171b85e4a"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "tokenize-rt-0d214dc281",
+      "repository": "asottile/tokenize-rt",
+      "license": "MIT",
+      "base_commit": "7f89433be049d73e189a903485a93bdf3e56f1a0",
+      "fix_commit": "0d214dc28105c35d866e98212e9953221a652d19",
+      "eligible": false,
+      "task_id": "project-41511440d6c290ea1a236dfe19e815d0ec376fa56ebfeea59cf1d4f6",
+      "title": "tokenize-rt-0d214dc281",
+      "source_hash": "5e449e137bd8ac175c412c745f47239a2322c491853005a390eb1a4689082efe",
+      "implementation_files": [
+        "tokenize_rt.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "5d183143a0c909bf73166114a2ec46cf1f2705907e88683e593d62d93706f3da",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 45,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "15dcdfeb6183df2f218a2cf9e34cfa28355fb61a3a44411584509d43dca9fbdb"
+      },
+      "reference_sha256": {
+        "tokenize_rt.py": "24a140e56a5a3b13a7e31234ac072f7410abe77626e27a1e523c7f045868e45c"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "5434e808ceed51b27e4920fd187db773def2a72b740d070e12dca610841e6c79",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 45,
+        "failed": 3,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d7c56d7c984d9d4a557bc0e67430769e7978a3ddc49196578aa51f0a24aa75c5"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "tokenize-rt-32e62360ac",
+      "repository": "asottile/tokenize-rt",
+      "license": "MIT",
+      "base_commit": "75de5c5c84e105531bd2702fae81ba973e40d830",
+      "fix_commit": "32e62360acc5f0eb311ce0197ecfd57875f90066",
+      "eligible": false,
+      "task_id": "project-4b3a8bfc12b323e8e9b7be1f6766e96b89a0fb9610333eed9176de14",
+      "title": "tokenize-rt-32e62360ac",
+      "source_hash": "0c1c3bf693669b660cc455350171c432b1e962c2d36d157c16349b0b000dc8c5",
+      "implementation_files": [
+        "tokenize_rt.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "2b59ddcedb63d4ca4fa50a31cfaa84d82e5df28ebe8412ae0c244fe4a13b9fd1",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d3897d58ea5b3250b872cbe1489f03a4ea8f1814706b906cb2cbc02375f8dc8f"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "tokenize-rt-cb7836bd8c",
+      "repository": "asottile/tokenize-rt",
+      "license": "MIT",
+      "base_commit": "106600ddff11a88554f5fa026db0f4454ec6b3ac",
+      "fix_commit": "cb7836bd8cfefaacd84b412a0fba10fcc3b353b8",
+      "eligible": true,
+      "task_id": "project-3ce458a66b0362adc928d91ef8fbc676837988f8fc0cb94ac56afd83",
+      "title": "tokenize-rt-cb7836bd8c",
+      "source_hash": "d88d77c862fecdca12cb8814cdd47e9c5e28c0cb8718191e549cfc7f8f39e3f6",
+      "implementation_files": [
+        "tokenize_rt.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "63892d18062db5dfb9f98143c94f86e508eafe80d55cbe6dfdb30e01ca634675",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 39,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d1610d2a08925e7ac71b0c4e77aeb0e7eb2b25b2351ad2548b446eab2072f35e"
+      },
+      "reference_sha256": {
+        "tokenize_rt.py": "320ddf338cb228f7cd8ad6522c2c996d3df63d216aa441bae6cbe22307ceda95"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "3a62a407bbcfed61467920e1e61b1a63a80cc2450c4dcc370bd3a94402346c11",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 39,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "dd020f83a89154ffbefd24873169e9993d1d92be0ab8edb147713076e793a29f"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 12097,
+        "agent_initial_chars": 10246,
+        "largest_editable_bytes": 5797,
+        "estimated_input_tokens": 27161,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.074802,
+        "baseline_reservation_yuan": 0.065154
+      }
+    },
+    {
+      "repository": "uiri/toml",
+      "name": "toml-06f54ed2a0",
+      "base_commit": "7ffcfa3a08ffdbead6c814bcbb7c3fcd1f3a499d",
+      "fix_commit": "06f54ed2a063cdae04424baea0611fb5b281f82b",
+      "date": "2023-10-08",
+      "subject": "Fix #430: list index out of range (#431)",
+      "reason": "Upstream test_api.py expects external toml-test valid/invalid fixtures, absent from the pinned revision.",
+      "license": "MIT",
+      "eligible": false
+    },
+    {
+      "name": "toolz-5a7e078c94",
+      "repository": "pytoolz/toolz",
+      "license": "BSD-3-Clause",
+      "base_commit": "1fb2b9f1b69ab664a264944f4eafc290acce127d",
+      "fix_commit": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+      "eligible": false,
+      "task_id": "project-4b80fd3193ab08c82a2685df6f67d3396ca48fbe6d20349cb8512d6f",
+      "title": "toolz-5a7e078c94",
+      "source_hash": "a5f10b9750d1c13a3f8f238bb2c09b3ac8a887d3a0ff5edfa3e201e74cd2df4d",
+      "implementation_files": [
+        "tlz/__init__.py",
+        "tlz/_build_tlz.py",
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "test_paths": [
+        "toolz/tests",
+        "toolz/sandbox/tests"
+      ],
+      "manifest_sha256": "1805f0833363978dd52b867b564b947e974e932a7f3ae9c6e9c3adfbb38a3fa6",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 186,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8e2ced5f8fcd761c555978da373b760b51c61816bdc44ce79ad0d1633cde6b34"
+      },
+      "reference_sha256": {
+        "toolz/itertoolz.py": "a703a14f11c5debf4b875cecb24d1b5c3dd8f98e48faca5d3063c5ad84b26ebc"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "402a95ceaaa5f7bc239ffdf3e9b41450839aefb60033307d259ba2736e2ad1fb",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 186,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "453f67aaec4528a6e95e29a89ebf8e77b698c4567ce8f3cf7b438d7d6d5512ec"
+      },
+      "reason": "reference_verifier_failed"
+    },
+    {
+      "name": "toolz-c696ac6f3c",
+      "repository": "pytoolz/toolz",
+      "license": "BSD-3-Clause",
+      "base_commit": "adc70fd6231e895df47d080084ff234f65050e0b",
+      "fix_commit": "c696ac6f3c2962b370fe8dda78c64cf2564e1457",
+      "eligible": false,
+      "task_id": "project-91cea74c58b8e757d39e17b5b85e71712b483f6910ce132e7aa1455b",
+      "title": "toolz-c696ac6f3c",
+      "source_hash": "466a885673380b2027f35a8471196be336f036874418dc07edc386a274a3029c",
+      "implementation_files": [
+        "tlz/__init__.py",
+        "tlz/_build_tlz.py",
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "test_paths": [
+        "toolz/tests",
+        "toolz/sandbox/tests"
+      ],
+      "manifest_sha256": "7d39e45a07485e818b0ce1c3e5251b7b86ed6ca3d1b7aa87d8159748a4b1791e",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": 2,
+        "tests": 0,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "a0168bde0cf9722317ce2141a302ee0240ddb03acb33f81dc3837362bbf3a656"
+      },
+      "reason": "preflight_environment_missing"
+    },
+    {
+      "name": "toolz-d2eba0374a",
+      "repository": "pytoolz/toolz",
+      "license": "BSD-3-Clause",
+      "base_commit": "55ce42dc3b6f786ed9d4e38633cc5cfe3622a526",
+      "fix_commit": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+      "eligible": false,
+      "task_id": "project-edd3fbb7cb6bbb7ddf6f20d2e33ef9d137c0802b185870060e760cc0",
+      "title": "toolz-d2eba0374a",
+      "source_hash": "56d7725f1e9459b3c6a46aefe493218d88b5371b74bfa4f929803c78ba201c1c",
+      "implementation_files": [
+        "tlz/__init__.py",
+        "tlz/_build_tlz.py",
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "test_paths": [
+        "toolz/tests",
+        "toolz/sandbox/tests"
+      ],
+      "manifest_sha256": "9c08d9c82b7d365b4f45d1ca1d897e27e97ac4ff5a2615bc2c5735c47b75ea32",
+      "before": {
+        "complete": false,
+        "passed": false,
+        "exit_code": -9,
+        "tests": 0,
+        "failed": null,
+        "skipped": null,
+        "runner": "podman",
+        "timed_out": true,
+        "truncated": false,
+        "output_sha256": "9a4181895f0184aaa62388e5b1966d0290b6d2415fbdf2a50ab717bfda612fbc"
+      },
+      "reason": "preflight_timed_out"
+    },
+    {
+      "name": "uritemplate-9a3307e54b",
+      "repository": "python-hyper/uritemplate",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "base_commit": "0ba02f65ded9f03b522b9809bead0c4a144a80d3",
+      "fix_commit": "9a3307e54bf7c8b7d1dab9df5bb35a59d2816939",
+      "eligible": true,
+      "task_id": "project-a762934a8b4d7fe65e68ac1072a96bc204278ea4c26681181e5b24dc",
+      "title": "uritemplate-9a3307e54b",
+      "source_hash": "b3422c1e3965111dfa413eaa6bf4283a0c36f95cbde28dd2692a3721d10ca3e4",
+      "implementation_files": [
+        "uritemplate/__init__.py",
+        "uritemplate/api.py",
+        "uritemplate/orderedset.py",
+        "uritemplate/template.py",
+        "uritemplate/variable.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "c212eb04c9ee686f62bbfca8c6f389bd4b4e27b07bc160dd331cce985f528611",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 58,
+        "failed": 2,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "8abcc38f32f1b2e3cab7e6bb797d5ac7ad8369c3a62b47c495c2c3cf760e6cd1"
+      },
+      "reference_sha256": {
+        "uritemplate/variable.py": "670993165a9046fa7d4ddf4549b3f80a8f67d6551e7d9635eff2bf8efd654c16"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "023b16c13f8053700645c94ddd4f49e143d1a3385a71db0cb6658b61607997b7",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 58,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "1a605172079f0987db274aac3468feecb3112cf8f4f1478bc8f97426d33e1e51"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 35979,
+        "agent_initial_chars": 16518,
+        "largest_editable_bytes": 12915,
+        "estimated_input_tokens": 45675,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.11183,
+        "baseline_reservation_yuan": 0.112918
+      }
+    },
+    {
+      "name": "uritemplate-abb1308fa8",
+      "repository": "python-hyper/uritemplate",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "base_commit": "21afcf2c35f21034124a230abebd1157cbee8265",
+      "fix_commit": "abb1308fa8b7c50eb79e9f07ee448a76c7449847",
+      "eligible": true,
+      "task_id": "project-f51d4e07db5d6de41777fefc6efab97e8b33370b120e581597d037fc",
+      "title": "uritemplate-abb1308fa8",
+      "source_hash": "cb687eb4623f69bdec7e6aded7ca659257b43cdcf9ac7b756aea6f0fa5bc7486",
+      "implementation_files": [
+        "uritemplate/__init__.py",
+        "uritemplate/api.py",
+        "uritemplate/orderedset.py",
+        "uritemplate/template.py",
+        "uritemplate/variable.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "221d37048a89f8169042aa3918076aec2cc99b1d3988639b2157ced8eb474c31",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 60,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "960a79bd7940953f414b177a04c8e4622ad8718e5c17320070dcf3036551ff03"
+      },
+      "reference_sha256": {
+        "uritemplate/variable.py": "2bdec337373a3429621900e910a15f228e8145e0970b2a60d2359cd8a173f9bd"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "ad72eb8c0e174827b884067fe94baeff54ba2547b6223ec11eaf459d19fb165f",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 60,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "7163b35ec4db2e73bbb4d4a9b847b9a695966e4d209909c6a90ea5291dc1e384"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 30223,
+        "agent_initial_chars": 14669,
+        "largest_editable_bytes": 11532,
+        "estimated_input_tokens": 40540,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.10156,
+        "baseline_reservation_yuan": 0.101406
+      }
+    },
+    {
+      "name": "uritemplate-afe23f8a58",
+      "repository": "python-hyper/uritemplate",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "base_commit": "61e7dad2638e30cedd53789455b3e3a45f424381",
+      "fix_commit": "afe23f8a587a1b05fe4f955125f745e2c35c18d3",
+      "eligible": true,
+      "task_id": "project-b3cd79965e1274d38963f938fa100777c4776a1c5a533a9b7f8e9789",
+      "title": "uritemplate-afe23f8a58",
+      "source_hash": "84f650b19020c691068c791112c250cff3e1b1396f411257681284c22551b5d3",
+      "implementation_files": [
+        "uritemplate/__init__.py",
+        "uritemplate/api.py",
+        "uritemplate/orderedset.py",
+        "uritemplate/template.py",
+        "uritemplate/variable.py"
+      ],
+      "test_paths": [
+        "tests"
+      ],
+      "manifest_sha256": "8a78f919ac22b1d5d09863c53351b4ded90a3a804a388356c3424e39fe74d2cd",
+      "before": {
+        "complete": true,
+        "passed": false,
+        "exit_code": 1,
+        "tests": 61,
+        "failed": 1,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "d5a01af9c41ea4f222d6b26375884c99bacebc1d289e1daed0612ccc6f3025f0"
+      },
+      "reference_sha256": {
+        "uritemplate/variable.py": "a40388cf4ebf72a3c921c0ba09cc3b8087766bb89f0afd410ebc63a8305d5329"
+      },
+      "approval": {
+        "actor": "脚本自动批准",
+        "human_review": false,
+        "endpoint": "POST /api/runs/{run_id}/approve",
+        "http_status": 200,
+        "proposal_digest": "48ede85b36d6f5487e747727a1ac711ea159a4b8f862335974fc2b04c804a6b3",
+        "expected_version": 5
+      },
+      "after": {
+        "complete": true,
+        "passed": true,
+        "exit_code": 0,
+        "tests": 61,
+        "failed": 0,
+        "skipped": 0,
+        "runner": "podman",
+        "timed_out": false,
+        "truncated": false,
+        "output_sha256": "c927ae3e25a78fbd2e3a6adac2b8923165488cc9b0667a58302367924d4bab4d"
+      },
+      "estimate": {
+        "assumed_calls": 5,
+        "maximum_calls": 9,
+        "baseline_request_bytes": 31086,
+        "agent_initial_chars": 15667,
+        "largest_editable_bytes": 11503,
+        "estimated_input_tokens": 42748,
+        "assumed_output_tokens": 2560,
+        "estimated_peak_yuan": 0.105976,
+        "baseline_reservation_yuan": 0.103132
+      }
+    }
+  ],
+  "oci_evidence": "Reconciliation of prior OCI executions; no new container or model calls",
+  "cohorts": [
+    {
+      "screening_plan_sha256": "063e24cbe266c7234e7a0a7c96f5a3b5f8fb76eca01690e040960424b3c9fda9",
+      "candidate_manifest_sha256": "3da6383efe612cf2d44db0c8f9b02d73b592b00820c0100ef4eaa7a32611346b",
+      "screening_scripts_sha256": {
+        "benchmark_real_bugs.py": "e56a3f2b87a5b42b2a31b7703ad3946dc572df7b4d9abdb445a41d9dd0dc32ee",
+        "benchmark_real_bugs_data.py": "28306f726f793bfbf7d6c3a74c758503479e2c2aa8fd016f4cbb0b72dde7a1dc",
+        "benchmark_quixbugs.py": "8b85442c2e164d14ca8e9ae7e5735ff7fa39dbc4ce00cd3caa5d94ba38955a4f",
+        "benchmark_meter.py": "c70f5d535cb3e44eda96956a2324ea6f86967791fb1433bd30e2a99483f66a45",
+        "check_quixbugs_benchmark.py": "06ca56b035d2cfd56b6cbb12ba4ef30dbd0e9f0bcf24aedf3decfa878173ce9a"
+      },
+      "candidates": 67
+    },
+    {
+      "screening_plan_sha256": "d6cae4170a6c381a4bff1346196a32adf30f4bbe62d185bed7de9b294c587250",
+      "candidate_manifest_sha256": "de9d434b2b73e89e8eff9e3c9b9aaa49cb5125f5c895c5bab770e3d7cee3f42c",
+      "screening_scripts_sha256": {
+        "benchmark_real_bugs.py": "e56a3f2b87a5b42b2a31b7703ad3946dc572df7b4d9abdb445a41d9dd0dc32ee",
+        "benchmark_real_bugs_data.py": "28306f726f793bfbf7d6c3a74c758503479e2c2aa8fd016f4cbb0b72dde7a1dc",
+        "benchmark_quixbugs.py": "8b85442c2e164d14ca8e9ae7e5735ff7fa39dbc4ce00cd3caa5d94ba38955a4f",
+        "benchmark_meter.py": "c70f5d535cb3e44eda96956a2324ea6f86967791fb1433bd30e2a99483f66a45",
+        "check_quixbugs_benchmark.py": "06ca56b035d2cfd56b6cbb12ba4ef30dbd0e9f0bcf24aedf3decfa878173ce9a"
+      },
+      "candidates": 19
+    }
+  ],
+  "plan_sha256": "0d8e900dd1bda089cdce96eb8bf9ab457054310f365c48d0efee1cfef871f5c1"
+}

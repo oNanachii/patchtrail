@@ -1,0 +1,98 @@
+{
+  "plan_sha256": "0d8e900dd1bda089cdce96eb8bf9ab457054310f365c48d0efee1cfef871f5c1",
+  "candidates": 86,
+  "eligible": 43,
+  "eligible_repositories": [
+    "PyCQA/mccabe",
+    "asottile/tokenize-rt",
+    "coady/multimethod",
+    "executablebooks/mdurl",
+    "facelessuser/bracex",
+    "icholy/durationpy",
+    "konradhalas/dacite",
+    "mewwts/addict",
+    "micktwomey/pyiso8601",
+    "msiemens/tinydb",
+    "nficano/humps",
+    "python-hyper/uritemplate",
+    "sgillies/affine",
+    "toumorokoshi/deepmerge"
+  ],
+  "offline_external_calls": 0,
+  "assumed_paired_calls": 215,
+  "maximum_paired_calls": 387,
+  "estimated_peak_yuan": 5.352928,
+  "registered_repositories": 24,
+  "registered_candidates_by_cohort": [
+    67,
+    19
+  ],
+  "eligible_by_cohort": [
+    27,
+    16
+  ],
+  "materialized_candidates": 80,
+  "earliest_fix": "2013-10-17",
+  "latest_fix": "2026-11-27",
+  "fixes_since_2025": 24,
+  "eligible_by_repository": {
+    "PyCQA/mccabe": 1,
+    "asottile/tokenize-rt": 1,
+    "coady/multimethod": 4,
+    "executablebooks/mdurl": 2,
+    "facelessuser/bracex": 1,
+    "icholy/durationpy": 6,
+    "konradhalas/dacite": 2,
+    "mewwts/addict": 2,
+    "micktwomey/pyiso8601": 4,
+    "msiemens/tinydb": 7,
+    "nficano/humps": 2,
+    "python-hyper/uritemplate": 3,
+    "sgillies/affine": 1,
+    "toumorokoshi/deepmerge": 7
+  },
+  "exclusions": {
+    "reference_verifier_failed": 8,
+    "preflight_environment_missing": 8,
+    "preflight_already_passed": 3,
+    "reference_proposal_context_budget": 9,
+    "preflight_timed_out": 5,
+    "preflight_unconfirmed": 4,
+    "The unmodified tests import the third-party whatever package, unavailable in the fixed pytest image.": 1,
+    "Complete locale suite needs gettext resources outside the text import profile.": 1,
+    "Only allowlisted text source and test files can be imported": 1,
+    "128 KiB per-file import limit exceeded: more_itertools/more.py": 1,
+    "The full test tree contains symlinks to example modules, unsupported by the import profile.": 1,
+    "Upstream test_api.py expects external toml-test valid/invalid fixtures, absent from the pinned revision.": 1
+  },
+  "recommended_new_cap_yuan": 8,
+  "suggested_cap_authorized": false,
+  "actual_provider_cost_yuan": 0,
+  "control_audit": {
+    "passed": true,
+    "plan_sha256": "0d8e900dd1bda089cdce96eb8bf9ab457054310f365c48d0efee1cfef871f5c1",
+    "verified_eligible_cases": 43,
+    "verified_oci_results": 86,
+    "checked_reference_files": 45,
+    "external_model_calls": 0
+  },
+  "test_evidence": {
+    "python_unittest": 294,
+    "frontend_node": 56,
+    "ruff": "passed",
+    "typescript": "passed",
+    "production_build": "passed",
+    "tracked_web_output_changes": 0
+  },
+  "runner": {
+    "vm_arch": "arm64",
+    "image_arch": "amd64",
+    "python": "3.12.16",
+    "pytest": "9.0.3",
+    "image_id": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
+    "cpu_limit": 0.5,
+    "timeout_seconds": 20
+  },
+  "largest_editable_bytes": 29587,
+  "tasks_with_editable_file_above_16_KiB": 11
+}
