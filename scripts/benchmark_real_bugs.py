@@ -20,7 +20,8 @@ from patchtrail.service import RunService
 from patchtrail.workspace import WorkspaceError
 from scripts.benchmark_meter import Meter, PEAK_RATES, estimate_request
 from scripts.benchmark_quixbugs import (MeteredAgent, approve_http, baseline_payload, run_agent,
-                                       run_baseline, save, summarize, utcnow)
+                                       run_baseline, save, utcnow)
+from scripts.benchmark_real_bugs_paid import claim_once, classify, summarize_paid
 from scripts.check_quixbugs_benchmark import verify as verify_paired
 
 HERE = Path(__file__).resolve().parent
@@ -204,7 +205,7 @@ def paired_preflight(service, task, frozen):
     return receipt
 
 
-def start_paired(service, app, dataset, plan, directory, cap, plan_path):
+def start_paired(service, app, dataset, plan, directory, cap):
     eligible = verify_plan(plan)
     if not eligible or plan['environment'] != environment(service.settings):
         raise ValueError('Paid run requires eligible cases and the frozen environment')
@@ -225,11 +226,8 @@ def start_paired(service, app, dataset, plan, directory, cap, plan_path):
     service.provider = MeteredAgent(service.settings, meter)
     record = {'state': 'running', 'plan_sha256': plan['plan_sha256'], 'environment': plan['environment'],
               'calls_artifact': 'calls.json', 'cap_yuan': cap, 'cases': cases}
-    # Exclusive marker beside the frozen plan prevents accidental duplicate dispatches.
-    with plan_path.with_suffix('.paid-started').open('x', encoding='utf-8') as marker:
-        marker.write(str(directory.resolve()) + '\n')
-        marker.flush()
-        os.fsync(marker.fileno())
+    claim_once(plan['plan_sha256'], directory)
+    record['paid_protocol_sha256'] = digest((HERE / 'benchmark_real_bugs_paid.py').read_bytes())
     artifact = directory / 'paired.json'
     save(artifact, record)
     try:
@@ -246,8 +244,9 @@ def start_paired(service, app, dataset, plan, directory, cap, plan_path):
                                                 source_paths=frozen['implementation_files'])
                 else:
                     case[method] = run_agent(service, app, task, receipt, meter)
+                classify(case[method], frozen)
                 case.pop('pending_method')
-                record.update(cost=meter.summary(), summary=summarize(record))
+                record.update(cost=meter.summary(), summary=summarize_paid(record))
                 save(artifact, record)
                 if meter.stopped:
                     break
@@ -258,7 +257,7 @@ def start_paired(service, app, dataset, plan, directory, cap, plan_path):
         record['state'] = 'interrupted'
         raise
     finally:
-        record.update(cost=meter.summary(), summary=summarize(record))
+        record.update(cost=meter.summary(), summary=summarize_paid(record))
         save(artifact, record)
     return artifact
 
@@ -274,10 +273,11 @@ def report(plan, paired_path=None):
     if paired_path:
         record = json.loads(paired_path.read_bytes())
         if (record['plan_sha256'] != plan['plan_sha256'] or record['environment'] != plan['environment']
+                or record.get('paid_protocol_sha256') != digest((HERE / 'benchmark_real_bugs_paid.py').read_bytes())
                 or [c['name'] for c in record['cases']] != [c['name'] for c in cases]
                 or any(c['source_hash'] != f['source_hash'] for c, f in zip(record['cases'], cases))):
             raise ValueError('Result does not match frozen plan')
-        result['paid_audit'] = verify_paired(paired_path, task_titles={c['name']: c['title'] for c in cases})
+        result['paid_audit'] = verify_paired(paired_path, task_titles={c['name']: c['title'] for c in cases}, frozen_cases=cases)
         if not result['paid_audit']['passed']:
             raise ValueError(result['paid_audit']['errors'])
         result['paired_summary'] = record['summary']
@@ -336,7 +336,7 @@ def main(argv=None):
                 output.write('\n')
             print(json.dumps(report(plan), ensure_ascii=False))
         else:
-            artifact = start_paired(service, app, dataset, plan, directory, args.cap_yuan, args.plan)
+            artifact = start_paired(service, app, dataset, plan, directory, args.cap_yuan)
             print(json.dumps(report(plan, artifact), ensure_ascii=False))
 
 

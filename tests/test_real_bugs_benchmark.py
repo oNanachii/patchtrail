@@ -94,7 +94,6 @@ class BenchmarkTests(unittest.TestCase):
 
     def run_pair(self, cap):
         plan = self.plan()
-        path = self.root / 'plan.json'
         output = self.root / 'paid'
         output.mkdir()
         files = [{'path': 'score.py', 'content': 'score = 2\n'}]
@@ -118,10 +117,10 @@ class BenchmarkTests(unittest.TestCase):
         def fake_meter(*args, **kwargs):
             return Meter(*args, **kwargs, transport=httpx.MockTransport(respond))
 
-        with patch.object(bench, 'Meter', side_effect=fake_meter):
-            artifact = bench.start_paired(self.service, self.app, self.dataset, plan, output, cap, path)
+        with patch.object(bench, 'Meter', side_effect=fake_meter), patch.object(Path, 'home', return_value=self.root):
+            artifact = bench.start_paired(self.service, self.app, self.dataset, plan, output, cap)
             with self.assertRaises(FileExistsError):
-                bench.start_paired(self.service, self.app, self.dataset, plan, output, cap, path)
+                bench.start_paired(self.service, self.app, self.dataset, plan, output, cap)
         return bench.report(plan, artifact)
 
     def test_both_methods_pair_and_offline_reconciliation(self):
