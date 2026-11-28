@@ -41,13 +41,14 @@ class BenchmarkTests(unittest.TestCase):
         (source / 'test_score.py').write_text('from score import score\ndef test_value(): assert score == 2\n')
         gold = self.root / 'reference.py'
         gold.write_text('score = 2\n')
+        (source / 'fixture_support.py').write_text('EXPECTED = 2\n')
         manifest = {'schema_version': 1, 'project_name': 'regression-case', 'title': 'Regression case',
-                    'description': 'Repair the observed numeric regression.', 'files': ['score.py', 'test_score.py'],
+                    'description': 'Repair the observed numeric regression.', 'files': ['score.py', 'test_score.py', 'fixture_support.py'],
                     'editable_files': ['score.py'], 'check_profile': 'pytest', 'test_paths': ['test_score.py'],
                     'tags': ['benchmark'], 'provenance': 'Local unit test fixture.'}
         self.dataset = {'tasks': [{'name': 'score', 'repository': 'fictional/example', 'license': 'MIT',
                          'base_commit': '1' * 40, 'fix_commit': '2' * 40, 'manifest': manifest,
-                         'source_dir': str(source), 'gold_files': {'score.py': str(gold)}}], 'skipped': []}
+                         'source_dir': str(source), 'implementation_files': ['score.py'], 'gold_files': {'score.py': str(gold)}}], 'skipped': []}
         settings = Settings(data_dir=self.root / 'runtime', api_key='dummy-example', public_demo=False,
                             admin_token='unit-test-operator', container_binary='fixture', pytest_image='fixture')
         self.service = RunService(settings, runner=FixtureRunner(), dispatch=False)
@@ -93,6 +94,9 @@ class BenchmarkTests(unittest.TestCase):
         def respond(request):
             body = json.loads(request.content)
             message = {'role': 'assistant', 'content': json.dumps({'files': files})}
+            if not body.get('tools'):
+                inputs = json.loads(body['messages'][-1]['content'])
+                self.assertEqual(set(inputs['source_files']), {'score.py'})
             if body.get('tools'):
                 message = {'role': 'assistant', 'content': None, 'tool_calls': [{
                     'id': 'case-proposal', 'type': 'function', 'function': {

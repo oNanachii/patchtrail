@@ -65,8 +65,9 @@ class ReferenceProvider:
                 'name': 'propose_patch_bundle', 'arguments': json.dumps(args)}}]}, {}
 
 
-def planning_estimate(task, receipt, settings):
-    baseline = estimate_request(baseline_payload(task, receipt['check'], settings.model))
+def planning_estimate(task, receipt, settings, implementation_files):
+    baseline = estimate_request(baseline_payload(task, receipt['check'], settings.model,
+                                                 source_paths=implementation_files))
     messages = initial_messages(task) + [{'role': 'user', 'content':
         'Application baseline check: ' + json.dumps(receipt['check'])}]
     agent = estimate_request({'model': settings.model, 'messages': messages, 'tools': TOOL_SCHEMAS,
@@ -74,6 +75,9 @@ def planning_estimate(task, receipt, settings):
     inputs = baseline['estimated_input_tokens'] + 8 * agent['estimated_input_tokens']
     peak = (inputs * float(PEAK_RATES['cache_miss']) + 5 * 512 * float(PEAK_RATES['output'])) / 1e6
     return {'assumed_calls': 5, 'maximum_calls': 1 + settings.max_calls,
+            'baseline_request_bytes': baseline['request_utf8_bytes'],
+            'agent_initial_chars': len(json.dumps(messages, ensure_ascii=False)),
+            'largest_editable_bytes': max((task.source_dir / p).stat().st_size for p in task.editable_files),
             'estimated_input_tokens': inputs, 'assumed_output_tokens': 5 * 512,
             'estimated_peak_yuan': round(peak, 8),
             'baseline_reservation_yuan': baseline['reservation_peak_yuan']}
@@ -91,7 +95,13 @@ def screen(service, app, entry):
         task = register(service, entry)
     except (ValueError, WorkspaceError) as exc:
         return dict(case, reason='import_rejected', detail=str(exc))
+    implementation = entry['implementation_files']
+    if (not set(task.editable_files) <= set(implementation)
+            or not set(implementation) <= set(entry['manifest']['files'])
+            or implementation != sorted(set(implementation))):
+        raise ValueError('Baseline must contain only registered implementation files, including the editors')
     case.update(task_id=task.id, title=task.title, source_hash=task.source_hash,
+                implementation_files=implementation,
                 test_paths=list(task.test_paths), manifest_sha256=fingerprint(entry['manifest']))
     receipt = service.preflight(task.id)
     evidence = service.settings.data_dir.parent / 'controls' / task.id
@@ -124,7 +134,7 @@ def screen(service, app, entry):
         return dict(case, reason='collection_changed')
     if case['before']['skipped'] != case['after']['skipped']:
         return dict(case, reason='skip_count_changed')
-    return dict(case, eligible=True, estimate=planning_estimate(task, receipt, service.settings))
+    return dict(case, eligible=True, estimate=planning_estimate(task, receipt, service.settings, implementation))
 
 
 def environment(settings):
@@ -205,6 +215,7 @@ def start_paired(service, app, dataset, plan, directory, cap, plan_path):
         task = register(service, entry)
         if (task.id != case['task_id'] or task.source_hash != case['source_hash']
                 or fingerprint(entry['manifest']) != case['manifest_sha256']
+                or entry['implementation_files'] != case['implementation_files']
                 or any(entry[key] != case[key] for key in IDENTITY)):
             raise ValueError('Source or task identity differs from frozen plan')
         tasks[case['name']] = task
@@ -230,8 +241,11 @@ def start_paired(service, app, dataset, plan, directory, cap, plan_path):
                 receipt = paired_preflight(service, task, frozen)
                 case.update(preflight=receipt, pending_method=method)
                 save(artifact, record)
-                case[method] = (run_baseline(service, task, receipt, meter) if method == 'baseline'
-                                else run_agent(service, app, task, receipt, meter))
+                if method == 'baseline':
+                    case[method] = run_baseline(service, task, receipt, meter,
+                                                source_paths=frozen['implementation_files'])
+                else:
+                    case[method] = run_agent(service, app, task, receipt, meter)
                 case.pop('pending_method')
                 record.update(cost=meter.summary(), summary=summarize(record))
                 save(artifact, record)
