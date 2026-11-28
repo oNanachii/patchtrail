@@ -31,7 +31,8 @@ JSON_FIELDS = {"limits", "checkpoint", "proposal", "result"}
 UPDATE_FIELDS = {"checkpoint", "proposal", "result", "stop_reason"}
 RUN_COLUMNS = (
     "id, task_id, mode, state, version, limits, checkpoint, proposal, result, "
-    "stop_reason, created_at, updated_at"
+    "stop_reason, created_at, updated_at, "
+    "(SELECT visitor_hash FROM curated_owners WHERE run_id = runs.id) AS curated_owner_hash"
 )
 
 
@@ -46,6 +47,8 @@ def _now():
 
 def _run(row):
     result = dict(row)
+    if result.get("curated_owner_hash") is None:
+        result.pop("curated_owner_hash", None)
     for field in JSON_FIELDS:
         result[field] = json.loads(result[field]) if result[field] is not None else None
     return result
@@ -93,6 +96,10 @@ class Store:
                     stop_reason TEXT,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS curated_owners (
+                    run_id TEXT PRIMARY KEY REFERENCES runs(id),
+                    visitor_hash TEXT NOT NULL CHECK(length(visitor_hash) = 64)
                 );
                 CREATE TABLE IF NOT EXISTS events (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -166,7 +173,7 @@ class Store:
         return connection.execute("SELECT * FROM events WHERE id = ?", (cursor.lastrowid,)).fetchone()
 
     @_serialized_operation
-    def create_run(self, task_id: str, mode: str, request_key: str, limits: dict) -> dict:
+    def create_run(self, task_id: str, mode: str, request_key: str, limits: dict, *, visitor_hash=None) -> dict:
         if not all(isinstance(value, str) and value for value in (task_id, mode, request_key)):
             raise ValueError("Task, mode and request key must be non-empty strings")
         if not isinstance(limits, dict):
@@ -178,6 +185,8 @@ class Store:
                 if (previous["task_id"], previous["mode"], previous["limits"]) != (task_id, mode, encoded_limits):
                     raise StoreConflict("Idempotency key was already used for a different request")
                 row = _run(self._find(connection, previous["id"]))
+                if visitor_hash is not None and row.get("curated_owner_hash") != visitor_hash:
+                    raise StoreConflict("Idempotency key belongs to another visitor")
                 return {**row, "created": False}
             run_id, timestamp = uuid.uuid4().hex, _now()
             connection.execute(
@@ -185,6 +194,9 @@ class Store:
                 "VALUES (?, ?, ?, ?, 'queued', ?, ?, ?)",
                 (run_id, task_id, mode, request_key, encoded_limits, timestamp, timestamp),
             )
+            if visitor_hash is not None:
+                connection.execute("INSERT INTO curated_owners(run_id, visitor_hash) VALUES (?, ?)",
+                                   (run_id, visitor_hash))
             return {**_run(self._find(connection, run_id)), "created": True}
 
     @_serialized_operation

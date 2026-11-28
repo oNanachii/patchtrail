@@ -4,6 +4,8 @@ from dataclasses import replace
 from contextlib import asynccontextmanager
 import hmac
 import ipaddress
+import re
+import secrets
 import threading
 import time
 import sqlite3
@@ -11,13 +13,13 @@ from typing import Literal
 
 from fastapi import FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
 from .config import ROOT, Settings, load_local_env, runtime_code_hash
-from .service import PUBLIC_MODES, RunService, ServiceError
+from .service import CURATED_MODES, PUBLIC_MODES, RunService, ServiceError
 from .storage import RunNotFound, StoreConflict
 from .workspace import WorkspaceError
 from .web_imports import IMPORT_BODY_LIMIT, WebImportError, WebImportStore
@@ -120,11 +122,11 @@ def create_app(service=None):
         supplied = request.headers.get("authorization", "")
         return bool(configured) and hmac.compare_digest(supplied.encode(), ("Bearer " + configured).encode())
 
-    def require_member_transport(request):
+    def trusted_transport(request):
         # Use the ASGI scheme established by the trusted server/proxy layer;
         # never read client-supplied forwarding headers here.
         if request.url.scheme == "https":
-            return
+            return True
         client_host = request.client.host if request.client else ""
         requested_host = request.url.hostname or ""
         def loopback(value):
@@ -132,9 +134,12 @@ def create_app(service=None):
                 return ipaddress.ip_address(value).is_loopback
             except ValueError:
                 return False
-        if (request.url.scheme == "http" and loopback(client_host)
-                and (requested_host == "localhost" or loopback(requested_host))):
-            return  # Explicit local development: both destination and peer are loopback.
+        return (request.url.scheme == "http" and loopback(client_host)
+                and (requested_host == "localhost" or loopback(requested_host)))
+
+    def require_member_transport(request):
+        if trusted_transport(request):
+            return
         raise ServiceError("https_required", "Member credentials require HTTPS; HTTP is allowed only for local loopback development", 400)
 
     def scope(request):
@@ -157,10 +162,47 @@ def create_app(service=None):
             raise ServiceError("operator_required", "Member or operator authentication is required", 401)
         return current, store, role, credential
 
-    def access_run(request, row):
+    def cookie_name(request):
+        return "__Host-patchtrail-visitor" if request.url.scheme == "https" else "patchtrail-local-visitor"
+
+    def visitor_hash(request):
+        if not trusted_transport(request):
+            return None
+        token = request.cookies.get(cookie_name(request), "")
+        return digest(token) if re.fullmatch("[a-f0-9]{64}", token) else None
+
+    def issue_visitor_cookie(request, response):
+        response.set_cookie(cookie_name(request), secrets.token_hex(32), max_age=30 * 86400,
+                            path="/", httponly=True, secure=request.url.scheme == "https", samesite="strict")
+
+    def require_same_origin(request):
+        # Browser ambient cookies may also be sent from a sibling origin on the same site.
+        origin = request.headers.get("origin")
+        if ((origin and origin != f"{request.url.scheme}://{request.url.netloc}")
+                or request.headers.get("sec-fetch-site") in {"same-site", "cross-site"}):
+            raise ServiceError("visitor_origin_required", "Use the public demonstration on its own origin", 403)
+
+    def can_control(request, row):
+        if is_operator(request):
+            return True
+        owner = row.get("curated_owner_hash")
+        visitor = visitor_hash(request)
+        return bool(owner and visitor and hmac.compare_digest(owner, visitor))
+
+    def present(request, current, row, *, include_usage=True):
+        result = current.present(row, include_usage=include_usage)
+        if row["mode"] in CURATED_MODES:
+            result["can_control"] = can_control(request, row)
+        return result
+
+    def access_run(request, row, *, mutate=False):
         current, _, role, _ = scope(request)
         if role == "anonymous" and (row["mode"] not in PUBLIC_MODES or not current.settings.public_demo):
             operator(request)
+        if mutate and row["mode"] in CURATED_MODES and role == "anonymous":
+            require_same_origin(request)
+            if not can_control(request, row):
+                raise ServiceError("visitor_owner_required", "Only the initiating visitor or operator can change this run", 403)
 
     @app.middleware("http")
     async def headers(request, call_next):
@@ -282,7 +324,10 @@ def create_app(service=None):
         return {"logged_out": True}
 
     @app.get("/api/health")
-    def health():
+    def health(request: Request, response: Response):
+        if (active.settings.public_demo and not request.headers.get("authorization")
+                and trusted_transport(request) and visitor_hash(request) is None):
+            issue_visitor_cookie(request, response)
         return {"status": "ok", "version": __version__, "model_configured": bool(active.settings.live_api_key),
                 "runtime_code_hash": runtime_code_hash(), "run_limits": active.settings.limits,
                 "model": active.settings.model, "operator_configured": bool(active.settings.admin_token),
@@ -347,14 +392,14 @@ def create_app(service=None):
         rows = current.store.list_runs()
         if role == "anonymous":
             rows = [row for row in rows if row["mode"] in PUBLIC_MODES]
-        return {"runs": [current.present(row, include_usage=False) for row in rows]}
+        return {"runs": [present(request, current, row, include_usage=False) for row in rows]}
 
     @app.get("/api/runs/{run_id}")
     def run(run_id: str, request: Request):
         current, _, _, _ = scope(request)
         row = current.store.get_run(run_id)
         access_run(request, row)
-        return current.present(row)
+        return present(request, current, row)
 
     @app.get("/api/runs/{run_id}/events")
     def events(run_id: str, request: Request, after: int = 0):
@@ -369,7 +414,7 @@ def create_app(service=None):
         current, _, _, _ = scope(request)
         row = current.store.get_run(run_id)
         access_run(request, row)
-        return {"run": current.present(row), "events": current.store.events(run_id),
+        return {"run": present(request, current, row), "events": current.store.events(run_id),
                 "evidence_boundary": "scripted runtime checks and live model outcomes are separate; no claim of general repair accuracy"}
 
     @app.get("/api/runs/{run_id}/patch.diff", response_class=PlainTextResponse)
@@ -403,6 +448,19 @@ def create_app(service=None):
             raise ServiceError("curated_only", "Use a public built-in task for the sponsored demonstration", 403)
         if body.mode == "live" or body.task_id.startswith("project-") or not current.settings.public_demo:
             operator(request)
+        owner_hash = None
+        if body.mode == "curated" and role == "anonymous":
+            require_same_origin(request)
+            if not trusted_transport(request):
+                raise ServiceError("https_required", "Public model runs need HTTPS or local loopback", 400)
+            owner_hash = visitor_hash(request)
+            if owner_hash is None:
+                if request.query_params.get("visitor_cookie") == "1":
+                    raise ServiceError("visitor_cookie_required", "Allow this site's cookie to start a public model run", 428)
+                # Establish control before creating or billing. Repeating a lost handshake has no side effects.
+                response = RedirectResponse(request.url.path + "?visitor_cookie=1", status_code=307)
+                issue_visitor_cookie(request, response)
+                return response
         key = (role + ":" + (credential or "")) if role == "member" else request.client.host if request.client else "local"
         # A retry of an existing key does not consume another public start allowance.
         if not current.store.find_request(idempotency_key):
@@ -414,26 +472,27 @@ def create_app(service=None):
                 if len(queue) >= 6:
                     raise ServiceError("rate_limited", "Please wait before starting another run", 429)
                 queue.append(now)
-        return current.present(current.create(body.task_id, body.mode, idempotency_key, body.preflight_id,
-                                              credential, demo_peer=request.client.host if request.client else None))
+        row = current.create(body.task_id, body.mode, idempotency_key, body.preflight_id, credential,
+                             demo_peer=request.client.host if request.client else None, visitor_hash=owner_hash)
+        return present(request, current, row)
 
     @app.post("/api/runs/{run_id}/approve")
     def approve(run_id: str, body: ApproveRun, request: Request):
         current, _, _, credential = scope(request)
-        access_run(request, current.store.get_run(run_id))
-        return current.present(current.approve(run_id, body.proposal_digest, body.expected_version))
+        access_run(request, current.store.get_run(run_id), mutate=True)
+        return present(request, current, current.approve(run_id, body.proposal_digest, body.expected_version))
 
     @app.post("/api/runs/{run_id}/cancel")
     def cancel(run_id: str, request: Request):
         current, _, _, credential = scope(request)
-        access_run(request, current.store.get_run(run_id))
-        return current.present(current.cancel(run_id))
+        access_run(request, current.store.get_run(run_id), mutate=True)
+        return present(request, current, current.cancel(run_id))
 
     @app.post("/api/runs/{run_id}/resume")
     def resume(run_id: str, body: ResumeRun, request: Request):
         current, _, _, credential = scope(request)
-        access_run(request, current.store.get_run(run_id))
-        return current.present(current.resume(run_id, body.expected_version, credential))
+        access_run(request, current.store.get_run(run_id), mutate=True)
+        return present(request, current, current.resume(run_id, body.expected_version, credential))
 
     web = ROOT / "web"
     app.mount("/assets", StaticFiles(directory=web), name="assets")

@@ -70,7 +70,8 @@ class PublicDemoTests(unittest.TestCase):
             runner=self.runner, billing=self.billing, demo_limiter=self.limiter, dispatch=False,
         )
         self.addCleanup(self.service.close)
-        self.client = TestClient(create_app(self.service))
+        self.app = create_app(self.service)
+        self.client = TestClient(self.app, base_url="https://testserver")
         self.addCleanup(self.client.close)
 
     def post(self, key="curated-request", mode="curated", task=TASK, **body):
@@ -204,6 +205,78 @@ class PublicDemoTests(unittest.TestCase):
         self.assertNotEqual(fallback["id"], row["id"])
         self.service.diagnose(fallback["id"])
         self.assertEqual(self.billing.calls, {row["id"]: 1})
+
+    def test_only_initiating_visitor_or_operator_can_change_a_curated_run(self):
+        row = self.post().json()
+        self.assertTrue(row["can_control"])
+        self.service.diagnose(row["id"])
+        path = "/api/runs/" + row["id"]
+        pending = self.row(row)
+        approval = {"proposal_digest": pending["proposal"]["digest"], "expected_version": pending["version"]}
+        token = self.client.cookies.get("__Host-patchtrail-visitor")
+        owner = self.service.store.get_run(row["id"])["curated_owner_hash"]
+        with TestClient(self.app, base_url="https://testserver") as visitor:
+            self.assertEqual(visitor.get("/api/health").status_code, 200)
+            self.assertNotEqual(token, visitor.cookies.get("__Host-patchtrail-visitor"))
+            self.assertFalse(visitor.get(path).json()["can_control"])
+            for endpoint in ("/api/runs", path, path + "/events", path + "/report"):
+                text = visitor.get(endpoint).text
+                for private in (token, owner, "curated-request"):
+                    self.assertNotIn(private, text)
+            self.assertFalse(visitor.get(path + "/report").json()["run"]["can_control"])
+            for action, body in (("approve", approval), ("cancel", {}), ("resume", {"expected_version": pending["version"]})):
+                self.assertEqual(visitor.post(path + "/" + action, json=body).status_code, 403)
+            repeated = visitor.post("/api/runs", json={"task_id": TASK, "mode": "curated"},
+                                    headers={"Idempotency-Key": "curated-request"})
+            self.assertEqual(repeated.status_code, 409)
+        self.assertEqual(self.client.post(path + "/cancel", headers={"Origin": "https://sibling.example"}).status_code, 403)
+        self.assertEqual(self.post().json()["id"], row["id"])
+        self.assertEqual(self.row(row)["version"], pending["version"])
+        self.assertEqual(self.client.post(path + "/approve", json=approval).status_code, 200)
+
+    def test_lost_first_cookie_handshake_creates_no_run(self):
+        body = {"task_id": TASK, "mode": "curated"}
+        key = {"Idempotency-Key": "browser-handshake"}
+        challenge = self.client.post("/api/runs", json=body, headers=key, follow_redirects=False)
+        self.assertEqual(challenge.status_code, 307)
+        flags = challenge.headers["set-cookie"].lower()
+        for attr in ("__host-patchtrail-visitor=", "httponly", "secure", "samesite=strict", "path=/"):
+            self.assertIn(attr, flags)
+        self.assertNotIn("domain=", flags)
+        self.assertNotIn(self.client.cookies.get("__Host-patchtrail-visitor"), challenge.headers["location"])
+        self.assertFalse(self.service.store.count_runs())
+        self.assertFalse(self.billing.calls)
+        self.client.cookies.clear()
+        blocked = self.client.post(challenge.headers["location"], json=body, headers=key)
+        self.assertEqual(blocked.status_code, 428)
+        self.assertFalse(self.service.store.count_runs())
+        created = self.client.post("/api/runs", json=body, headers=key)
+        self.assertEqual([r.status_code for r in created.history], [307])
+        self.assertTrue(created.json()["can_control"])
+        self.assertEqual(self.client.post("/api/runs", json=body, headers=key).json()["id"], created.json()["id"])
+        self.assertEqual(self.service.store.count_runs(), 1)
+        self.limiter.assert_called_once()
+
+    def test_local_cookie_fallback_control_and_preexisting_unowned_run(self):
+        self.billing.reason = "daily_budget_exhausted"
+        with TestClient(self.app, base_url="http://localhost", client=("127.0.0.1", 50200)) as local:
+            setup = local.get("/api/health")
+            self.assertNotIn("; Secure", setup.headers["set-cookie"])
+            self.assertIn("patchtrail-local-visitor", local.cookies)
+            created = local.post("/api/runs", json={"task_id": TASK, "mode": "curated"},
+                                 headers={"Idempotency-Key": "fallback-retry"}).json()
+            self.assertEqual(created["public_demo_kind"], "curated_fallback")
+            self.assertTrue(created["can_control"])
+            self.assertEqual(self.client.post("/api/runs/" + created["id"] + "/cancel").status_code, 403)
+            self.assertEqual(local.post("/api/runs/" + created["id"] + "/cancel").status_code, 200)
+        old = self.service.store.create_run(TASK, "curated", "before-visitor-binding", self.service.settings.limits)
+        path = "/api/runs/" + old["id"]
+        self.assertFalse(self.client.get(path).json()["can_control"])
+        self.assertEqual(self.post("before-visitor-binding").status_code, 409)
+        self.assertEqual(self.client.post(path + "/cancel").status_code, 403)
+        operator = {"Authorization": "Bearer local-test-only"}
+        self.assertTrue(self.client.get(path, headers=operator).json()["can_control"])
+        self.assertEqual(self.client.post(path + "/cancel", headers=operator).status_code, 200)
 
     def test_one_worker_and_bounded_queue(self):
         self.service.dispatch = True

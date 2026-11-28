@@ -20,7 +20,8 @@ from .workspace import (WorkspaceError, apply_proposal, build_proposal, build_pa
 
 TERMINAL = {"succeeded", "failed", "cancelled"}
 SCRIPTED = {"demo", "curated_fallback"}
-PUBLIC_MODES = SCRIPTED | {"curated"}
+CURATED_MODES = {"curated", "curated_fallback"}
+PUBLIC_MODES = SCRIPTED | CURATED_MODES
 
 
 class ServiceError(RuntimeError):
@@ -39,6 +40,7 @@ class CheckUnconfirmed(RuntimeError):
 
 def public_run(row):
     result = copy.deepcopy(row)
+    result.pop("curated_owner_hash", None)
     checkpoint = result.get("checkpoint") or {}
     result["checkpoint"] = {key: checkpoint.get(key) for key in
                             ("calls", "steps", "usage", "elapsed_ms", "last_tool") if key in checkpoint}
@@ -221,7 +223,9 @@ class RunService:
         return result
 
     @_resource_serialized
-    def create(self, task_id, mode, request_key, preflight_id=None, credential=None, *, demo_peer=None):
+    def create(self, task_id, mode, request_key, preflight_id=None, credential=None, *, demo_peer=None, visitor_hash=None):
+        if visitor_hash is not None and mode != "curated":
+            raise ValueError("Visitor ownership applies only to curated runs")
         if mode not in {"demo", "live", "curated"}:
             raise ServiceError("invalid_mode", "Unknown run mode")
         try:
@@ -234,7 +238,9 @@ class RunService:
             raise ServiceError("private_task_requires_live", "Imported project tasks require an authenticated live run")
         previous = self.store.find_request(request_key)
         if previous:
-            matching_modes = {"curated", "curated_fallback"} if mode == "curated" else {mode}
+            if visitor_hash is not None and previous.get("curated_owner_hash") != visitor_hash:
+                raise StoreConflict("Idempotency key belongs to another visitor")
+            matching_modes = CURATED_MODES if mode == "curated" else {mode}
             if previous["task_id"] != task_id or previous["mode"] not in matching_modes:
                 raise StoreConflict("Idempotency key was already used for a different request")
             if {k: v for k, v in previous["limits"].items() if k != "fallback_reason"} != self.settings.limits:
@@ -273,7 +279,7 @@ class RunService:
                 if reason:
                     mode = "curated_fallback"
                     limits = {**limits, "fallback_reason": reason}
-            row = self.store.create_run(task_id, mode, request_key, limits)
+            row = self.store.create_run(task_id, mode, request_key, limits, visitor_hash=visitor_hash)
             if credential:
                 self.run_credentials[row["id"]] = credential
             if receipt:
