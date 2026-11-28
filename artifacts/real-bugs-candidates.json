@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "repositories": {
+    "tkem/cachetools": {
+      "license": "MIT",
+      "source": [
+        "src/cachetools"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": "src/"
+    },
+    "facelessuser/bracex": {
+      "license": "MIT",
+      "source": [
+        "bracex"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE.md"
+      ],
+      "omit": [
+        "tests/generate.sh"
+      ],
+      "map": {},
+      "strip": ""
+    },
+    "asottile/tokenize-rt": {
+      "license": "MIT",
+      "source": [
+        "tokenize_rt.py"
+      ],
+      "tests": [
+        "tests",
+        "testing"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "jpvanhal/inflection": {
+      "license": "MIT",
+      "source": [
+        "inflection.py"
+      ],
+      "tests": [
+        "test_inflection.py"
+      ],
+      "selectors": [
+        "test_inflection.py"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "mewwts/addict": {
+      "license": "MIT",
+      "source": [
+        "addict"
+      ],
+      "tests": [
+        "test_addict.py"
+      ],
+      "selectors": [
+        "test_addict.py"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "pytoolz/toolz": {
+      "license": "BSD-3-Clause",
+      "source": [
+        "toolz",
+        "tlz"
+      ],
+      "tests": [
+        "toolz/tests",
+        "toolz/sandbox/tests"
+      ],
+      "selectors": [
+        "toolz/tests",
+        "toolz/sandbox/tests"
+      ],
+      "support": [
+        "LICENSE.txt"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "konradhalas/dacite": {
+      "license": "MIT",
+      "source": [
+        "dacite"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "python-hyper/uritemplate": {
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "source": [
+        "uritemplate"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ],
+      "omit": [
+        "tests/fixtures/json2xml.xslt",
+        "tests/fixtures/transform-json-tests.xslt"
+      ],
+      "map": {
+        "LICENSE.APACHE": "LICENSE-APACHE.txt",
+        "LICENSE.BSD": "LICENSE-BSD.txt"
+      },
+      "strip": ""
+    },
+    "tartley/colorama": {
+      "license": "BSD-3-Clause",
+      "source": [
+        "colorama"
+      ],
+      "tests": [
+        "colorama/tests"
+      ],
+      "selectors": [
+        "colorama/tests"
+      ],
+      "support": [
+        "LICENSE.txt"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "PyCQA/mccabe": {
+      "license": "MIT",
+      "source": [
+        "mccabe.py"
+      ],
+      "tests": [
+        "test_mccabe.py"
+      ],
+      "selectors": [
+        "test_mccabe.py"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "more-itertools/more-itertools": {
+      "license": "MIT",
+      "source": [
+        "more_itertools"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [
+        "LICENSE"
+      ],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "python-humanize/humanize": {
+      "license": "MIT",
+      "source": [
+        "src/humanize"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "Suor/funcy": {
+      "license": "BSD-3-Clause",
+      "source": [
+        "funcy"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "uiri/toml": {
+      "license": "MIT",
+      "source": [
+        "toml"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    },
+    "python-semver/python-semver": {
+      "license": "BSD-3-Clause",
+      "source": [
+        "src/semver"
+      ],
+      "tests": [
+        "tests"
+      ],
+      "selectors": [
+        "tests"
+      ],
+      "support": [],
+      "omit": [],
+      "map": {},
+      "strip": ""
+    }
+  },
+  "candidates": [
+    {
+      "repository": "tkem/cachetools",
+      "name": "cachetools-5af4208d6c",
+      "base_commit": "498bd83c1938d9dd5d9aaf4dab3043fb15fb1e42",
+      "fix_commit": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "date": "2026-11-18",
+      "subject": "Fix #481: Fix deep-copying timed caches whose timer defines __deepcopy__."
+    },
+    {
+      "repository": "tkem/cachetools",
+      "name": "cachetools-163d67d7b1",
+      "base_commit": "56e0fd5c73ecc8a203618290238431b2f4e79570",
+      "fix_commit": "163d67d7b16287fb30a2986fd35898092a4d475c",
+      "date": "2026-11-17",
+      "subject": "Fix #479: Fix copying @cached wrappers of callables without __qualname__."
+    },
+    {
+      "repository": "tkem/cachetools",
+      "name": "cachetools-01eba78f12",
+      "base_commit": "a14178f0cd3d03db5604e1518e0954cf4bd04645",
+      "fix_commit": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "date": "2026-11-15",
+      "subject": "Fix #473: Fix shallow copies of caches deep-copying subclass attributes."
+    },
+    {
+      "repository": "tkem/cachetools",
+      "name": "cachetools-a14178f0cd",
+      "base_commit": "115d06c7eba238efce3aabb878354aab23a8cecd",
+      "fix_commit": "a14178f0cd3d03db5604e1518e0954cf4bd04645",
+      "date": "2026-11-15",
+      "subject": "Fix #474: Fix deep-copying and pickling LFUCache with many use counts."
+    },
+    {
+      "repository": "tkem/cachetools",
+      "name": "cachetools-e142483178",
+      "base_commit": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "fix_commit": "e142483178d6bfe522b54ec4b1ed59c7c48adf68",
+      "date": "2026-11-18",
+      "subject": "Fix #482: Fix modifying TTLCache and TLRUCache while iterating over them."
+    },
+    {
+      "repository": "facelessuser/bracex",
+      "name": "bracex-98575daaf1",
+      "base_commit": "6bfc03f4ee5d0506d8fe86e7010cc45520f4242c",
+      "fix_commit": "98575daaf1ef9234b1338435d2744bc07aa432e9",
+      "date": "2026-11-09",
+      "subject": "Fix small difference with trailing backslash compared to Bash 5.3"
+    },
+    {
+      "repository": "facelessuser/bracex",
+      "name": "bracex-dccf7a5b1c",
+      "base_commit": "974b595d7f48223a8f153c4f2e271a841fb0fa95",
+      "fix_commit": "dccf7a5b1cddba8b7d5a7f3af01e89d0f7e7e37b",
+      "date": "2026-10-28",
+      "subject": "Fix unary plus in numeric/char sequences not expanding like Bash"
+    },
+    {
+      "repository": "facelessuser/bracex",
+      "name": "bracex-974b595d7f",
+      "base_commit": "b6f48f6293c55c66ce478ea8f2d9df4b15f9ff20",
+      "fix_commit": "974b595d7f48223a8f153c4f2e271a841fb0fa95",
+      "date": "2026-10-25",
+      "subject": "Fix invalid sequences splitting at a later comma (#54)"
+    },
+    {
+      "repository": "facelessuser/bracex",
+      "name": "bracex-b6f48f6293",
+      "base_commit": "25d6d2c6391cdf9e7bc482f04c1cfbc70e6bcbfe",
+      "fix_commit": "b6f48f6293c55c66ce478ea8f2d9df4b15f9ff20",
+      "date": "2026-10-23",
+      "subject": "Fix ${...} ending brace groups early (#53)"
+    },
+    {
+      "repository": "facelessuser/bracex",
+      "name": "bracex-159987a134",
+      "base_commit": "bd859965534a87fdf5006e82b5cc025b0ebed2a6",
+      "fix_commit": "159987a1340e63ac6a86f296c35fda6306b99772",
+      "date": "2026-10-16",
+      "subject": "Count integer ranges without floating point rounding (#49)"
+    },
+    {
+      "repository": "asottile/tokenize-rt",
+      "name": "tokenize-rt-32e62360ac",
+      "base_commit": "75de5c5c84e105531bd2702fae81ba973e40d830",
+      "fix_commit": "32e62360acc5f0eb311ce0197ecfd57875f90066",
+      "date": "2024-10-21",
+      "subject": "handle unicode named escapes in fstring components"
+    },
+    {
+      "repository": "asottile/tokenize-rt",
+      "name": "tokenize-rt-cb7836bd8c",
+      "base_commit": "106600ddff11a88554f5fa026db0f4454ec6b3ac",
+      "fix_commit": "cb7836bd8cfefaacd84b412a0fba10fcc3b353b8",
+      "date": "2024-08-04",
+      "subject": "properly handle FSTRING_MIDDLE escaped braces"
+    },
+    {
+      "repository": "asottile/tokenize-rt",
+      "name": "tokenize-rt-0c1b213176",
+      "base_commit": "cc52eed143799d7b3d3b300aa7a9b0db10d6ed95",
+      "fix_commit": "0c1b2131766c88619923ed392875d1f85eb97835",
+      "date": "2021-10-21",
+      "subject": "fix token offsets following multiline string"
+    },
+    {
+      "repository": "asottile/tokenize-rt",
+      "name": "tokenize-rt-0d214dc281",
+      "base_commit": "7f89433be049d73e189a903485a93bdf3e56f1a0",
+      "fix_commit": "0d214dc28105c35d866e98212e9953221a652d19",
+      "date": "2021-10-20",
+      "subject": "fix position of empty NEWLINE at no-eol eof"
+    },
+    {
+      "repository": "asottile/tokenize-rt",
+      "name": "tokenize-rt-00b1b27f1b",
+      "base_commit": "92fa4712eea44db57b3b3543d0fde8bbe3bf0315",
+      "fix_commit": "00b1b27f1b2c78bef19a76e3a6de68c6e3ac3381",
+      "date": "2021-10-20",
+      "subject": "fix UNIMPORTANT_WS offsets for implicit continuation"
+    },
+    {
+      "repository": "jpvanhal/inflection",
+      "name": "inflection-e32443bb7d",
+      "base_commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "fix_commit": "e32443bb7dc1ba91a15336b5baab908d25f4b93a",
+      "date": "2020-04-06",
+      "subject": "Fix titleize() capitalizing only words starting A-Z"
+    },
+    {
+      "repository": "jpvanhal/inflection",
+      "name": "inflection-1969b3a06a",
+      "base_commit": "2d2d37951f6c8871d27a1c74a2c0c1fe6a9354fb",
+      "fix_commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "date": "2020-04-06",
+      "subject": "Fixed \"passerby\" pluralized as \"passerbys\" and not \"passersby\""
+    },
+    {
+      "repository": "jpvanhal/inflection",
+      "name": "inflection-03b137cfab",
+      "base_commit": "619d29fa4c1b163441f7928fb5b06628f37fa9f1",
+      "fix_commit": "03b137cfab11b7c0fdd2ea2fa33584344812c2d8",
+      "date": "2015-05-03",
+      "subject": "Fix pluralization of \"potato\""
+    },
+    {
+      "repository": "jpvanhal/inflection",
+      "name": "inflection-d85ee5df61",
+      "base_commit": "1c64f63da2e4819ba95580948f4bcc0bc318409c",
+      "fix_commit": "d85ee5df61e2d58d42798a07ec93d1f1f7fd14ad",
+      "date": "2015-04-21",
+      "subject": "Fix incorrect pluralisation of 'human' - add human/humans to tests"
+    },
+    {
+      "repository": "mewwts/addict",
+      "name": "addict-3591a7f2c2",
+      "base_commit": "1a9b80b2b3604d75ada305c3c0bb9a9de6a643b1",
+      "fix_commit": "3591a7f2c2fe4cd3f97bf457457cb830210cc8f5",
+      "date": "2018-08-23",
+      "subject": "Fixed Subclassing Dict Issues (Issue #101) (#102)"
+    },
+    {
+      "repository": "mewwts/addict",
+      "name": "addict-67454531bc",
+      "base_commit": "2540b0ed240643b2fc28e0d9045f8248e97c08e9",
+      "fix_commit": "67454531bc95ee9e8fc1f8afec4844ffd04723a5",
+      "date": "2017-03-05",
+      "subject": "Should fix #85, #86 and #88"
+    },
+    {
+      "repository": "mewwts/addict",
+      "name": "addict-302c8ae249",
+      "base_commit": "a95585e021c56b452fda2f4c2795fe046b7ac0e4",
+      "fix_commit": "302c8ae2496505dc20aebe93b25132d51f89fcbc",
+      "date": "2017-01-06",
+      "subject": "Fix implementation of copy and corresponding test"
+    },
+    {
+      "repository": "mewwts/addict",
+      "name": "addict-aef31926d5",
+      "base_commit": "4ee052dc82c3a9fe3ee71d4e5d6a5ab9e97ffefd",
+      "fix_commit": "aef31926d56cb76447263c57419bed5538fa012d",
+      "date": "2016-12-02",
+      "subject": "Fixed peeking on empty items"
+    },
+    {
+      "repository": "pytoolz/toolz",
+      "name": "toolz-d2eba0374a",
+      "base_commit": "55ce42dc3b6f786ed9d4e38633cc5cfe3622a526",
+      "fix_commit": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+      "date": "2026-09-18",
+      "subject": "Fix interpose([]) raising StopIteration (#635)"
+    },
+    {
+      "repository": "pytoolz/toolz",
+      "name": "toolz-5a7e078c94",
+      "base_commit": "1fb2b9f1b69ab664a264944f4eafc290acce127d",
+      "fix_commit": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+      "date": "2025-10-16",
+      "subject": "Raise in partition_all when length is invalid (#603)"
+    },
+    {
+      "repository": "pytoolz/toolz",
+      "name": "toolz-c696ac6f3c",
+      "base_commit": "adc70fd6231e895df47d080084ff234f65050e0b",
+      "fix_commit": "c696ac6f3c2962b370fe8dda78c64cf2564e1457",
+      "date": "2019-10-11",
+      "subject": "Also fix merge_with"
+    },
+    {
+      "repository": "konradhalas/dacite",
+      "name": "dacite-3e122e9b45",
+      "base_commit": "a440f2f0419d13f0fd0eb0f19f761984e455c4ba",
+      "fix_commit": "3e122e9b45f797ed99be7501518cdfc82bbd8178",
+      "date": "2022-12-21",
+      "subject": "Fix extraction of a optional union"
+    },
+    {
+      "repository": "konradhalas/dacite",
+      "name": "dacite-fb481a7e37",
+      "base_commit": "82f1052c3f80b2e61d24322736bad8daed26efe8",
+      "fix_commit": "fb481a7e37ed1d8b6d3285f0759d20d61dbdb414",
+      "date": "2022-12-22",
+      "subject": "Fix a regression - handle cast within set, revert #174, add tests"
+    },
+    {
+      "repository": "konradhalas/dacite",
+      "name": "dacite-6eecf29843",
+      "base_commit": "e9e99e831b7f71fcbae21b7dca9856684a7093f7",
+      "fix_commit": "6eecf2984378523c1830fdb84ab3b4c280f71ab6",
+      "date": "2023-01-04",
+      "subject": "Fix set's casting (#206)"
+    },
+    {
+      "repository": "konradhalas/dacite",
+      "name": "dacite-02ee99348d",
+      "base_commit": "c076b8c3b3de3631f28db01f3ae41e4d69aa6c50",
+      "fix_commit": "02ee99348d4c8354fa309b8d1f3525dafda592e6",
+      "date": "2023-02-08",
+      "subject": "Remove @cache decorator from get_default_value_for_field (#216)"
+    },
+    {
+      "repository": "konradhalas/dacite",
+      "name": "dacite-45c2993c70",
+      "base_commit": "10a9ec40fc5874ae434aa68b975d1b1bf667a42f",
+      "fix_commit": "45c2993c7075ae69659b956f89404ed5ee9ef118",
+      "date": "2024-07-17",
+      "subject": "Fix issues with caching internal function calls (#258)"
+    },
+    {
+      "repository": "konradhalas/dacite",
+      "name": "dacite-202b176b7c",
+      "base_commit": "9898ccbb783e7e6a35ae165e7deb9fa84edfe21c",
+      "fix_commit": "202b176b7cfc4dea849b99b42847775ffa41f6f8",
+      "date": "2026-11-23",
+      "subject": "Fix union member order being lost by the extract_generic cache"
+    },
+    {
+      "repository": "python-hyper/uritemplate",
+      "name": "uritemplate-9a3307e54b",
+      "base_commit": "0ba02f65ded9f03b522b9809bead0c4a144a80d3",
+      "fix_commit": "9a3307e54bf7c8b7d1dab9df5bb35a59d2816939",
+      "date": "2025-06-01",
+      "subject": "Ensure proper quoting for various operators"
+    },
+    {
+      "repository": "python-hyper/uritemplate",
+      "name": "uritemplate-afe23f8a58",
+      "base_commit": "61e7dad2638e30cedd53789455b3e3a45f424381",
+      "fix_commit": "afe23f8a587a1b05fe4f955125f745e2c35c18d3",
+      "date": "2021-10-09",
+      "subject": "Add support for built-in number types"
+    },
+    {
+      "repository": "tartley/colorama",
+      "name": "colorama-bfa8c22e8f",
+      "base_commit": "c784d79ef81e1ef6eab22b6f63fb94cfa65a2604",
+      "fix_commit": "bfa8c22e8f9b51ad3428c165087540cea5d44a1f",
+      "date": "2020-01-25",
+      "subject": "Fix #247: fix OSC regex and handling"
+    },
+    {
+      "repository": "tartley/colorama",
+      "name": "colorama-1244a00ae1",
+      "base_commit": "27a3833f8e5e929b2c41ba4681a579f11c19367b",
+      "fix_commit": "1244a00ae1accfeca3b4b1a85a3b718a920dd6bd",
+      "date": "2016-02-11",
+      "subject": "Fix #84: check if stream has 'closed' attribute before testing it"
+    },
+    {
+      "repository": "tartley/colorama",
+      "name": "colorama-44dc8af9bc",
+      "base_commit": "c6f31017ebcbcb247c30f7f53096a3df067bd7a0",
+      "fix_commit": "44dc8af9bc8111b70dd046a822bb26c851ba3687",
+      "date": "2015-12-14",
+      "subject": "Fix #81: fix ValueError when a closed stream was used"
+    },
+    {
+      "repository": "PyCQA/mccabe",
+      "name": "mccabe-a0b780e37c",
+      "base_commit": "f31a7cd9ca7dbf6685eae2f4dc0d4298387e8a19",
+      "fix_commit": "a0b780e37cba8e666089775dc2922ab5ef64665d",
+      "date": "2015-06-13",
+      "subject": "Always coerce max_complexity to an integer"
+    },
+    {
+      "repository": "PyCQA/mccabe",
+      "name": "mccabe-6a4b8df9cf",
+      "base_commit": "9e1c150f4dfda47145df9dc7bad691870f070b44",
+      "fix_commit": "6a4b8df9cf112c4e53c75f8dd59eaa9705dfbb3b",
+      "date": "2014-08-09",
+      "subject": "fix try-else blocks. closes #24 and #25"
+    },
+    {
+      "repository": "PyCQA/mccabe",
+      "name": "mccabe-c306935131",
+      "base_commit": "5a0758c1567891c910cb568719739a4528447d00",
+      "fix_commit": "c306935131d64b9c075c1949254abf1abd9f6967",
+      "date": "2014-07-16",
+      "subject": "fix the off by one issues"
+    },
+    {
+      "repository": "more-itertools/more-itertools",
+      "name": "more-itertools-c629214760",
+      "base_commit": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "fix_commit": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "date": "2026-10-31",
+      "subject": "Fix numeric_range equality and hashing above sys.maxsize"
+    },
+    {
+      "repository": "python-humanize/humanize",
+      "name": "humanize-ca892b368a",
+      "base_commit": "f971127ce7e7770d3ff5be05cfc484bdf9302e04",
+      "fix_commit": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "date": "2026-09-16",
+      "subject": "Fix `intword()` rounding carry for very large numbers (#346)",
+      "reason": "Complete locale suite needs gettext resources outside the text import profile."
+    },
+    {
+      "repository": "Suor/funcy",
+      "name": "funcy-2da8b5e048",
+      "base_commit": "40011cc3b9344d2c4e6ad2e3cff54b41ac7015f7",
+      "fix_commit": "2da8b5e048002a6bef7f608aafdaf5e6c35e8170",
+      "date": "2026-10-08",
+      "subject": "Fix deletion of wrapped properties",
+      "reason": "The unmodified tests import the third-party whatever package, unavailable in the fixed pytest image."
+    },
+    {
+      "repository": "uiri/toml",
+      "name": "toml-06f54ed2a0",
+      "base_commit": "7ffcfa3a08ffdbead6c814bcbb7c3fcd1f3a499d",
+      "fix_commit": "06f54ed2a063cdae04424baea0611fb5b281f82b",
+      "date": "2023-10-08",
+      "subject": "Fix #430: list index out of range (#431)",
+      "reason": "Upstream test_api.py expects external toml-test valid/invalid fixtures, absent from the pinned revision."
+    },
+    {
+      "repository": "python-semver/python-semver",
+      "name": "python-semver-9f6894daaf",
+      "base_commit": "f3c7138120d7f49e190bd7c555c6e7eb155b482d",
+      "fix_commit": "9f6894daaf62d55fc37cece10948e7e1cc3dc369",
+      "date": "2026-11-09",
+      "subject": "Fix Version subscripts to honor __index__ (#508)",
+      "reason": "The full test tree contains symlinks to example modules, unsupported by the import profile."
+    }
+  ]
+}
