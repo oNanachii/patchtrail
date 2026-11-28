@@ -26,7 +26,7 @@ from scripts.check_quixbugs_benchmark import verify as verify_paired
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = ('benchmark_real_bugs.py', 'benchmark_real_bugs_data.py', 'benchmark_quixbugs.py',
-           'benchmark_meter.py', 'check_quixbugs_benchmark.py')
+           'benchmark_meter.py', 'check_quixbugs_benchmark.py', 'benchmark_real_bugs_paid.py')
 IDENTITY = ('name', 'repository', 'license', 'base_commit', 'fix_commit')
 DIGEST = re.compile(r'[0-9a-f]{64}\Z')
 
