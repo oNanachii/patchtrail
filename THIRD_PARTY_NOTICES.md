@@ -41,6 +41,11 @@ committed here. No rights to the projects or their test data are transferred.
 | uritemplate | Dual Apache-2.0 or BSD-3-Clause. The downloader also keeps the upstream license choice and both license texts. The URI template test fixtures carry their own Apache-2.0 notice in their LICENSE or README. |
 | colorama | Jonathan Hartley and contributors, BSD-3-Clause, `LICENSE.txt` |
 | mccabe | Ned Batchelder, Tarek Ziade, Florent Xicluna and contributors, Expat/MIT, `LICENSE` |
+| tinydb | Markus Siemens and contributors, MIT, `LICENSE` |
+| multimethod | Aric Coady and contributors, Apache-2.0, `LICENSE.txt` |
+| mdurl | Vitaly Puzrin, Alex Kocharin, Taneli Hukkinen and contributors, MIT, `LICENSE` |
+| pyiso8601 | Michael Twomey and contributors, MIT, `LICENSE` |
+| affine | Sean C. Gillies and contributors, BSD-3-Clause, `LICENSE.txt` |
 | more-itertools | Erik Rose and contributors, MIT, `LICENSE` |
 
 The screening manifest also records reviewed exclusions from python-humanize/humanize
