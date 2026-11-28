@@ -73,6 +73,15 @@ def _unittest_subtest_skips(lines: list[str]) -> int:
     return skipped
 
 
+def _pytest_failed_subtests(text: str) -> list[str]:
+    # Captured stdout can contain progress lines beginning with SUBFAILED too.
+    # Only the framework's final short-summary section enumerates failed reports.
+    sections = re.split(r"(?m)^=+ short test summary info =+\s*$", text)
+    if len(sections) < 2:
+        return []
+    return re.findall(r"(?m)^SUBFAILED[^\n]*? ([^\s]+\.py::.+?)(?: - |$)", sections[-1])
+
+
 class SandboxUnavailable(RuntimeError):
     """The configured container CLI or daemon is unavailable; no host fallback exists."""
 
@@ -127,18 +136,34 @@ class CheckResult:
             if terminal:
                 counts = {}
                 for part in terminal.group(1).split(", "):
-                    match = re.fullmatch(r"([0-9]{1,6}) (passed|failed|skipped|xfailed|xpassed|error|errors|deselected|warning|warnings)", part)
+                    match = re.fullmatch(r"([0-9]{1,6}) (passed|failed|skipped|xfailed|xpassed|error|errors|deselected|warning|warnings|subtests passed)", part)
                     if not match:
                         return {"framework": "pytest", "tests": 0, "valid": False}
                     key = {"errors": "error", "warnings": "warning"}.get(match.group(2), match.group(2))
                     if key in counts:
                         return {"framework": "pytest", "tests": 0, "valid": False}
                     counts[key] = int(match.group(1))
-                count = sum(counts.get(key, 0) for key in ("passed", "failed", "skipped", "xfailed", "xpassed"))
-                executed = counts.get("passed", 0) + counts.get("failed", 0)
+                # pytest counts failed subtests alongside top-level outcomes in its footer.
+                # Its verbose summary identifies every failed subtest separately.
+                failed_subtests = _pytest_failed_subtests(text)
+                sub_failed = len(failed_subtests)
+                nested_only = 0
+                sub_passed = counts.get("subtests passed", 0)
+                subreports = (self.completion_report or {}).get("subtests") if isinstance(self.completion_report, dict) else None
+                if sub_failed or sub_passed or subreports is not None:
+                    if (not isinstance(subreports, dict)
+                            or any(type(subreports.get(key)) is not int for key in ("failed", "passed", "nested_only_parents"))
+                            or subreports["failed"] != sub_failed or subreports["passed"] != sub_passed
+                            or not 0 <= subreports["nested_only_parents"] <= min(len(set(failed_subtests)), counts.get("passed", 0))
+                            or sub_failed > counts.get("failed", 0)):
+                        return {"framework": "pytest", "tests": 0, "valid": False}
+                    nested_only = subreports["nested_only_parents"]
+                count = sum(counts.get(key, 0) for key in ("passed", "failed", "skipped", "xfailed", "xpassed")) - sub_failed
+                failed = counts.get("failed", 0) - sub_failed + nested_only
+                executed = counts.get("passed", 0) + counts.get("failed", 0) - sub_failed
                 valid = (executed > 0 and counts.get("error", 0) == 0
                          and ((self.exit_code == 0 and counts.get("failed", 0) == 0)
-                              or (self.exit_code == 1 and counts.get("failed", 0) > 0)))
+                              or (self.exit_code == 1 and failed > 0)))
                 collected = re.findall(r"(?m)^(?:collecting \.\.\. )?collected ([0-9]{1,6}) items?(?: / ([^\n]+))?$", text)
                 if collected:
                     total, selection = collected[-1]
@@ -148,7 +173,7 @@ class CheckResult:
                 return {"framework": "pytest", "tests": count, "valid": valid,
                         "passed": counts.get("passed", 0) > 0 and counts.get("failed", 0) == 0,
                         "skipped": counts.get("skipped", 0) + counts.get("xfailed", 0),
-                        "failed": counts.get("failed", 0)}
+                        "failed": failed}
         return {"framework": self.check_profile or "unknown", "tests": 0, "valid": False}
 
     @property
@@ -186,11 +211,14 @@ class CheckResult:
     def test_outcomes(self) -> list[dict]:
         outcomes = []
         framework = self.framework
+        failed_parents = set(_pytest_failed_subtests(self.output)) if framework == "pytest" else set()
         for line in self.output.splitlines():
             match = re.match(r"^(\S+::\S+)\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)(?:\s|$)", line)
             if match and framework == "pytest":
                 state = {"PASSED": "passed", "FAILED": "failed", "ERROR": "error",
                          "SKIPPED": "skipped", "XFAIL": "xfailed", "XPASS": "xpassed"}[match.group(2)]
+                if match.group(1) in failed_parents:
+                    state = "failed"
                 outcomes.append({"name": match.group(1), "state": state})
             elif framework == "unittest":
                 match = re.match(r"^(.+ \([^)]+\)) \.\.\. (ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success)$", line)
