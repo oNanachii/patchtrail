@@ -69,8 +69,9 @@ class CommitImport(BaseModel):
     preview_id: str = Field(strict=True, pattern=r"^upload-[a-f0-9]{64}$")
 
 
-def create_app(service=None):
-    load_local_env()
+def create_app(service=None, *, load_project_env=True):
+    if load_project_env:
+        load_local_env()
     owned = service is None
     active = service or RunService(Settings())
 

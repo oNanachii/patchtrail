@@ -23,7 +23,7 @@ USAGE = ("prompt_tokens", "completion_tokens", "total_tokens", "prompt_cache_hit
          "prompt_cache_miss_tokens")
 
 
-def verify(path):
+def verify(path, *, task_titles=None):
     errors = []
 
     def require(condition, message):
@@ -58,8 +58,10 @@ def verify(path):
     calls = ledger["calls"]
     cases = record["cases"]
     names = [case["name"] for case in cases]
-    require(len(names) == 40 and len(set(names)) == 40 and set(names) == NAMES,
-            "Expected each of the 40 pinned Python tasks exactly once")
+    if task_titles is None:
+        task_titles = {name: "QuixBugs Python: " + name for name in NAMES}
+    require(len(names) == len(task_titles) and set(names) == set(task_titles),
+            "Expected each pinned Python task exactly once")
     equal(ledger.get("model"), "deepseek-flash", "ledger model")
     equal(record["environment"]["model"], ledger.get("model"), "configured model")
     cap = Decimal(str(ledger["cap_yuan"]))
@@ -162,7 +164,7 @@ def verify(path):
                 if index not in independent_calls:
                     continue
                 call, actual = calls[index - 1], independent_calls[index]
-                equal(call["context"].get("task"), "QuixBugs Python: " + name, label + " call task")
+                equal(call["context"].get("task"), task_titles.get(name), label + " call task")
                 equal(call["context"].get("method"), method, label + " call method")
                 equal(call["context"].get("call"), ordinal, label + " call ordinal")
                 if method == "baseline":

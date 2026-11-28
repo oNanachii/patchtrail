@@ -10,3 +10,22 @@
 4. 在同一固定镜像、相同测试和只读文件上，父提交必须产生至少一个确认的测试失败，参考修复必须经正常提案、精确 digest/version 批准、新工作区验证后通过。修复前后的收集测试数须相同。排除记录与准入分开保存。
 5. 免费预演先冻结题目顺序、来源、内容哈希、镜像、本批预算假设和限制。预演的成功只说明验证流程能识别上游修复。后续付费运行用冻结的清单，每题配对比较单次生成和 Agent，按固定题序交替哪种方式先跑，一次尝试，逐次预留最坏费用。没有用户当次授权不启动。
 6. 不以项目整体可靠性或未知缺陷泛化这些结果。修复仅指选定上游测试通过。分母、缺失数据与中断分开报告，配对 McNemar 检验留给本人实现。
+
+## 复核与复现
+
+使用仓库锁定的 Python 依赖和 [pytest 镜像配方](../deploy/pytest/README.md)。镜像由明确的基础摘要及锁定的 wheel 构建。运行器将本地标签解析为不可变镜像 ID，并将其写入计划。macOS 的数据目录应位于 Podman VM 已共享的用户主目录。每次预演使用一个全新的外部数据目录及计划路径。
+
+```sh
+python -m scripts.benchmark_real_bugs dry-run \
+  --data-dir "$HOME/patchtrail-realbugs-reproduction" \
+  --pytest-image localhost/patchtrail-pytest:prepared \
+  --plan "$HOME/patchtrail-realbugs-reproduction-plan.json"
+python -m scripts.benchmark_real_bugs report \
+  --plan "$HOME/patchtrail-realbugs-reproduction-plan.json"
+```
+
+候选适配器读取固定提交。免费预演经过产品目录、真实隔离预检、脚本 provider、HTTP 批准和全新工作区验证。生成的计划记录上游父提交与修复提交、测试数量、失败数量、同一批次的参考文件及原始输出摘要。完整输出、第三方源码及参考替换文件保存在本地数据目录。预演不读取项目的 `.env`，也不需要 API Key。
+
+经本人批准预算后，`run` 使用原计划、相同镜像、全新外部目录、进程环境中的模型 Key 和显式 `--cap-yuan`。保存原始账本的目录含请求与回答，访问权限定为操作者。每个题目开始前重新核对来源与失败基线。中断后检查私有 `paired.json`、`calls.json` 和计划旁的 `.paid-started` 启动记录；同一计划路径的第二次启动会被拒绝。用 `report --plan 计划路径 --paired 私有目录/paired.json` 离线核对调用归属、token、费用、审批、成功数与配对表。
+
+预算估计按每题一次单次生成、四次 Agent 调用，每次 512 个输出 token 计算。输入按 UTF-8 请求字节数除四粗估，Agent 各次上下文按初始上下文的两倍计算。理论最多每题九次调用。2026-11-28 核对的 DeepSeek Flash 高峰价为每百万 token 输入未命中 ¥2、命中 ¥0.04、输出 ¥8。每次实际派发前按输入字节数、额外 4096 token 和最大输出计算预留。配额不足或计费结果未知时整批停止。[DeepSeek 官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
