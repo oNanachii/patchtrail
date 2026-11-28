@@ -22,3 +22,5 @@ Build a controlled repository debugging and patch-verification workbench for Age
 - Workspace agent: patchtrail/tasks.py, workspace.py, sandbox.py, fixtures/ and corresponding tests.
 
 Coordinate interface changes before changing another owner's files.
+
+- For the operator-only real-bug benchmark, the user's 2026-11-16 task brief authorizes preparing pinned upstream Python sources and their tests. Screening uses the catalog's existing limits, fixed offline container and digest/version approval. The benchmark importer does not extend the public or member import surfaces.
