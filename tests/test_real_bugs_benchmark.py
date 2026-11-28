@@ -60,7 +60,7 @@ class BenchmarkTests(unittest.TestCase):
         self.addCleanup(patcher.stop)
 
     def plan(self):
-        return bench.freeze(self.service, self.app, self.dataset)
+        return bench.freeze(self.service, self.app, self.dataset, bench.environment(self.service.settings))
 
     def test_control_approval_inventory_and_tampering(self):
         plan = self.plan()

@@ -94,6 +94,8 @@ def screen(service, app, entry):
     case.update(task_id=task.id, title=task.title, source_hash=task.source_hash,
                 test_paths=list(task.test_paths), manifest_sha256=fingerprint(entry['manifest']))
     receipt = service.preflight(task.id)
+    evidence = service.settings.data_dir.parent / 'controls' / task.id
+    save(evidence / 'preflight.json', receipt)
     case['before'] = check_summary(receipt['check'])
     if not receipt['eligible']:
         return dict(case, reason='preflight_' + receipt['status'])
@@ -106,10 +108,13 @@ def screen(service, app, entry):
     service.diagnose(row['id'])
     row = service.store.get_run(row['id'])
     if row['state'] != 'awaiting_approval':
+        save(evidence / 'rejected.json', row)
         return dict(case, reason='reference_proposal_' + str(row.get('stop_reason') or row['state']))
     approval = approve_http(app, service.settings.admin_token, row)
     service.verify(row['id'])
     final = service.store.get_run(row['id'])
+    save(evidence / 'verification.json', {'approval': approval, 'result': final['result'],
+                                           'state': final['state'], 'stop_reason': final['stop_reason']})
     case.update(reference_sha256={item['path']: digest(item['content'].encode())
                                   for item in replacements},
                 approval=approval, after=check_summary(final['result'] or {}))
@@ -130,7 +135,7 @@ def environment(settings):
         'model': settings.model, 'limits': settings.limits}
 
 
-def freeze(service, app, dataset):
+def freeze(service, app, dataset, frozen_environment):
     rows = []
     for entry in sorted(dataset['tasks'], key=lambda row: row['name']):
         case = screen(service, app, entry)
@@ -139,8 +144,10 @@ def freeze(service, app, dataset):
     for excluded in dataset['skipped']:
         rows.append({**excluded, 'eligible': False})
     rows.sort(key=lambda row: row['name'])
+    if environment(service.settings) != frozen_environment:
+        raise ValueError('Benchmark code or candidate manifest changed during the dry run')
     plan = {'schema_version': 1, 'kind': 'real-bugs-offline-plan', 'created_at_utc': utcnow(),
-            'external_model_calls': 0, 'environment': environment(service.settings),
+            'external_model_calls': 0, 'environment': frozen_environment,
             'estimate_assumptions': {'price_rechecked': '2026-11-28', 'peak_yuan_per_million': PEAK_RATES,
                 'baseline_calls': 1, 'agent_calls': 4, 'agent_context_multiple_of_initial': 2,
                 'output_tokens_per_call': 512, 'cache_hit_assumption': 0}, 'cases': rows}
@@ -299,15 +306,16 @@ def main(argv=None):
         parser.error('immutable local image unavailable')
     from scripts.benchmark_real_bugs_data import prepare_dataset
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
-    dataset = prepare_dataset(directory, cache_dir=args.cache_dir)
     settings = Settings(data_dir=directory / 'runtime', api_key=key, admin_token=uuid.uuid4().hex,
                         model='deepseek-flash', provider_kind='deepseek', compatible_api_key='',
                         base_url='https://api.deepseek.com', model_options={}, public_demo=False,
                         container_binary=args.container_bin, pytest_image=image)
+    frozen_environment = environment(settings)
+    dataset = prepare_dataset(directory, cache_dir=args.cache_dir)
     with closing(RunService(settings, dispatch=False)) as service:
         app = create_app(service, load_project_env=False)
         if args.action == 'dry-run':
-            plan = freeze(service, app, dataset)
+            plan = freeze(service, app, dataset, frozen_environment)
             args.plan.parent.mkdir(parents=True, exist_ok=True)
             with args.plan.open('x', encoding='utf-8') as output:
                 json.dump(plan, output, ensure_ascii=False, indent=2)
