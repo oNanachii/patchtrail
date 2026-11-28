@@ -1,5 +1,5 @@
 {
-  "plan_sha256": "0d8e900dd1bda089cdce96eb8bf9ab457054310f365c48d0efee1cfef871f5c1",
+  "plan_sha256": "08a2a548d733728643aac1b2c387cc4f750a14f8e369b9cb650e1b223c09413d",
   "candidates": 86,
   "eligible": 43,
   "eligible_repositories": [
@@ -70,7 +70,7 @@
   "actual_provider_cost_yuan": 0,
   "control_audit": {
     "passed": true,
-    "plan_sha256": "0d8e900dd1bda089cdce96eb8bf9ab457054310f365c48d0efee1cfef871f5c1",
+    "plan_sha256": "08a2a548d733728643aac1b2c387cc4f750a14f8e369b9cb650e1b223c09413d",
     "verified_eligible_cases": 43,
     "verified_oci_results": 86,
     "checked_reference_files": 45,
@@ -94,5 +94,70 @@
     "timeout_seconds": 20
   },
   "largest_editable_bytes": 29587,
-  "tasks_with_editable_file_above_16_KiB": 11
+  "tasks_with_editable_file_above_16_KiB": 11,
+  "local_paired_cli_rehearsal": {
+    "schema_version": 1,
+    "kind": "paired CLI local integration",
+    "plan_sha256": "08a2a548d733728643aac1b2c387cc4f750a14f8e369b9cb650e1b223c09413d",
+    "image": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
+    "external_model_calls": 0,
+    "actual_cost_yuan": 0,
+    "fixture_responses": [
+      "baseline",
+      "agent",
+      "simulated_503_stop"
+    ],
+    "initial_frozen_preflights_replayed": 43,
+    "additional_live_oci_preflights": 3,
+    "new_live_oci_verifications": 2,
+    "first_pair": "addict-302c8ae249",
+    "source_hash": "7b870730cff156a886e73bd29b2b8b7b141179d56fc7b5a3c612a28acde9c94d",
+    "approval_http_status": 200,
+    "baseline_tests": 46,
+    "agent_tests": 46,
+    "audited_eligible_population": 43,
+    "decided_fixture_pairs": 1,
+    "scripted_failure_stopped_batch_without_retry": true,
+    "only_implementation_sources_in_baseline": true,
+    "paid_cli_report_audit_passed": true,
+    "notes": "The production run/report commands used a memory-only HTTP transport. Both local answers returned the known reference repair; the next simulated HTTP 503 checks the unknown-outcome stop. No model score or token bill is implied."
+  },
+  "fixed_image_smoke": {
+    "ordinary_pass": {
+      "tests": 1,
+      "complete": true,
+      "passed": true,
+      "exit": 0
+    },
+    "ordinary_fail": {
+      "tests": 1,
+      "complete": true,
+      "passed": false,
+      "exit": 1
+    },
+    "zero_tests": {
+      "tests": 0,
+      "complete": false,
+      "passed": false,
+      "exit": 5
+    },
+    "subtests_fail": {
+      "tests": 1,
+      "complete": true,
+      "passed": false,
+      "exit": 1
+    },
+    "subtests_pass": {
+      "tests": 1,
+      "complete": true,
+      "passed": true,
+      "exit": 0
+    },
+    "mixed": {
+      "tests": 1,
+      "complete": true,
+      "passed": false,
+      "exit": 1
+    }
+  }
 }

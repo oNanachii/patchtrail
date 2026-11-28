@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
   "kind": "real-bugs-offline-plan",
-  "created_at_utc": "2026-11-28T19:48:14.401438+00:00",
+  "created_at_utc": "2026-11-28T19:51:01.163147+00:00",
   "external_model_calls": 0,
   "environment": {
     "runtime_sha256": "2be7515ef2f90217c2bdb3fcd01edd0e98a63a839bdb1e1529422e4751fabd1c",
     "scripts_sha256": {
-      "benchmark_real_bugs.py": "ef8015fb56deb10400d439f6db28d3602be0fb80973f6a269df620d82fe172a7",
+      "benchmark_real_bugs.py": "332b3c98725c01dde238fd2c1a31b6aea97d089c22f9fa25b65887c5f2170381",
       "benchmark_real_bugs_data.py": "28306f726f793bfbf7d6c3a74c758503479e2c2aa8fd016f4cbb0b72dde7a1dc",
       "benchmark_quixbugs.py": "8b85442c2e164d14ca8e9ae7e5735ff7fa39dbc4ce00cd3caa5d94ba38955a4f",
       "benchmark_meter.py": "c70f5d535cb3e44eda96956a2324ea6f86967791fb1433bd30e2a99483f66a45",
-      "check_quixbugs_benchmark.py": "3f735f444da07640b9fdd19dec247ec9f752923cd9ccfe1853b609e8054cf46b"
+      "check_quixbugs_benchmark.py": "3f735f444da07640b9fdd19dec247ec9f752923cd9ccfe1853b609e8054cf46b",
+      "benchmark_real_bugs_paid.py": "210585e083c8ddf363b58de72dee8bd6ec6f8b5a3ed8d2b548dc53486a69dba7"
     },
     "candidate_manifest_sha256": "534a9c522bbd56ed8490c8f8449e1c9399df4f9608bbde8b4898900737aa0109",
     "image": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
@@ -4539,5 +4540,5 @@
       "candidates": 19
     }
   ],
-  "plan_sha256": "0d8e900dd1bda089cdce96eb8bf9ab457054310f365c48d0efee1cfef871f5c1"
+  "plan_sha256": "08a2a548d733728643aac1b2c387cc4f750a14f8e369b9cb650e1b223c09413d"
 }
