@@ -43,7 +43,7 @@ export function RunDetail({ onScripted, run, events, error, tasks, health, now, 
 
   const created = parseTime(run.created_at);
   const updated = parseTime(run.updated_at);
-  const cancellable = !TERMINAL.has(run.state);
+  const cancellable = !TERMINAL.has(run.state) && run.can_control !== false;
   const check = isCheckResult(run.result) ? run.result as CheckResultData : null;
   const filesReady = run.state === "succeeded" && check?.passed === true;
 
@@ -74,7 +74,7 @@ export function RunDetail({ onScripted, run, events, error, tasks, health, now, 
             try { await actions.downloadPatch?.(run); setDownload({ busy: false, error: null }); }
             catch (caught) { setDownload({ busy: false, error: caught as Described }); }
           }}>下载提案 .diff</button>}
-          {run.state === "interrupted" && (run.public_demo_kind !== "curated" || run.proposal) && (
+          {run.state === "interrupted" && run.can_control !== false && (run.public_demo_kind !== "curated" || run.proposal) && (
             <button type="button" className="button button-primary" onClick={() => setDialog("resume")}>
               <Icon name="resume" size={15} />明确恢复…
             </button>
@@ -127,8 +127,8 @@ export function RunDetail({ onScripted, run, events, error, tasks, health, now, 
         </div>
       </div>
 
-      <CancelDialog open={dialog === "cancel"} run={run} onClose={() => setDialog(null)} onCancel={actions.cancel} />
-      <ResumeDialog open={dialog === "resume"} run={run} onClose={() => setDialog(null)} onResume={actions.resume} />
+      <CancelDialog open={dialog === "cancel" && run.can_control !== false} run={run} onClose={() => setDialog(null)} onCancel={actions.cancel} />
+      <ResumeDialog open={dialog === "resume" && run.can_control !== false} run={run} onClose={() => setDialog(null)} onResume={actions.resume} />
     </article>
   );
 }
@@ -208,6 +208,9 @@ function NextAction({ run, onResume }: { run: Run; onResume: () => void }) {
         </Callout>
       );
     case "awaiting_approval":
+      if (run.can_control === false) {
+        return <Callout tone="neutral" icon="gate" title="等待发起访客确认">你可以查看补丁差异和随后产生的测试结果。</Callout>;
+      }
       return (
         <Callout tone="attention" icon="gate" title="需要你：审阅修改，再确认运行测试"
           actions={
@@ -240,7 +243,7 @@ function NextAction({ run, onResume }: { run: Run; onResume: () => void }) {
     case "cancelled":
       return <Callout tone="muted" icon="stop" title="已取消">取消是终态，不能恢复。可以用同一任务新建一次运行。</Callout>;
     case "interrupted": {
-      if (run.public_demo_kind === "curated" && !run.proposal) {
+      if (run.can_control === false || (run.public_demo_kind === "curated" && !run.proposal)) {
         return <Callout tone="warning" icon="alert" title="公开模型演示已中断">已保留本次请求的用量记录。</Callout>;
       }
       const unknown = run.checkpoint.unconfirmed_model_request;

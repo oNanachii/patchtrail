@@ -111,6 +111,7 @@ export interface Run {
   updated_at: string;
   public_demo_kind?: "curated" | "curated_fallback";
   public_demo_usage?: DemoUsage | null;
+  can_control?: boolean;
   fallback_reason?: string;
   scripted_alternative?: {task_id: string; mode: "demo"};
   provider_label?: string;
