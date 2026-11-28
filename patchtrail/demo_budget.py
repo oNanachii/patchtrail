@@ -46,10 +46,10 @@ class DemoBilling:
     def _reason(self, ledgers, day):
         if not self.api_key:
             return "model_unavailable"
-        if any(call["status"] != "confirmed" for ledger in ledgers.values() for call in ledger["calls"]):
-            return "unconfirmed_call"
         today = ledgers.get(day)
         if today:
+            if any(call["status"] != "confirmed" for call in today["calls"]):
+                return "unconfirmed_call"
             if Decimal(str(today["cap_yuan"])) != self.cap:
                 return "budget_configuration_changed"
             if (today["stop_reason"] or Decimal(str(today["summary"]["cap_liability_yuan"])) >= self.cap):
@@ -96,8 +96,14 @@ class DemoBilling:
             if reason:
                 raise MeterStopped("Public demo unavailable: " + reason, uncertain=reason == "unconfirmed_call")
             identity = {"run_id": run_id, "call": call_number}
-            if any(call["context"] == identity for ledger in ledgers.values() for call in ledger["calls"]):
-                raise ProviderError("Duplicate public demo call was not dispatched")
+            for ledger in ledgers.values():
+                for call in ledger["calls"]:
+                    if call["context"]["run_id"] != run_id:
+                        continue
+                    if call["status"] != "confirmed":
+                        raise MeterStopped("Public run has an unresolved model request", uncertain=True)
+                    if call["context"] == identity:
+                        raise ProviderError("Duplicate public demo call was not dispatched")
             meter = Meter(self.directory / (day + ".json"), self.api_key, cap_yuan=self.cap,
                           maximum_cap_yuan=self.cap, transport=self.transport, record_content=False)
             # Meter reserves the exact product payload under its own lock before sending.

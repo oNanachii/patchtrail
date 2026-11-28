@@ -57,20 +57,25 @@ class DemoBudgetTests(unittest.TestCase):
             self.send(self.billing())
         self.assertEqual(self.calls, 2)
 
-    def test_unknown_stops_later_dispatches_even_across_days_and_restarts(self):
+    def test_unknown_stays_bound_to_run_when_new_day_allows_fresh_runs(self):
         def disconnect(request):
             self.calls += 1
             raise httpx.ReadTimeout("mock disconnect")
         bill = self.billing(handler=disconnect)
         with self.assertRaises(MeterStopped):
             self.send(bill)
-        self.day += timedelta(days=1)
         self.assertEqual(bill.availability()["reason"], "unconfirmed_call")
         with self.assertRaises(MeterStopped):
             self.send(self.billing(), run="b")
         self.assertEqual(self.calls, 1)
-        self.assertEqual(bill.totals()["unknown_calls"], 1)
         self.assertEqual(bill.totals()["estimated_yuan"], 0)
+        self.day += timedelta(days=1)
+        self.assertTrue(self.billing().availability()["available"])
+        with self.assertRaises(MeterStopped):
+            self.send(self.billing(), run="a", call=2)
+        self.send(self.billing(), run="b")
+        self.assertEqual(self.calls, 2)
+        self.assertEqual(bill.totals()["unknown_calls"], 1)
 
     def test_over_cap_and_concurrent_calls_do_not_reach_the_network(self):
         too_small = self.billing(cap=0.000001)
