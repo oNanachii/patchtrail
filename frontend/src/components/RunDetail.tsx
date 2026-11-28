@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { demoReason, formatDemoCost } from "../lib/demoLabels";
 import { isCheckResult } from "../lib/checks.js";
 import { formatCount, formatDateTime, formatDuration, formatRelative, parseTime, shortHash } from "../lib/format.js";
 import { runStopReason, TERMINAL } from "../lib/labels.js";
@@ -21,8 +22,9 @@ export type RunActions = {
   downloadFiles?: (run: Run) => Promise<void>;
 };
 
-export function RunDetail({ run, events, error, tasks, health, now, actions, focusKey }: {
+export function RunDetail({ onScripted, run, events, error, tasks, health, now, actions, focusKey }: {
   run: Run;
+  onScripted?: (selection: {task_id: string; mode: "demo"}) => void;
   events: RunEvent[];
   error: Described | null;
   tasks: Task[] | null;
@@ -72,7 +74,7 @@ export function RunDetail({ run, events, error, tasks, health, now, actions, foc
             try { await actions.downloadPatch?.(run); setDownload({ busy: false, error: null }); }
             catch (caught) { setDownload({ busy: false, error: caught as Described }); }
           }}>下载提案 .diff</button>}
-          {run.state === "interrupted" && (
+          {run.state === "interrupted" && run.public_demo_kind !== "curated" && (
             <button type="button" className="button button-primary" onClick={() => setDialog("resume")}>
               <Icon name="resume" size={15} />明确恢复…
             </button>
@@ -101,6 +103,8 @@ export function RunDetail({ run, events, error, tasks, health, now, actions, foc
 
       <ResultSummary run={run} task={task} check={check} filesReady={filesReady} />
       <ModeBanner run={run} events={events} health={health} />
+      {run.scripted_alternative && onScripted && <button className="button" type="button"
+        onClick={() => onScripted(run.scripted_alternative!)}>用同一任务另开脚本演示</button>}
       <StageTrack run={run} events={events} now={now} />
       <NextAction run={run} onResume={() => setDialog("resume")} />
 
@@ -156,6 +160,16 @@ function ResultSummary({ run, task, check, filesReady }: {
 
 function ModeBanner({ run, events, health }: { run: Run; events: RunEvent[]; health: Health | null }) {
   const created = findCreated(events);
+  if (run.public_demo_kind === "curated_fallback") {
+    return <div className="mode-banner is-demo"><Icon name="script" size={16}/>
+      <p><strong>已切换到脚本演示。</strong>{demoReason(run.fallback_reason)}。本次使用预置修复，模型调用为 0。</p></div>;
+  }
+  if (run.public_demo_kind === "curated") {
+    const usage = run.public_demo_usage;
+    return <div className="mode-banner is-live"><Icon name="spark" size={16}/>
+      <p><strong>公开模型演示</strong> · {usage ? <>{usage.calls} 次模型请求 · {formatCount(usage.total_tokens)} 个已确认 token · 用量估价 {formatDemoCost(usage.estimated_yuan)}
+        {usage.unknown_calls > 0 && ` · ${usage.unknown_calls} 次用量待核对`}</> : "用量暂未确认"}</p></div>;
+  }
   if (run.mode === "demo") {
     return (
       <div className="mode-banner is-demo">
@@ -225,6 +239,9 @@ function NextAction({ run, onResume }: { run: Run; onResume: () => void }) {
     case "cancelled":
       return <Callout tone="muted" icon="stop" title="已取消">取消是终态，不能恢复。可以用同一任务新建一次运行。</Callout>;
     case "interrupted": {
+      if (run.public_demo_kind === "curated") {
+        return <Callout tone="warning" icon="alert" title="公开模型演示已中断">已保留本次请求的用量记录。</Callout>;
+      }
       const unknown = run.checkpoint.unconfirmed_model_request;
       return (
         <Callout tone="warning" icon="alert" title={reason?.title ?? "运行已中断"}

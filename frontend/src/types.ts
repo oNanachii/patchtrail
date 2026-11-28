@@ -10,6 +10,21 @@ export type RunState =
   | "cancelled"
   | "interrupted";
 
+export interface DemoUsage {
+  calls: number;
+  confirmed_calls: number;
+  unknown_calls: number;
+  total_tokens: number;
+  estimated_yuan: number;
+}
+
+export interface DemoStats {
+  real_runs: number | null;
+  passed_runs: number | null;
+  pass_rate: number | null;
+  usage: DemoUsage | null;
+}
+
 export interface Health {
   status: string;
   version: string;
@@ -24,6 +39,7 @@ export interface Health {
   member_limits?: {active_runs:number; total_runs:number; snapshots:number};
   public_demo: boolean;
   demo_mode?: string;
+  curated_demo?: {available: boolean; reason: string | null};
   scope?: string;
   runtime_code_hash?: string;
   /** Only scripts/design_harness.py sets this. */
@@ -93,6 +109,10 @@ export interface Run {
   stop_reason: string | null;
   created_at: string;
   updated_at: string;
+  public_demo_kind?: "curated" | "curated_fallback";
+  public_demo_usage?: DemoUsage | null;
+  fallback_reason?: string;
+  scripted_alternative?: {task_id: string; mode: "demo"};
   provider_label?: string;
   configured_model?: string | null;
   observed_models?: string[];
