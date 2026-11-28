@@ -13,6 +13,7 @@ from patchtrail.sandbox import CheckResult
 from patchtrail.service import RunService
 from scripts import benchmark_real_bugs as bench
 from scripts.benchmark_meter import Meter
+from scripts.check_real_bug_controls import verify_output
 
 
 class FixtureRunner:
@@ -77,6 +78,13 @@ class BenchmarkTests(unittest.TestCase):
         plan['plan_sha256'] = bench.fingerprint({k: v for k, v in plan.items() if k != 'plan_sha256'})
         with self.assertRaisesRegex(ValueError, 'Invalid regression'):
             bench.verify_plan(plan)
+
+    def test_raw_receipt_reconciliation_detects_altered_output(self):
+        case = self.plan()['cases'][0]
+        raw = json.loads((self.root / 'controls' / case['task_id'] / 'preflight.json').read_text())['check']
+        verify_output(raw, case['before'])
+        with self.assertRaisesRegex(ValueError, 'Raw OCI result'):
+            verify_output(dict(raw, output='different output'), case['before'])
 
     def test_rejects_unfixed_reference(self):
         (self.root / 'reference.py').write_text('score = 3\n')
