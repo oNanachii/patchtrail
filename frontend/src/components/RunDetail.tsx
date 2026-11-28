@@ -74,7 +74,7 @@ export function RunDetail({ onScripted, run, events, error, tasks, health, now, 
             try { await actions.downloadPatch?.(run); setDownload({ busy: false, error: null }); }
             catch (caught) { setDownload({ busy: false, error: caught as Described }); }
           }}>下载提案 .diff</button>}
-          {run.state === "interrupted" && run.public_demo_kind !== "curated" && (
+          {run.state === "interrupted" && (run.public_demo_kind !== "curated" || run.proposal) && (
             <button type="button" className="button button-primary" onClick={() => setDialog("resume")}>
               <Icon name="resume" size={15} />明确恢复…
             </button>
@@ -142,7 +142,8 @@ function ResultSummary({ run, task, check, filesReady }: {
   else if (run.state === "verifying") testSummary = "正在独立工作区运行固定测试，结果尚未确认。";
   else if (run.state === "failed") testSummary = reason?.detail ?? "本次运行没有获得通过结果，请查看下方检查记录。";
   else if (run.state === "cancelled") testSummary = "运行已取消，没有生成可交付的修复文件包。";
-  else if (run.state === "interrupted") testSummary = "运行已中断，需要明确恢复后才能继续。";
+  else if (run.state === "interrupted") testSummary = run.public_demo_kind === "curated" && !run.proposal
+    ? "公开模型调查已中断。可另开脚本演示。" : "运行已中断，需要明确恢复后才能继续。";
   return (
     <section className="panel" aria-labelledby="result-summary-title">
       <header className="section-head"><h3 id="result-summary-title"><Icon name="file" />这次修复</h3></header>
@@ -239,7 +240,7 @@ function NextAction({ run, onResume }: { run: Run; onResume: () => void }) {
     case "cancelled":
       return <Callout tone="muted" icon="stop" title="已取消">取消是终态，不能恢复。可以用同一任务新建一次运行。</Callout>;
     case "interrupted": {
-      if (run.public_demo_kind === "curated") {
+      if (run.public_demo_kind === "curated" && !run.proposal) {
         return <Callout tone="warning" icon="alert" title="公开模型演示已中断">已保留本次请求的用量记录。</Callout>;
       }
       const unknown = run.checkpoint.unconfirmed_model_request;
