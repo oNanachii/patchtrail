@@ -3,6 +3,7 @@ import argparse
 from contextlib import closing
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import uuid
@@ -104,6 +105,18 @@ def run(directory, cache):
             save(dest, record)
 
 
+def paired_comparison(rows):
+    """Two-sided exact McNemar test conditional on the discordant cases."""
+    old_only = sum(r["old_agent_fixed"] and r["result"] != "succeeded" for r in rows)
+    new_only = sum(not r["old_agent_fixed"] and r["result"] == "succeeded" for r in rows)
+    both = sum(r["old_agent_fixed"] and r["result"] == "succeeded" for r in rows)
+    discordant = old_only + new_only
+    tail = sum(math.comb(discordant, k) for k in range(min(old_only, new_only) + 1))
+    return {"pairs": len(rows), "both_fixed": both, "old_only": old_only, "new_only": new_only,
+            "neither": len(rows) - both - discordant,
+            "mcnemar_exact_two_sided": min(1, 2 * tail / (2 ** discordant))}
+
+
 def report(directory):
     _, cases, prior = frozen_inputs()
     record = json.loads((directory / "record.json").read_bytes())
@@ -146,7 +159,15 @@ def report(directory):
                         "syntax_rejections": len(rejected)})
     if allocation != list(range(1, len(ledger["calls"]) + 1)):
         raise ValueError("Duplicate, missing or unordered ledger call")
+    usage_tokens = sum(c["usage"]["total_tokens"] for c in ledger["calls"])
+    if (sum(c.get("tokens", 0) for c in results) != usage_tokens
+            or not math.isclose(sum(c.get("tariff_yuan", 0) for c in results),
+                                ledger["summary"]["tariff_yuan"], abs_tol=1e-8)
+            or ledger["summary"]["cap_liability_yuan"] > CAP):
+        raise ValueError("Release totals do not reconcile with the ledger")
+    paired = [r for r in results if r.get("model_calls", 0) > 0]
     return {"study": STUDY, "runtime_sha256": RUNTIME, "prior_report_sha256": PRIOR_FILE,
+            "model": "deepseek-flash", "total_tokens": usage_tokens, "paired": paired_comparison(paired),
             "frozen_cases": len(cases), "verified_fixes": sum(c["result"] == "succeeded" for c in results),
             "syntax_rejections": sum(c.get("syntax_rejections", 0) for c in results),
             "cost": ledger["summary"], "cases": results}
