@@ -12,7 +12,7 @@ class ResourcePool:
         self.pending = 0
 
     def active_runs(self):
-        return 6
+        return sum(service.store.count_runs(active=True) for service in self.services)
 
     def submit(self, operation):
         from .service import ServiceError
