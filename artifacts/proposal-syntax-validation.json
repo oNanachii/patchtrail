@@ -1,0 +1,47 @@
+{
+  "runtime_sha256": "0451e261bd652258aed3a49e98931843e51f6451788c4a0a2e6a454ff4824e91",
+  "images": {
+    "unittest": "ff710677e697054c516f12c53c92166f1aef075f21b2a593f4c615e522112b4e",
+    "pytest": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086"
+  },
+  "external_model_calls": 0,
+  "unittest": {
+    "input_proposals": 2,
+    "external_model_calls": 0,
+    "invalid_feedback": [
+      {
+        "path": "src/quantities.py",
+        "category": "SyntaxError",
+        "line": 2,
+        "detail": "unclosed delimiter"
+      }
+    ],
+    "changed_files": 1,
+    "wrong_digest_rejected": true,
+    "approval_http_status": 200,
+    "baseline_tests": 4,
+    "verified_tests": 4,
+    "baseline_failures": 2,
+    "final_failures": 0
+  },
+  "pytest": {
+    "input_proposals": 2,
+    "external_model_calls": 0,
+    "invalid_feedback": [
+      {
+        "path": "right.py",
+        "category": "SyntaxError",
+        "line": 2,
+        "detail": "unclosed delimiter"
+      }
+    ],
+    "changed_files": 2,
+    "wrong_digest_rejected": true,
+    "approval_http_status": 200,
+    "baseline_tests": 2,
+    "verified_tests": 2,
+    "baseline_failures": 2,
+    "final_failures": 0
+  },
+  "top_level_raise_compiled_without_execution": true
+}
