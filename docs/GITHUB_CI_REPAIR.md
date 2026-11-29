@@ -9,6 +9,17 @@
 
 每个配置只投影登记的函数，周围代码、签名和依赖固定。失败分支相对于最新 main 只能改变该函数。小工作区中有失败版本和固定测试。DeepSeek 接收该工作区内的工具输入；默认分支的参考实现只用于明确选择的免费验收模式。容器复现和验证均使用项目锁定的 Python 镜像、禁网及只读工作区。回映到原模块时再次核对源文件摘要与函数边界。仓库完整 CI 在候选提交上另跑。
 
+## 2026-11-28 GitHub 实际验收
+
+两仓各创建一个注明用途的验收分支，只在一个现有函数中引入普通功能回归。两次源提交都使各自原 CI 的 Python 单元测试失败。GitHub Actions 根据真实 DeepSeek 的提案自动推送候选提交、创建草稿 PR，并针对候选提交显式派发仓库原有 ci.yml。两次 workflow_dispatch 均已成功；另两次机器人开 PR 产生的 pull_request 工作流停在 action_required。取证时两个草稿均保持打开，人工合并数为 0，PR 的目标分支均为自建验收分支。
+
+| 仓库 | 来源 CI 和模型修复流程 | 契约结果 | 草稿与原 CI | DeepSeek 确认用量计价 |
+|---|---|---|---|---:|
+| PatchTrail | [原始失败](https://github.com/oNanachii/patchtrail/actions/runs/46239688425) · [修复流程](https://github.com/oNanachii/patchtrail/actions/runs/46239740667) | 修复前失败 2/2，修复后通过 2/2 | [草稿 #5](https://github.com/oNanachii/patchtrail/pull/5) · [显式原 CI 成功](https://github.com/oNanachii/patchtrail/actions/runs/46239810755) | 2 次，¥0.00195396 |
+| Text Model Lab | [原始失败](https://github.com/oNanachii/text-classification-workbench/actions/runs/46239689028) · [修复流程](https://github.com/oNanachii/text-classification-workbench/actions/runs/46239757527) | 修复前失败 1/2，修复后通过 2/2 | [草稿 #6](https://github.com/oNanachii/text-classification-workbench/pull/6) · [显式原 CI 成功](https://github.com/oNanachii/text-classification-workbench/actions/runs/46239828245) | 2 次，¥0.00260940 |
+
+两份 PR 均由 github-actions[bot] 创建，各修改一行。PatchTrail 恢复跨服务的活跃运行累计，Text Model Lab 恢复延迟分位数的插值位置。逐字节比较表明，两个候选模块分别与人工引入故障前的模块一致。两份 Actions 账本工件合计 4 次已确认模型调用，按用量计价 ¥0.00456336，未知调用为 0。控制器的验证摘要、候选 Git 提交、完整 CI 的事件类型及单列的额外 PR 检查均已核对。[真实接入回执](../artifacts/github-ci-repair-live-20261128.json) · [PatchTrail 的额外 PR 检查](https://github.com/oNanachii/patchtrail/actions/runs/46239813604) · [Text Model Lab 的额外 PR 检查](https://github.com/oNanachii/text-classification-workbench/actions/runs/46239830364)
+
 ## 安装到所有者仓库
 
 1. 将含有本工作流的 PatchTrail 提交发布到 GitHub。把 [监听器模板](../deploy/github/patchtrail-repair.yml.template) 里的两处 CONTROLLER_COMMIT 都替换为该提交的完整 40 位 SHA，保存为目标仓库 main 上的 .github/workflows/patchtrail-repair.yml。模板监听已有 CI 工作流的完成事件。
