@@ -20,3 +20,5 @@ python -m scripts.verify_proposal_syntax \
 ```
 
 原有真实缺陷基准保留当时冻结的运行时版本和成绩。要测量反馈对模型修复率、请求次数与费用的影响，需要另行登记并运行对照实验。
+
+在访客集成分支上也重跑了上述两种容器路径，并用浏览器确认语法错误的文件与行号可见。既有 43 题的模型对照仍属于原冻结版本。[集成版验收](../artifacts/public-demo-release-validation.json)

@@ -1,0 +1,173 @@
+{
+  "local_date": "2026-11-28",
+  "branch": "release/public-demo",
+  "tested_commit": "6dd559b1665299b40f119ec25786ec2cd3040848",
+  "external_model_calls": 0,
+  "paid_model_spend_cny": 0,
+  "full_checks": {
+    "python_unittest": 324,
+    "node_tests": 58,
+    "ruff": "passed",
+    "typescript": "passed",
+    "web_build": "passed"
+  },
+  "integrated_browser_before_pending_accounting_fix": {
+    "environment": "local, two isolated Chromium sessions, Uvicorn application factory, actual Podman",
+    "model_transport": "httpx.MockTransport",
+    "external_model_calls": 0,
+    "actual_model_spend_cny": 0,
+    "runtime_sha256": "e74c562496993157a21c4ac95af39d0a3815bc3f97c0e32835ad50f23216857c",
+    "quota_per_ip_per_rolling_24h": 2,
+    "shared_ip": true,
+    "observer_saw_read_only_patch": true,
+    "browser_showed_rejected_file_and_line": true,
+    "mobile_viewport_width_px": 390,
+    "mobile_page_width_px": 390,
+    "browser_console_errors": 0,
+    "requests": {
+      "first": {
+        "kind": "curated",
+        "state": "succeeded",
+        "fallback_reason": null,
+        "tests_run": 4,
+        "diagnostics": [
+          {
+            "category": "SyntaxError",
+            "detail": "invalid syntax",
+            "line": 1,
+            "path": "src/quantities.py"
+          }
+        ]
+      },
+      "second": {
+        "kind": "curated",
+        "state": "awaiting_approval",
+        "fallback_reason": null,
+        "tests_run": null,
+        "diagnostics": [
+          {
+            "category": "SyntaxError",
+            "detail": "invalid syntax",
+            "line": 1,
+            "path": "src/quantities.py"
+          }
+        ]
+      },
+      "third": {
+        "kind": "curated_fallback",
+        "state": "awaiting_approval",
+        "fallback_reason": "daily_ip_limit",
+        "tests_run": null,
+        "diagnostics": []
+      }
+    },
+    "simulated_usage": {
+      "calls": 4,
+      "confirmed_calls": 4,
+      "unknown_calls": 0,
+      "total_tokens": 600,
+      "estimated_yuan": 0.0012
+    }
+  },
+  "reverse_proxy_on_curated_feature_branch": {
+    "proxy": "Caddy 2.11.7 macOS arm64",
+    "app_factory": "create_app() with normal env, synthetic transport assigned after factory",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "https_restored": true,
+    "spoofed_forwarding_headers_ignored": true,
+    "quota_per_ip": 1,
+    "duplicate_reused_run": true,
+    "original_result": "succeeded",
+    "passed_container_tests": 4,
+    "observer_approval_status": 403,
+    "v4_extra": "daily_ip_limit",
+    "v6_extra": "daily_ip_limit",
+    "model_transport": "httpx.MockTransport",
+    "model_network_requests": 0,
+    "synthetic_completions": 2,
+    "stats": {
+      "real_runs": 2,
+      "passed_runs": 1,
+      "pass_rate": 0.5,
+      "usage": {
+        "calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "total_tokens": 100,
+        "estimated_yuan": 0.00016
+      }
+    }
+  },
+  "final_in_flight_admission": {
+    "runtime_sha256": "f71c6b9b345b5ae683275d09086d9ed54951fcd35c27cf61adcdd66958555314",
+    "normal_factory": true,
+    "real_container": true,
+    "external_model_calls": 0,
+    "actual_model_spend_cny": 0,
+    "transport": "local in-memory simulated responses",
+    "in_flight": {
+      "calls": 1,
+      "confirmed_calls": 0,
+      "pending_calls": 1,
+      "unknown_calls": 0,
+      "total_tokens": 0,
+      "estimated_yuan": 0.0
+    },
+    "while_in_flight_available": true,
+    "second_created_as": "queued",
+    "second_request_replay_same_run": true,
+    "third_fallback_reason": "daily_ip_limit",
+    "first_approved_tests_passed": 4,
+    "final_simulated_calls": 4
+  },
+  "final_syntax_profiles": {
+    "runtime_sha256": "f71c6b9b345b5ae683275d09086d9ed54951fcd35c27cf61adcdd66958555314",
+    "images": {
+      "unittest": "ff710677e697054c516f12c53c92166f1aef075f21b2a593f4c615e522112b4e",
+      "pytest": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086"
+    },
+    "external_model_calls": 0,
+    "unittest": {
+      "input_proposals": 2,
+      "external_model_calls": 0,
+      "invalid_feedback": [
+        {
+          "path": "src/quantities.py",
+          "category": "SyntaxError",
+          "line": 2,
+          "detail": "unclosed delimiter"
+        }
+      ],
+      "changed_files": 1,
+      "wrong_digest_rejected": true,
+      "approval_http_status": 200,
+      "baseline_tests": 4,
+      "verified_tests": 4,
+      "baseline_failures": 2,
+      "final_failures": 0
+    },
+    "pytest": {
+      "input_proposals": 2,
+      "external_model_calls": 0,
+      "invalid_feedback": [
+        {
+          "path": "right.py",
+          "category": "SyntaxError",
+          "line": 2,
+          "detail": "unclosed delimiter"
+        }
+      ],
+      "changed_files": 2,
+      "wrong_digest_rejected": true,
+      "approval_http_status": 200,
+      "baseline_tests": 2,
+      "verified_tests": 2,
+      "baseline_failures": 2,
+      "final_failures": 0
+    },
+    "top_level_raise_compiled_without_execution": true
+  }
+}
