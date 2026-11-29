@@ -10,6 +10,10 @@ on:
         description: reference for free acceptance or deepseek for a metered model attempt
         required: true
         type: string
+    secrets:
+      PATCHTRAIL_CI_DEEPSEEK_API_KEY:
+        description: Dedicated caller environment secret, consumed only in the protected model step
+        required: false
 
 permissions: {}
 concurrency:
