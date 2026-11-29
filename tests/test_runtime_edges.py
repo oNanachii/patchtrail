@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import httpx
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.config import Settings
 from patchtrail.providers import DeepSeekProvider
 from patchtrail.sandbox import CheckResult
@@ -25,7 +27,7 @@ def tool_message(name, arguments, identity):
     ]}
 
 
-class InspectionOnlyRunner:
+class InspectionOnlyRunner(PassingSyntaxStub):
     """Returns a chosen result; does not import or execute workspace code."""
     def __init__(self, result=None):
         self.result = result or CheckResult(1, FAILING_TEST_OUTPUT, 1, False, False,

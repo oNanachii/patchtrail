@@ -11,6 +11,8 @@ from unittest.mock import patch
 from mcp import Client, StdioServerParameters
 import uvicorn
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.sandbox import CheckResult
@@ -21,7 +23,7 @@ from patchtrail.tasks import CHECK_COMMAND
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class FailingInspectionRunner:
+class FailingInspectionRunner(PassingSyntaxStub):
     def __init__(self):
         self.checks = 0
 

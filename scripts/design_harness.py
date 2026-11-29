@@ -39,6 +39,9 @@ class HarnessRunner:
     def available(self):
         return self.online
 
+    def check_python_syntax(self, files):
+        return []  # Simulated design harness, like the test verdict below.
+
     def run(self, workspace, command, run_id):
         time.sleep(self.check_seconds)
         verifying = workspace.parent.name == "verification"

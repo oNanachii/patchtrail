@@ -8,6 +8,8 @@ import unittest
 
 import httpx
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.config import Settings
 from patchtrail.providers import DeepSeekProvider
 from patchtrail.sandbox import CheckResult
@@ -35,7 +37,7 @@ def actions(task):
     ]
 
 
-class EvidenceOnlyRunner:
+class EvidenceOnlyRunner(PassingSyntaxStub):
     """Returns a known failing check without importing or executing workspace code."""
     def __init__(self):
         self.calls = []

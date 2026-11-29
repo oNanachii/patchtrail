@@ -8,6 +8,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.check_profiles import parse_check_command
 from patchtrail.sandbox import CheckResult
 from patchtrail.service import RunService
@@ -16,7 +18,7 @@ from scripts.injection_eval import main
 from scripts.injection_eval_cases import prepare_cases
 
 
-class FixtureByteRunner:
+class FixtureByteRunner(PassingSyntaxStub):
     """Compare saved fixture bytes only; this is explicitly not OCI evidence."""
     def __init__(self, cases):
         self.cases = cases

@@ -6,6 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.config import Settings
 from patchtrail.sandbox import CheckResult, SandboxUnavailable
 from patchtrail.service import RunService, ServiceError, public_run
@@ -16,7 +18,7 @@ from patchtrail.tasks import CHECK_COMMAND, get_task
 TASK = "quantity-shortfall"
 
 
-class FakeRunner:
+class FakeRunner(PassingSyntaxStub):
     """Only compares source text with a curated answer; does not execute any code."""
 
     def __init__(self):
