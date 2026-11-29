@@ -55,3 +55,13 @@ committed here. No rights to the projects or their test data are transferred.
 The screening manifest also records reviewed exclusions from python-humanize/humanize
 (MIT), Suor/funcy (BSD-3-Clause), uiri/toml (MIT), and python-semver/python-semver
 (BSD-3-Clause). The benchmark does not distribute the source of excluded projects.
+
+## Operator dependency regressions
+
+The [registered cases](deploy/dependency-repos/cases.json) identify the source, test and notice files and the exact commits and archive hashes. The following MIT-licensed projects are downloaded by the operator. The upstream notices accompany every private snapshot.
+
+- Munch, David Schoonover and contributors (LICENSE.txt).
+- python-frontmatter, Chris Amico, Glass Eye Media LLC and contributors (LICENSE).
+- python-slugify, Val Neekman, Neekware Inc. and contributors (LICENSE).
+
+The separately installed wheels retain their own licenses. [six 1.17.0](https://pypi.org/project/six/1.17.0/) and [PyYAML 6.0.3](https://pypi.org/project/PyYAML/6.0.3/) identify MIT. [text-unidecode 1.3](https://pypi.org/project/text-unidecode/1.3/) lists Artistic and GPLv2-or-later licensing. This repository distributes wheel hashes and build recipes. The upstream archives, wheel contents and generated dependency images remain local.
