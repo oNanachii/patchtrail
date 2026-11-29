@@ -190,3 +190,13 @@ test("an unconfirmed legacy result does not mark the verification stage complete
     assert.deepEqual(result.map((stage) => stage.status), ["done", "done", "done", "stopped", "stopped"]);
   }
 });
+
+test("the trail retains file and line diagnostics from a rejected Python proposal", () => {
+  const files = [{path: "src/math.py", category: "IndentationError", line: 3, detail: "unexpected indent"}];
+  const {items} = buildTrail([{
+    id: 1, kind: "tool_rejected", call_id: "1:fix", created_at: at(1),
+    payload: {name: "propose_patch", error: "python_syntax_error", files},
+  }]);
+  assert.deepEqual(items[0].tool.result.files, files);
+  assert.match(items[0].tool.error, /语法检查/);
+});

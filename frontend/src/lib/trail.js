@@ -71,6 +71,10 @@ export function buildTrail(events) {
       }
       if (event.kind === "tool_rejected") {
         tool.error = typeof p.error === "string" ? p.error : "工具调用被拒绝";
+        if (p.error === "python_syntax_error" && Array.isArray(p.files)) {
+          tool.error = "Python 语法检查未通过，诊断已返回给模型。";
+          tool.result = { error: p.error, files: p.files };
+        }
         tool.resultAt = at;
       }
       continue;

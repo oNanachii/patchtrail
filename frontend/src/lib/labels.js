@@ -46,6 +46,7 @@ export const STOP_REASONS = {
   model_error: { label: "模型错误", title: "模型调用失败", detail: "模型请求失败或返回无效内容。不会自动重试结果未知的请求。" },
   runtime_error: { label: "运行时错误", title: "任务或运行时契约失败", detail: "请查看执行记录中的工具事件。" },
   verification_contract: { label: "契约不符", title: "确认的补丁与任务不再匹配", detail: "验证工作区与已确认补丁的哈希不一致，补丁未被执行。", notExecuted: true },
+  proposal_syntax_unconfirmed: { label: "语法检查未确认", title: "未取得容器编译结果", detail: "本次调查已停止。请检查固定容器镜像和运行环境。", unconfirmed: true },
   verification_unconfirmed: { label: "验证未确认", title: "检查未确认完成，不能判断补丁", detail: "检查可能未启动或只执行了一部分；请核对执行器和完整输出，再决定后续处理。", unconfirmed: true },
   process_restart: { label: "进程重启", title: "服务重启导致中断", detail: "服务进程重启时这次运行仍在进行，已被标记为中断。恢复需要明确操作。" },
 };
