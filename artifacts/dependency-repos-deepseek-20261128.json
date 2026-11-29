@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "state": "completed",
+  "frozen_plan_sha256": "95feb3457db0f955490390efdcc625a93a4715857040e8f4fdb3e285d9e61f44",
+  "model": "deepseek-flash",
+  "confirmed_response_models": {
+    "deepseek-flash": 16
+  },
+  "fixed": 2,
+  "frozen_tasks": 3,
+  "calls": 16,
+  "unknown_calls": 0,
+  "confirmed_usage": {
+    "prompt_tokens": 72391,
+    "completion_tokens": 7867,
+    "total_tokens": 80258,
+    "prompt_cache_hit_tokens": 54656,
+    "prompt_cache_miss_tokens": 17735
+  },
+  "estimated_tariff_yuan": 0.05029612,
+  "cap_yuan": 2.0,
+  "cap_liability_yuan": 0.10059224,
+  "unknown_reserved_yuan": 0.0,
+  "cases": [
+    {
+      "name": "munch",
+      "status": "succeeded",
+      "before": {
+        "tests/test_munch.py::test_base": "passed",
+        "tests/test_munch.py::test_munchify_tuple_list": "failed"
+      },
+      "automated_exact_approval": true,
+      "after": {
+        "tests/test_munch.py::test_base": "passed",
+        "tests/test_munch.py::test_munchify_tuple_list": "passed"
+      },
+      "confirmed_tokens": {
+        "prompt_tokens": 23407,
+        "completion_tokens": 4352,
+        "total_tokens": 27759,
+        "prompt_cache_hit_tokens": 17664,
+        "prompt_cache_miss_tokens": 5743
+      },
+      "calls": 6,
+      "unknown_calls": 0,
+      "estimated_yuan": 0.02350428,
+      "failure_category": null
+    },
+    {
+      "name": "python-frontmatter",
+      "status": "succeeded",
+      "before": {
+        "test.py::FrontmatterTest::test_no_frontmatter": "passed",
+        "test.py::FrontmatterTest::test_unicode_post": "failed"
+      },
+      "automated_exact_approval": true,
+      "after": {
+        "test.py::FrontmatterTest::test_no_frontmatter": "passed",
+        "test.py::FrontmatterTest::test_unicode_post": "passed"
+      },
+      "confirmed_tokens": {
+        "prompt_tokens": 22119,
+        "completion_tokens": 2435,
+        "total_tokens": 24554,
+        "prompt_cache_hit_tokens": 15232,
+        "prompt_cache_miss_tokens": 6887
+      },
+      "calls": 4,
+      "unknown_calls": 0,
+      "estimated_yuan": 0.01693164,
+      "failure_category": null
+    },
+    {
+      "name": "python-slugify",
+      "status": "failed",
+      "before": {
+        "test.py::TestSlugify::test_phonetic_conversion_of_eastern_scripts": "passed",
+        "test.py::TestSlugify::test_pre_translation": "failed"
+      },
+      "automated_exact_approval": true,
+      "after": {
+        "test.py::TestSlugify::test_phonetic_conversion_of_eastern_scripts": "passed",
+        "test.py::TestSlugify::test_pre_translation": "failed"
+      },
+      "confirmed_tokens": {
+        "prompt_tokens": 26865,
+        "completion_tokens": 1080,
+        "total_tokens": 27945,
+        "prompt_cache_hit_tokens": 21760,
+        "prompt_cache_miss_tokens": 5105
+      },
+      "calls": 6,
+      "unknown_calls": 0,
+      "estimated_yuan": 0.0098602,
+      "failure_category": "patch_failed_tests"
+    }
+  ],
+  "source_files_sha256": {
+    "calls": "1a41d047d9a56c4a1a5eef5d78458e08cc7134afe206bc24c35865574874cfc2",
+    "frozen_plan": "06d623cc41e16d56bae8fab44e97b0e792a770ffa778767cadb4e8b3dbaae032",
+    "munch_agent": "4042656c185ae49269ede8b62f3437755ac73fa5d2959e8d66b65f412b4728e4",
+    "munch_baseline": "6f35dc34d285e3dbb486e4c8196c5d664f14fc3ab547040d2681f7e99ea5b23f",
+    "python-frontmatter_agent": "6f72acf1122167b32373a6bc5c112ee822771cda470f5d95601c0d2b12e7fd81",
+    "python-frontmatter_baseline": "f25c90956e114849dc0bd30d2e4fbde0812c9698b2e497bb2f923ffa6d9f16fd",
+    "python-slugify_agent": "d602c9320725e9c9bec9f092c9beff034717c8371847388c0fd2e31182737a22",
+    "python-slugify_baseline": "c8c44351587120a177291e6d1c0ee87adabbda1a9efb4de75541115738b77f1a",
+    "results": "6d8d76c2fd6ccb71a512c2aa1b0534c05085c86fcb8bcf03b1da0530ef163e70"
+  }
+}

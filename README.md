@@ -8,6 +8,8 @@ Python · FastAPI · SQLite · DeepSeek 函数调用 · Docker / rootless Podman
 
 [在线演示](https://patchtrail.madokanun.top) · [3 分钟上手](docs/BYOK_QUICKSTART.md) · [架构与取舍](docs/ARCHITECTURE.md) · [版本历史](docs/HISTORY.md)
 
+[三个带依赖的上游仓库：DeepSeek 修复实验与结果](docs/PINNED_DEPENDENCY_REPOSITORIES.md)
+
 ## 解决什么问题
 
 AI 给出的修改建议，需要先复现问题、审阅差异，再运行测试。PatchTrail 面向带失败测试的小型 Python 任务：受邀成员先在容器中预检，再让 Agent 调查并提出补丁；批准具体补丁后，在新副本中用原有固定测试验证。
