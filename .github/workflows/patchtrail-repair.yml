@@ -16,7 +16,9 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.actor.login == 'oNanachii'
     permissions: {contents: write, pull-requests: write, actions: write}
-    uses: oNanachii/patchtrail/.github/workflows/ci-repair.yml@4fdf26993f04e00c1632aaafbff14a82eddd32c8
+    uses: oNanachii/patchtrail/.github/workflows/ci-repair.yml@02456b130e1bbcaea87e6c6239520023700441c0
+    secrets:
+      PATCHTRAIL_CI_DEEPSEEK_API_KEY: ${{ secrets.PATCHTRAIL_CI_DEEPSEEK_API_KEY }}
     with:
-      controller_sha: '4fdf26993f04e00c1632aaafbff14a82eddd32c8'
+      controller_sha: '02456b130e1bbcaea87e6c6239520023700441c0'
       provider: ${{ vars.PATCHTRAIL_CI_PROVIDER || 'reference' }}
