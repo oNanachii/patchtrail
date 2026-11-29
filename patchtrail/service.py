@@ -11,16 +11,16 @@ from .config import Settings, runtime_code_hash
 from .resources import ResourcePool
 from .preflight import baseline, binding
 from .providers import ModelProvider, ProviderError, ScriptedProvider, create_provider, initial_messages
+from .demo_quota import PublicDemoIPQuota
 from .projects import ProjectCatalog
 from .sandbox import DockerRunner, SandboxUnavailable
-from .storage import Store, StoreConflict
+from .storage import CURATED_MODES, Store, StoreConflict, validate_replay
 from .tasks import get_task, list_tasks
 from .workspace import (WorkspaceError, apply_proposal, build_proposal, build_patch_bundle, prepare_workspace,
                         read_file, search_code, tree_hash)
 
 TERMINAL = {"succeeded", "failed", "cancelled"}
 SCRIPTED = {"demo", "curated_fallback"}
-CURATED_MODES = {"curated", "curated_fallback"}
 PUBLIC_MODES = SCRIPTED | CURATED_MODES
 
 
@@ -183,6 +183,8 @@ class RunService:
     def curated_availability(self):
         if not self.settings.public_demo or self.member:
             return {"available": False, "reason": "public_demo_disabled"}
+        if self.billing is None and self.demo_limiter is None:
+            return {"available": False, "reason": "curated_demo_disabled"}
         if self.demo_limiter is None:
             return {"available": False, "reason": "daily_limiter_unavailable"}
         if self.billing is None:
@@ -238,13 +240,7 @@ class RunService:
             raise ServiceError("private_task_requires_live", "Imported project tasks require an authenticated live run")
         previous = self.store.find_request(request_key)
         if previous:
-            if visitor_hash is not None and previous.get("curated_owner_hash") != visitor_hash:
-                raise StoreConflict("Idempotency key belongs to another visitor")
-            matching_modes = CURATED_MODES if mode == "curated" else {mode}
-            if previous["task_id"] != task_id or previous["mode"] not in matching_modes:
-                raise StoreConflict("Idempotency key was already used for a different request")
-            if {k: v for k, v in previous["limits"].items() if k != "fallback_reason"} != self.settings.limits:
-                raise StoreConflict("Idempotency key was already used for different limits")
+            validate_replay(previous, task_id, mode, self.settings.limits, visitor_hash)
             return previous
         receipt = None
         if mode == "live" and (self.member or preflight_id):
@@ -267,10 +263,13 @@ class RunService:
             if self.pool.active_runs() >= 6 or self.pool.pending >= self.pool.capacity:
                 raise ServiceError("queue_full", "The small preview queue is full", 429)
             limits = self.settings.limits
+            ip_quota = None
             if mode == "curated":
                 status = self.curated_availability()
                 reason = status["reason"]
-                if status["available"]:
+                if status["available"] and isinstance(self.demo_limiter, PublicDemoIPQuota):
+                    ip_quota = self.demo_limiter
+                elif status["available"]:
                     try:
                         if not demo_peer or self.demo_limiter(demo_peer) is not True:
                             reason = "daily_ip_limit"
@@ -279,7 +278,9 @@ class RunService:
                 if reason:
                     mode = "curated_fallback"
                     limits = {**limits, "fallback_reason": reason}
-            row = self.store.create_run(task_id, mode, request_key, limits, visitor_hash=visitor_hash)
+            row = self.store.create_run(task_id, mode, request_key, limits, visitor_hash=visitor_hash,
+                                        ip_quota=ip_quota, demo_peer=demo_peer)
+            mode = row["mode"]
             if credential:
                 self.run_credentials[row["id"]] = credential
             if receipt:

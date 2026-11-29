@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.demo_budget import DemoBilling
+from patchtrail.demo_quota import PublicDemoIPQuota
 from patchtrail.providers import ProviderError, ScriptedProvider
 from patchtrail.sandbox import CheckResult
 from patchtrail.service import RunService, ServiceError
@@ -110,6 +111,31 @@ class PublicDemoTests(unittest.TestCase):
         self.limiter.assert_called_once_with("testclient")
         self.limiter.side_effect = RuntimeError("private data")
         self.assertEqual(self.post("limiter-broken").json()["fallback_reason"], "daily_limiter_unavailable")
+
+    def test_persistent_quota_uses_peer_and_charges_only_real_run_creation(self):
+        self.service.demo_limiter = PublicDemoIPQuota(1)
+        with (TestClient(self.app, base_url="https://testserver", client=("192.0.2.5", 1000)) as first,
+              TestClient(self.app, base_url="https://testserver", client=("::ffff:192.0.2.5", 2000)) as second,
+              TestClient(self.app, base_url="https://testserver", client=("192.0.2.6", 3000)) as separate):
+            def create(client, key, hint):
+                return client.post("/api/runs", json={"task_id": TASK, "mode": "curated"},
+                                   headers={"Idempotency-Key": key, "X-Forwarded-For": hint}).json()
+            self.billing.reason = "daily_budget_exhausted"
+            self.assertEqual(create(first, "budget-fallback", "198.51.100.1")["mode"], "demo")
+            self.billing.reason = None
+            admitted = create(first, "first-real", "198.51.100.1")
+            self.assertEqual(admitted["mode"], "live")
+            self.assertEqual(create(first, "first-real", "198.51.100.2")["id"], admitted["id"])
+            denied = create(second, "another-cookie", "198.51.100.3")
+            self.assertEqual((denied["mode"], denied["fallback_reason"]), ("demo", "daily_ip_limit"))
+            created_event = self.service.store.events(denied["id"])[0]
+            self.assertEqual(created_event["payload"]["mode"], "curated_fallback")
+            self.assertEqual(create(separate, "another-peer", "198.51.100.1")["mode"], "live")
+            self.assertNotIn("192.0.2.", str(denied))
+        self.service.demo_limiter = None
+        self.service.billing = None
+        self.assertEqual(self.client.get("/api/health").json()["curated_demo"],
+                         {"available": False, "reason": "curated_demo_disabled"})
 
     def test_public_model_baseline_exact_approval_and_readable_usage(self):
         row = self.post().json()
