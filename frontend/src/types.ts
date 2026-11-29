@@ -14,6 +14,7 @@ export interface DemoUsage {
   calls: number;
   confirmed_calls: number;
   unknown_calls: number;
+  pending_calls?: number;
   total_tokens: number;
   estimated_yuan: number;
 }

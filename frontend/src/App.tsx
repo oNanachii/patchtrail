@@ -12,7 +12,7 @@ import { createAuthEpoch, obsoleteAuthError } from "./lib/authEpoch.js";
 import { createCatalogGeneration } from "./lib/importState.js";
 import { connectInvitation, isSecureCredentialOrigin, sessionScope, validSession } from "./lib/sessionState.js";
 import { createPendingRegistry, submitCreate } from "./lib/createGuard.js";
-import { formatDemoCost } from "./lib/demoLabels";
+import { demoUsageStatus, formatDemoCost } from "./lib/demoLabels";
 import { formatClock } from "./lib/format.js";
 import { describeError, stateLabel, TERMINAL, WORKING } from "./lib/labels.js";
 import type { DemoStats, Health, Run, RunEvent, Task, TokenStatus, SessionInfo } from "./types";
@@ -469,7 +469,7 @@ export function App() {
           {demoStats?.usage && demoStats.real_runs !== null && <section className="panel" aria-label="公开模型演示累计用量">
             <h2 className="panel-title">公开模型演示记录</h2>
             <p>{demoStats.real_runs} 次运行 · {demoStats.passed_runs} 次通过测试{demoStats.pass_rate != null && `（${(100 * demoStats.pass_rate).toFixed(1)}%）`}</p>
-            <p className="small muted">{demoStats.usage.calls} 次模型请求 · 已确认用量估价 {formatDemoCost(demoStats.usage.estimated_yuan)}{demoStats.usage.unknown_calls > 0 && ` · ${demoStats.usage.unknown_calls} 次待核对`}</p>
+            <p className="small muted">{demoStats.usage.calls} 次模型请求 · 已确认用量估价 {formatDemoCost(demoStats.usage.estimated_yuan)}{demoUsageStatus(demoStats.usage)}</p>
           </section>}
           <RunList runs={runs && detail.run ? runs.map((run) => run.id === detail.run!.id && detail.run!.version > run.version ? detail.run! : run) : runs} error={runsError} tasks={tasks} selectedId={selectedId} onSelect={chooseRun}
             tokenStatus={tokenStatus} publicDemo={health?.public_demo} now={now} onOperator={() => setOperatorOpen(true)} />

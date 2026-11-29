@@ -1,3 +1,5 @@
+import type { DemoUsage } from "../types";
+
 const reasons: Record<string, string> = {
   curated_demo_disabled: "本站暂未开启公开模型演示",
   public_demo_disabled: "公开演示已关闭",
@@ -18,4 +20,11 @@ export function formatDemoCost(yuan: number) {
   return new Intl.NumberFormat("zh-CN", {
     style: "currency", currency: "CNY", minimumFractionDigits: 2, maximumFractionDigits: 6,
   }).format(yuan);
+}
+
+export function demoUsageStatus(usage: DemoUsage) {
+  const parts = [];
+  if (usage.pending_calls) parts.push(`${usage.pending_calls} 次处理中`);
+  if (usage.unknown_calls) parts.push(`${usage.unknown_calls} 次用量待核对`);
+  return parts.length ? " · " + parts.join(" · ") : "";
 }

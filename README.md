@@ -126,7 +126,7 @@ PATCHTRAIL_MODEL_OPTIONS='{"thinking":{"type":"disabled"}}'
 
 通用端点默认使用 `max_tokens`；需要对应字段的端点可设置 `PATCHTRAIL_OUTPUT_TOKEN_PARAMETER=max_completion_tokens`，数值仍取同一个服务端输出上限，不能借供应商参数另设更高额度。DeepSeek 及成员流程始终使用原有 `max_tokens`。
 
-公开演示始终使用脚本 provider。**成员 BYOK 仍只访问 DeepSeek 官方端点**，不继承通用端点、Key 或供应商参数；当操作者切换通用模型时，成员默认仍用 `deepseek-flash`（可用服务端 `PATCHTRAIL_MEMBER_MODEL` 指定 DeepSeek 模型）。智谱 Agent 的固定题集对比和费用记录见 [QuixBugs 报告](docs/BENCHMARK_QUIXBUGS.md)。
+脚本演示使用预置动作。站点出资的公开模型演示需单独启用并配置专用 DeepSeek Key。**成员 BYOK 仍只访问 DeepSeek 官方端点**，不继承通用端点、Key 或供应商参数；当操作者切换通用模型时，成员默认仍用 `deepseek-flash`（可用服务端 `PATCHTRAIL_MEMBER_MODEL` 指定 DeepSeek 模型）。智谱 Agent 的固定题集对比和费用记录见 [QuixBugs 报告](docs/BENCHMARK_QUIXBUGS.md)。
 
 ## 管理员：邀请码与命令行导入
 

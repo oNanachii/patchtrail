@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { demoReason, formatDemoCost } from "../lib/demoLabels";
+import { demoReason, demoUsageStatus, formatDemoCost } from "../lib/demoLabels";
 import { isCheckResult } from "../lib/checks.js";
 import { formatCount, formatDateTime, formatDuration, formatRelative, parseTime, shortHash } from "../lib/format.js";
 import { runStopReason, TERMINAL } from "../lib/labels.js";
@@ -169,7 +169,7 @@ function ModeBanner({ run, events, health }: { run: Run; events: RunEvent[]; hea
     const usage = run.public_demo_usage;
     return <div className="mode-banner is-live"><Icon name="spark" size={16}/>
       <p><strong>公开模型演示</strong> · {usage ? <>{usage.calls} 次模型请求 · {formatCount(usage.total_tokens)} 个已确认 token · 用量估价 {formatDemoCost(usage.estimated_yuan)}
-        {usage.unknown_calls > 0 && ` · ${usage.unknown_calls} 次用量待核对`}</> : "用量暂未确认"}</p></div>;
+        {demoUsageStatus(usage)}</> : "用量暂未确认"}</p></div>;
   }
   if (run.mode === "demo") {
     return (
