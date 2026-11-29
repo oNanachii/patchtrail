@@ -8,15 +8,18 @@ import secrets
 import selectors
 import signal
 import subprocess
+import tempfile
 import time
 
 from .check_profiles import parse_check_command
+from .syntax_launcher import CATEGORIES as SYNTAX_CATEGORIES, ERROR_TYPES as SYNTAX_ERRORS
 from .workspace import RUN_ID, WorkspaceError, tree_hash
 
 
 OUTPUT_LIMIT = 64 * 1024
 COMPLETION_LIMIT = 16 * 1024
 _LAUNCHER_SOURCE = Path(__file__).with_name("test_launcher.py").read_text(encoding="utf-8")
+_SYNTAX_SOURCE = Path(__file__).with_name("syntax_launcher.py").read_text(encoding="utf-8")
 
 
 def _extract_completion(output: str, marker: str) -> tuple[str, dict]:
@@ -307,29 +310,65 @@ class DockerRunner:
         if "," in str(workspace) or "\n" in str(workspace):
             raise WorkspaceError("Workspace path cannot be encoded as a safe OCI mount")
         tree_hash(workspace)
+        marker = "PATCHTRAIL_COMPLETION_" + secrets.token_hex(24) + ":"
+        launch = ("python", "-I", "-B", "-c", _LAUNCHER_SOURCE, profile, marker, *command)
+        return self._run_container(launch, marker, profile, workspace=workspace)
+
+    def check_python_syntax(self, files):
+        """Check replacement bytes against their digest with the task's own interpreter."""
+        marker = "PATCHTRAIL_SYNTAX_" + secrets.token_hex(24) + ":"
+        launch = ("python", "-I", "-S", "-B", "-W", "ignore", "-c", _SYNTAX_SOURCE, marker)
+        # Use a private unnamed stream. No candidate or repository file is mounted.
+        with tempfile.TemporaryFile() as stream:
+            stream.write(json.dumps([item["content"] for item in files], ensure_ascii=False).encode())
+            stream.seek(0)
+            try:
+                result = self._run_container(launch, marker, "syntax", input_stream=stream)
+            except (OSError, subprocess.SubprocessError) as exc:
+                raise SandboxUnavailable("The isolated compiler could not complete") from exc
+        receipt = result.completion_report or {}
+        checked = receipt.get("files")
+        if (result.timed_out or result.truncated or result.exit_code != 0
+                or receipt.get("status") != "complete" or not isinstance(checked, list)
+                or len(checked) != len(files)):
+            raise SandboxUnavailable("The isolated compiler did not return a complete receipt")
+        issues = []
+        for item, outcome in zip(files, checked, strict=True):
+            if not isinstance(outcome, dict) or outcome.get("sha256") != item["new_sha256"]:
+                raise SandboxUnavailable("The isolated compiler checked different replacement bytes")
+            if set(outcome) == {"sha256"}:
+                continue
+            line = outcome.get("line")
+            if (set(outcome) != {"sha256", "error", "detail", "line"}
+                    or outcome["error"] not in SYNTAX_ERRORS or outcome["detail"] not in SYNTAX_CATEGORIES
+                    or (line is not None and (type(line) is not int or line < 1))):
+                raise SandboxUnavailable("The isolated compiler returned an invalid diagnostic")
+            issues.append({"path": item["path"], "category": outcome["error"],
+                           "line": line, "detail": outcome["detail"]})
+        return issues
+
+    def _run_container(self, launch, marker, profile, *, workspace=None, input_stream=None):
         started = time.monotonic()
         if not self.available():
             raise SandboxUnavailable("Container runner is unavailable; host execution is disabled")
-        remaining = self.timeout - (time.monotonic() - started)
-        if remaining <= 0:
+        if self.timeout <= time.monotonic() - started:
             raise SandboxUnavailable("Container availability probe exhausted the execution budget")
         name = "patchtrail-" + secrets.token_hex(12)
-        marker = "PATCHTRAIL_COMPLETION_" + secrets.token_hex(24) + ":"
-        # The caller still supplies only a validated fixed profile command.
-        # An owned launcher records normal framework return before success is
-        # accepted; arbitrary stdout and a zero process exit are insufficient.
-        launch = ("python", "-I", "-B", "-c", _LAUNCHER_SOURCE, profile, marker, *command)
         argv = [self.binary, "run", "--name", name, "--rm", "--pull=never",
                 "--network", "none", "--read-only", "--user", "65534:65534",
                 "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
                 "--pids-limit", "64", "--cpus", "0.5", "--memory", "128m",
                 "--ulimit", "nofile=128:128", "--ulimit", "fsize=1048576:1048576",
                 "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m,mode=1777",
-                "--mount", f"type=bind,source={workspace},target=/workspace,readonly",
-                "--workdir", "/workspace", "--env", "HOME=/tmp",
+                "--env", "HOME=/tmp",
                 "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "PYTHONUNBUFFERED=1",
-                "--env", "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1", "--env", "PYTEST_ADDOPTS=",
-                self.image, *launch]
+                "--env", "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1", "--env", "PYTEST_ADDOPTS="]
+        if workspace is not None:
+            argv.extend(["--mount", f"type=bind,source={workspace},target=/workspace,readonly",
+                         "--workdir", "/workspace"])
+        if input_stream is not None:
+            argv.extend(["-i", "--workdir", "/tmp"])
+        argv.extend([self.image, *launch])
         process = None
         output = bytearray()
         truncated = False
@@ -337,7 +376,8 @@ class DockerRunner:
         selector = selectors.DefaultSelector()
         try:
             try:
-                process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                process = subprocess.Popen(argv, stdin=input_stream if input_stream is not None else subprocess.DEVNULL,
+                                           stdout=subprocess.PIPE,
                                            stderr=subprocess.STDOUT, env=self._environment(),
                                            start_new_session=True)
             except OSError as exc:

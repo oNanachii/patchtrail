@@ -12,6 +12,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.providers import initial_messages
@@ -50,7 +52,7 @@ class CanaryProvider:
             for number, (name, arguments) in enumerate(batch)]}, {}
 
 
-class ByteInspectionRunner:
+class ByteInspectionRunner(PassingSyntaxStub):
     """Known fixture comparison only; separately labelled from container evidence."""
     def __init__(self):
         self.calls = []

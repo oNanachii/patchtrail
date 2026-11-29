@@ -8,6 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.projects import ProjectCatalog
@@ -15,7 +17,7 @@ from patchtrail.sandbox import CheckResult
 from patchtrail.service import RunService
 
 
-class NoExecutionRunner:
+class NoExecutionRunner(PassingSyntaxStub):
     def available(self):
         return True
 

@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.sandbox import CheckResult, SandboxUnavailable
@@ -17,7 +19,7 @@ from patchtrail.tasks import CHECK_COMMAND, get_task
 TASK = "quantity-shortfall"
 
 
-class FakeRunner:
+class FakeRunner(PassingSyntaxStub):
     """Inspection-only fake: no subprocess, imports or execution of fixture code."""
 
     def __init__(self):

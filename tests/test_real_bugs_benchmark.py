@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import httpx
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.sandbox import CheckResult
@@ -16,7 +18,7 @@ from scripts.benchmark_meter import Meter
 from scripts.check_real_bug_controls import verify_output
 
 
-class FixtureRunner:
+class FixtureRunner(PassingSyntaxStub):
     def available(self):
         return True
 

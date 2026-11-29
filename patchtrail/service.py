@@ -349,8 +349,12 @@ class RunService:
                                      if k == "files" and isinstance(v, list) else v) for k, v in args.items()},
                                 "provider_call_id": call_id, "model_call": cp["calls"]}, event_call_id)
                             result, proposal = self._tool(name, args, task, workspace, cp, run_id, remaining)
-                        self.store.append_event(run_id, "tool_result", {"name": name, "result": result,
-                            "provider_call_id": call_id, "model_call": cp["calls"]}, event_call_id)
+                        if result.get("error") == "python_syntax_error":
+                            self.store.append_event(run_id, "tool_rejected", {"name": name, **result,
+                                "provider_call_id": call_id, "model_call": cp["calls"]}, event_call_id)
+                        else:
+                            self.store.append_event(run_id, "tool_result", {"name": name, "result": result,
+                                "provider_call_id": call_id, "model_call": cp["calls"]}, event_call_id)
                     except (ValueError, TypeError, KeyError) as exc:
                         result = {"error": str(exc)[:300]}
                         self.store.append_event(run_id, "tool_rejected", {"name": name, "error": result["error"],
@@ -424,6 +428,22 @@ class RunService:
             raise ValueError("A concise explanation is required")
         proposal = (build_patch_bundle(task, workspace, args["files"]) if name == "propose_patch_bundle"
                     else build_proposal(task, workspace, args["path"], args["content"]))
+        files = proposal["files"] if "files" in proposal else [proposal]
+        python_files = [item for item in files if item["path"].endswith(".py")]
+        if python_files:
+            try:
+                checker = getattr(self._runner_for(task, remaining), "check_python_syntax", None)
+                if checker is None:
+                    raise SandboxUnavailable("No isolated Python compiler")
+                issues = checker(python_files)
+                if not isinstance(issues, list):
+                    raise SandboxUnavailable("Missing compiler verdict")
+            except SandboxUnavailable:
+                raise ServiceError("proposal_syntax_unconfirmed",
+                                   "Could not confirm Python syntax in the fixed container.") from None
+            if issues:
+                return {"error": "python_syntax_error", "files": issues,
+                        "instruction": "Correct the listed files and submit a new proposal."}, None
         proposal["explanation"] = args["explanation"]  # informational, not an executable/digest field
         return {"proposal_digest": proposal["digest"], "status": "awaiting_approval"}, proposal
 
