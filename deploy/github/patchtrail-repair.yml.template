@@ -17,6 +17,8 @@ jobs:
       github.event.workflow_run.actor.login == 'oNanachii'
     permissions: {contents: write, pull-requests: write, actions: write}
     uses: oNanachii/patchtrail/.github/workflows/ci-repair.yml@CONTROLLER_COMMIT
+    secrets:
+      PATCHTRAIL_CI_DEEPSEEK_API_KEY: ${{ secrets.PATCHTRAIL_CI_DEEPSEEK_API_KEY }}
     with:
       controller_sha: 'CONTROLLER_COMMIT'
       provider: ${{ vars.PATCHTRAIL_CI_PROVIDER || 'reference' }}

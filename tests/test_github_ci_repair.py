@@ -34,6 +34,16 @@ class GithubCIRepair(unittest.TestCase):
         self.event = self.git.event()
         self.identity = qualified(self.event, REPO)
 
+    def test_reusable_workflow_explicitly_passes_only_the_scoped_environment_secret(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/ci-repair.yml").read_text()
+        listener = (root / "deploy/github/patchtrail-repair.yml.template").read_text()
+        name = "PATCHTRAIL_CI_DEEPSEEK_API_KEY"
+        self.assertIn("    secrets:\n      " + name + ":\n", workflow)
+        self.assertIn("    environment: patchtrail-ci-repair", workflow)
+        self.assertIn("    secrets:\n      " + name + ": ${{ secrets." + name + " }}\n", listener)
+        self.assertNotIn("secrets: inherit", listener)
+
     def test_other_owners_branches_events_jobs_and_workflows_are_not_eligible(self):
         for key, value in [("head_repository", {"full_name": "other/patchtrail"}), ("event", "pull_request"),
                            ("head_branch", "main"), ("head_branch", "patchtrail-proposal/test"),
