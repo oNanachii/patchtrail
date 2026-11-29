@@ -1,0 +1,266 @@
+{
+  "scope": "Two owner-authored ordinary CI regressions; draft PRs target acceptance branches",
+  "controller_sha": "02456b130e1bbcaea87e6c6239520023700441c0",
+  "snapshot_utc": "2026-11-29T07:53:33.349715+00:00",
+  "real_model_receipt_source": "GitHub Actions accounting artifacts; usage-based model charges",
+  "real_model_calls": 4,
+  "confirmed_usage_yuan": "0.00456336",
+  "unknown_model_calls": 0,
+  "draft_prs_created": 2,
+  "draft_prs_merged_at_snapshot": 0,
+  "explicit_original_ci_passed": 2,
+  "separate_pull_request_event_action_required": 2,
+  "cases": [
+    {
+      "repository": "oNanachii/patchtrail",
+      "failure_is_deliberately_authored": true,
+      "source_base_before_fault": "4fc8e78972edc93d9dac371f34947e27263f0960",
+      "failed_ci": {
+        "id": 46239688425,
+        "html_url": "https://github.com/oNanachii/patchtrail/actions/runs/46239688425",
+        "event": "push",
+        "conclusion": "failure",
+        "head_branch": "patchtrail-ci/resource-count-20261128-v2",
+        "head_sha": "36ba20b083d69adb976d9b0ac0042e2797ac6921",
+        "created_at": "2026-11-29T07:48:43Z",
+        "updated_at": "2026-11-29T07:49:23Z"
+      },
+      "repair_workflow": {
+        "id": 46239740667,
+        "html_url": "https://github.com/oNanachii/patchtrail/actions/runs/46239740667",
+        "event": "workflow_run",
+        "conclusion": "success",
+        "head_branch": "main",
+        "head_sha": "4fc8e78972edc93d9dac371f34947e27263f0960",
+        "created_at": "2026-11-29T07:49:26Z",
+        "updated_at": "2026-11-29T07:50:24Z"
+      },
+      "job_results": {
+        "repair / claim": "success",
+        "repair / repair": "success",
+        "repair / publish": "success"
+      },
+      "draft_pr": {
+        "url": "https://github.com/oNanachii/patchtrail/pull/5",
+        "number": 5,
+        "author": "github-actions[bot]",
+        "observed_state": "open",
+        "is_draft": true,
+        "merged": false,
+        "base": "patchtrail-ci/resource-count-20261128-v2",
+        "candidate_branch": "patchtrail-proposal/eb5d48cac261e22ad1acd5f6",
+        "candidate_sha": "84103c87a22d28e7fe798df2ef33f4cfb1b1c341"
+      },
+      "explicit_original_ci": {
+        "id": 46239810755,
+        "html_url": "https://github.com/oNanachii/patchtrail/actions/runs/46239810755",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "head_branch": "patchtrail-proposal/eb5d48cac261e22ad1acd5f6",
+        "head_sha": "84103c87a22d28e7fe798df2ef33f4cfb1b1c341",
+        "created_at": "2026-11-29T07:50:21Z",
+        "updated_at": "2026-11-29T07:51:29Z"
+      },
+      "additional_pr_event": {
+        "id": 46239813604,
+        "html_url": "https://github.com/oNanachii/patchtrail/actions/runs/46239813604",
+        "event": "pull_request",
+        "conclusion": "action_required",
+        "head_branch": "patchtrail-proposal/eb5d48cac261e22ad1acd5f6",
+        "head_sha": "84103c87a22d28e7fe798df2ef33f4cfb1b1c341",
+        "created_at": "2026-11-29T07:50:23Z",
+        "updated_at": "2026-11-29T07:50:23Z"
+      },
+      "changed_file": "patchtrail/resources.py",
+      "changed_lines": {
+        "additions": 1,
+        "deletions": 1
+      },
+      "matches_source_before_authored_fault_byte_for_byte": true,
+      "accounting_receipt": {
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "tariff_yuan": 0.00195396,
+        "unresolved_reserved_yuan": 0.0,
+        "repository": "oNanachii/patchtrail",
+        "failed_sha": "36ba20b083d69adb976d9b0ac0042e2797ac6921",
+        "provider": "deepseek",
+        "verified": true,
+        "cap_yuan": 1
+      },
+      "accounting_file_sha256": "a7f616d160112c361ec587f9a17c8f52c08d87e2aadd6ceda7ed0dd79d2a6e6e",
+      "verified_packet_file_sha256": "eb358f1bb73fac03efc5000f75931edf9bbe6d7e653453f1eab6007c964bd39a",
+      "repair_receipt": {
+        "run_id": "44ae096519284db0ad1dfa4c7dff282b",
+        "proposal_digest": "8256ad668349710a0b05afc2d0c4f10db36e09dca0605dec2f21acc53f89acf7",
+        "approved_version": 8,
+        "baseline_failed": 2,
+        "baseline_tests": 2,
+        "verified_tests": 2,
+        "source_sha256": "0d521c40a2f44792f18bcb9b005a8a738090cd3f14e7fa88ffec6db754377d4a",
+        "patched_sha256": "fc5314883305e1fcb19032b3da1ef10208748c023c611ef21546020b2dd65b09",
+        "model_calls": 2,
+        "estimated_yuan": 0.00195396
+      },
+      "github_artifacts": [
+        {
+          "id": 15301532436,
+          "name": "patchtrail-accounting-46239740667",
+          "digest": "sha256:2d1e8f059c54e320984b5f90c6aef968349f751853667c99150479b83b4863b2",
+          "created_at": "2026-11-29T07:50:05Z",
+          "expires_at": "2026-12-06T07:50:05Z"
+        },
+        {
+          "id": 15301282862,
+          "name": "patchtrail-verified-46239740667",
+          "digest": "sha256:1e960fad935ba5618e2f8c2ec5f85e1034ecc7da6420315362f94aaa436555ad",
+          "created_at": "2026-11-29T07:50:06Z",
+          "expires_at": "2026-12-06T07:50:06Z"
+        }
+      ]
+    },
+    {
+      "repository": "oNanachii/text-classification-workbench",
+      "failure_is_deliberately_authored": true,
+      "source_base_before_fault": "6e19822d311dd43272763dae9e71ccf08b71d5a0",
+      "failed_ci": {
+        "id": 46239689028,
+        "html_url": "https://github.com/oNanachii/text-classification-workbench/actions/runs/46239689028",
+        "event": "push",
+        "conclusion": "failure",
+        "head_branch": "patchtrail-ci/latency-quantile-20261128-v2",
+        "head_sha": "46d549194b85319c369f11fb086c8ea9767d011b",
+        "created_at": "2026-11-29T07:48:43Z",
+        "updated_at": "2026-11-29T07:49:37Z"
+      },
+      "repair_workflow": {
+        "id": 46239757527,
+        "html_url": "https://github.com/oNanachii/text-classification-workbench/actions/runs/46239757527",
+        "event": "workflow_run",
+        "conclusion": "success",
+        "head_branch": "main",
+        "head_sha": "6e19822d311dd43272763dae9e71ccf08b71d5a0",
+        "created_at": "2026-11-29T07:49:40Z",
+        "updated_at": "2026-11-29T07:50:37Z"
+      },
+      "job_results": {
+        "repair / claim": "success",
+        "repair / repair": "success",
+        "repair / publish": "success"
+      },
+      "draft_pr": {
+        "url": "https://github.com/oNanachii/text-classification-workbench/pull/6",
+        "number": 6,
+        "author": "github-actions[bot]",
+        "observed_state": "open",
+        "is_draft": true,
+        "merged": false,
+        "base": "patchtrail-ci/latency-quantile-20261128-v2",
+        "candidate_branch": "patchtrail-proposal/18d595dcbe0837f7031d8031",
+        "candidate_sha": "ffe7579857d2ecff1039e4afdf9a85990a183644"
+      },
+      "explicit_original_ci": {
+        "id": 46239828245,
+        "html_url": "https://github.com/oNanachii/text-classification-workbench/actions/runs/46239828245",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "head_branch": "patchtrail-proposal/18d595dcbe0837f7031d8031",
+        "head_sha": "ffe7579857d2ecff1039e4afdf9a85990a183644",
+        "created_at": "2026-11-29T07:50:34Z",
+        "updated_at": "2026-11-29T07:51:40Z"
+      },
+      "additional_pr_event": {
+        "id": 46239830364,
+        "html_url": "https://github.com/oNanachii/text-classification-workbench/actions/runs/46239830364",
+        "event": "pull_request",
+        "conclusion": "action_required",
+        "head_branch": "patchtrail-proposal/18d595dcbe0837f7031d8031",
+        "head_sha": "ffe7579857d2ecff1039e4afdf9a85990a183644",
+        "created_at": "2026-11-29T07:50:36Z",
+        "updated_at": "2026-11-29T07:50:36Z"
+      },
+      "changed_file": "textlab/comparison_analysis.py",
+      "changed_lines": {
+        "additions": 1,
+        "deletions": 1
+      },
+      "matches_source_before_authored_fault_byte_for_byte": true,
+      "accounting_receipt": {
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "tariff_yuan": 0.0026094,
+        "unresolved_reserved_yuan": 0.0,
+        "repository": "oNanachii/text-classification-workbench",
+        "failed_sha": "46d549194b85319c369f11fb086c8ea9767d011b",
+        "provider": "deepseek",
+        "verified": true,
+        "cap_yuan": 1
+      },
+      "accounting_file_sha256": "e65a95c6f431c4da16faf164f1a10cefc51d2b3fb2333062fd00c63f31f7067c",
+      "verified_packet_file_sha256": "fc877ac19858f578f95e8e644c36930ce5927f370f7d242ee9caeaced9a29aae",
+      "repair_receipt": {
+        "run_id": "1a7056e862b7482392d5b93c8ee291a4",
+        "proposal_digest": "7adc50a18e9b28d69c9692f4f23cef176978c6d2b20f9b1500d944431b4f4937",
+        "approved_version": 8,
+        "baseline_failed": 1,
+        "baseline_tests": 2,
+        "verified_tests": 2,
+        "source_sha256": "c0d0322941240b4be34d4ad5582bd716fe27d9a794c91c69720a75b55c200ec7",
+        "patched_sha256": "055bda735db894e8ac4f289013fe2c11c1ec255f2e25aeb7d8b230e2f0e28a36",
+        "model_calls": 2,
+        "estimated_yuan": 0.0026094
+      },
+      "github_artifacts": [
+        {
+          "id": 15301487588,
+          "name": "patchtrail-verified-46239757527",
+          "digest": "sha256:29ece834044921f9468cce00912cf5a2eb4ba32b9030b93c27726aa1d027988f",
+          "created_at": "2026-11-29T07:50:20Z",
+          "expires_at": "2026-12-06T07:50:18Z"
+        },
+        {
+          "id": 15301143289,
+          "name": "patchtrail-accounting-46239757527",
+          "digest": "sha256:772a5a1556db5549f23f239cacfc34446d6e74b4068d86aad1184f3d4d97536d",
+          "created_at": "2026-11-29T07:50:18Z",
+          "expires_at": "2026-12-06T07:50:17Z"
+        }
+      ]
+    }
+  ],
+  "earlier_zero_dispatch_attempt": {
+    "repository": "oNanachii/text-classification-workbench",
+    "reason": "named caller environment-secret mapping absent; model credential unavailable",
+    "repair_workflow": {
+      "id": 46237926753,
+      "html_url": "https://github.com/oNanachii/text-classification-workbench/actions/runs/46237926753",
+      "event": "workflow_run",
+      "conclusion": "failure",
+      "head_branch": "main",
+      "head_sha": "603be23ac38e0c887dfae45a6b2464c5794a4efe",
+      "created_at": "2026-11-29T07:25:23Z",
+      "updated_at": "2026-11-29T07:26:05Z"
+    },
+    "accounting_receipt": {
+      "confirmed_calls": 0,
+      "unknown_calls": 0,
+      "tariff_yuan": 0,
+      "unresolved_reserved_yuan": 0,
+      "repository": "oNanachii/text-classification-workbench",
+      "failed_sha": "aaaf03bf93a779d2b70295383299ffb6421563ab",
+      "provider": "deepseek",
+      "verified": false,
+      "cap_yuan": 1
+    },
+    "accounting_file_sha256": "a4c33ec87ab1f6a3b8bfbff377c5f307ac41d607a341653d6085a2e222573de0",
+    "github_artifacts": [
+      {
+        "id": 15300424482,
+        "name": "patchtrail-accounting-46237926753",
+        "digest": "sha256:5bc544beaa0e3ee73c4c0fe0a21a446ca81c4d2a3c8a5e6494384417f203dfa2",
+        "created_at": "2026-11-29T07:26:03Z",
+        "expires_at": "2026-12-06T07:26:02Z"
+      }
+    ]
+  }
+}

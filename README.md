@@ -47,6 +47,8 @@ flowchart TB
 
 | 指标 | 结果 | 出处 |
 | --- | --- | --- |
+| 两仓 CI 修复验收 | 两条所有者创建的普通回归分支都触发了真实 CI 失败，工作流各开一份修复草稿，两个候选的原 CI 重跑成功。4 次真实模型调用合计 ¥0.00456 | [PatchTrail 候选 CI](https://github.com/oNanachii/patchtrail/actions/runs/46239810755) · [Text Model Lab 候选 CI](https://github.com/oNanachii/text-classification-workbench/actions/runs/46239828245) |
+| 提案语法反馈复测 | 同一 43 道题，新版 Agent 通过 16 道，历史版本通过 15 道。两次各自独立生成，新版独过 2 道、历史版独过 1 道。152 次真实请求，按用量计价 ¥0.5900 | [预登记、结果及限制](docs/BENCHMARK_PROPOSAL_SYNTAX.md) |
 | 开源库真实缺陷配对评测（2026-11-28） | 14 个库、43 道冻结题。DeepSeek 单次生成修好 **19/43**，PatchTrail Agent 修好 **15/43**；196 次真实请求，确认用量计价 **¥1.4810** | [评测与案例](docs/BENCHMARK_REAL_BUGS.md) · [逐题记录](artifacts/real-bugs-deepseek-20261128.json) |
 | v0.1：已知自编回归任务（2026-10-28） | **3 个任务各运行一次，均通过**；共 10 次真实模型调用，每项修复后 4 条容器用例通过 | [首轮真实模型记录](artifacts/live-model-validation.json) |
 | v0.2：自有源码小功能（2026-10-28） | **3 个预登记任务、5 次尝试，2 个任务完成**；首次运行器误判后的授权重试和全部失败记录均保留 | [全部尝试记录](artifacts/imported-live-validation.json) |
