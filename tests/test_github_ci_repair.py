@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.ci_repair.github import claim, inputs, publish, qualified
+from scripts.ci_repair.github import authorized_provider, claim, inputs, publish, qualified
 from scripts.ci_repair.profiles import PROFILES, project_source, splice, validate_source_delta
 from scripts.ci_repair.rehearse import LocalGit, git
 
@@ -47,6 +47,14 @@ class GithubCIRepair(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unit test step"):
             claim(self.git, self.identity)
         self.assertIsNone(self.git.api("GET", "git/ref/heads/"+self.identity["repair_branch"], missing=True))
+
+    def test_paid_attempt_must_match_the_exact_approved_branch_and_head(self):
+        approved = self.identity["branch"] + "@" + self.identity["head_sha"]
+        authorized_provider(self.identity, "deepseek", approved)
+        authorized_provider(self.identity, "reference", "")
+        for ref in ("", "patchtrail-ci/other@" + self.identity["head_sha"], self.identity["branch"] + "@" + "f"*40):
+            with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "registered paid attempt"):
+                authorized_provider(self.identity, "deepseek", ref)
 
     def test_retry_can_reconcile_single_draft_without_new_model_or_dispatch(self):
         self.assertTrue(claim(self.git, self.identity))

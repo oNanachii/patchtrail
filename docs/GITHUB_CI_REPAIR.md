@@ -12,7 +12,7 @@
 ## 安装到所有者仓库
 
 1. 将含有本工作流的 PatchTrail 提交发布到 GitHub。把 [监听器模板](../deploy/github/patchtrail-repair.yml.template) 里的两处 CONTROLLER_COMMIT 都替换为该提交的完整 40 位 SHA，保存为目标仓库 main 上的 .github/workflows/patchtrail-repair.yml。模板监听已有 CI 工作流的完成事件。
-2. 设置仓库 Actions 变量 PATCHTRAIL_CI_ENABLED=true。PATCHTRAIL_CI_PROVIDER 可选 reference 或 deepseek。默认 reference 使用受信 main 上的实现演练流水线，模型费用为零。只有选择 deepseek 才会发送模型请求。
+2. 设置仓库 Actions 变量 PATCHTRAIL_CI_ENABLED=true。PATCHTRAIL_CI_PROVIDER 可选 reference 或 deepseek。默认 reference 使用受信 main 上的实现演练流水线，模型费用为零。选择 deepseek 时，还须将仓库变量 PATCHTRAIL_CI_PAID_REF 设为这一次的「分支名@完整失败提交 SHA」，例如 patchtrail-ci/resource-count@ 后面跟 40 位提交号。可在本地创建验收提交并取得 SHA 后先设置变量再推送。每仓只登记这一个分支和提交，其他分支和新提交不会自动产生费用。
 3. 在调用仓库建名为 patchtrail-ci-repair 的 GitHub Environment，部署分支限制为 main，即失败监听器运行所在的受信默认分支。真实模型模式需要在该 Environment 设置专用 secret PATCHTRAIL_CI_DEEPSEEK_API_KEY。密钥仅注入修复 job 的模型步骤。每个登记失败提交最多派发一批，单批最坏费用预留硬上限为人民币 1 元；两仓各一批至多 2 元。未经单独授权先使用 reference。
 4. 仓库或组织允许 Actions 创建 pull request。调用工作流声明 contents/write、pull-requests/write、actions/write，上游三份 job 分别只获得所需权限。准备分支 job 只写内容、读 Actions；模型 job 只读；发布 job 可以写候选提交、开草稿 PR、显式派发原 CI。跨仓只读取已固定的公开控制器代码，写操作全部落在调用方仓库。
 5. 所有者从最新 main 建分支 patchtrail-ci/<名称>，名称使用字母、数字、下划线或连字符。在登记函数里引入一个可见的普通回归并推送，核对原 CI 的 verify job 确实在其 Python 单元测试步骤失败。首次公开验收可让 active_runs 暂时返回常数 6，让 _quantile 暂时把 position 设为 0.0。分支和 PR 应写明这是作者自建验收场景。
@@ -36,4 +36,4 @@ python -m scripts.ci_repair.rehearse --patchtrail /path/to/patchtrail --textlab 
 python -m unittest discover -s tests -p 'test_github_ci_repair.py'
 ```
 
-本机两例均先复现失败，再取得 2/2 契约测试通过。再次提交同一事件不会重发请求，重放发布使用同一草稿。公开端到端验收应分别记录真实失败 CI、草稿 PR、候选提交原 CI 及最终人工合并状态。[本地 Git 与 OCI 记录](../artifacts/github-ci-repair-rehearsal.json)
+本机两例均先复现失败，再取得 2/2 契约测试通过。再次提交同一事件不会重发请求，重放发布使用同一草稿。两仓还分别走通了真正的计费 provider 和本地模拟 HTTP 传输，各确认 1 条模拟请求、380 个模拟 token，容器测试各通过 2 项；这些数字归入软件验收。公开端到端验收应分别记录真实失败 CI、草稿 PR、候选提交原 CI 及最终人工合并状态。[本地 Git 与 OCI 记录](../artifacts/github-ci-repair-rehearsal.json)

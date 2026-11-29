@@ -63,7 +63,8 @@ def qualified(event, repo):
             and run["head_repository"]["full_name"] == repo
             and run["event"] == "push" and run["conclusion"] == "failure"
             and run["status"] == "completed" and run["name"] == "CI" and run["path"] == WORKFLOW
-            and run["actor"]["login"] == OWNER and run["triggering_actor"]["login"] == OWNER,
+            and run["actor"]["login"] == OWNER
+            and (not run.get("triggering_actor") or run["triggering_actor"]["login"] == OWNER),
             "This event is not an opted-in, owner-pushed CI failure")
     branch, head = run["head_branch"], run["head_sha"]
     require(re.fullmatch(PREFIX + r"[A-Za-z0-9][A-Za-z0-9_-]{0,60}", branch)
@@ -75,6 +76,13 @@ def qualified(event, repo):
     return {"repository": repo, "branch": branch, "head_sha": head, "default": default,
             "ci_run_id": run["id"], "ci_attempt": run["run_attempt"],
             "repair_branch": "patchtrail-proposal/" + suffix}
+
+
+def authorized_provider(identity, mode, paid_ref):
+    require(mode in {"deepseek", "reference"}, "Unknown provider")
+    if mode == "deepseek":
+        require(paid_ref == identity["branch"] + "@" + identity["head_sha"],
+                "This branch and commit are outside the registered paid attempt")
 
 
 def branch_head(api, branch, *, missing=False):
@@ -107,7 +115,16 @@ def inputs(api, identity):
     require(comparison["merge_base_commit"]["sha"] == base and comparison["status"] == "ahead"
             and len(files) == 1 and files[0]["filename"] == profile.path
             and files[0]["status"] == "modified", "Branch must only change the registered function")
-    jobs = api.api("GET", f"actions/runs/{identity['ci_run_id']}/attempts/{identity['ci_attempt']}/jobs?per_page=100")
+    attempt = f"actions/runs/{identity['ci_run_id']}/attempts/{identity['ci_attempt']}"
+    real_run = api.api("GET", attempt)
+    require(real_run["triggering_actor"]["login"] == OWNER and real_run["actor"]["login"] == OWNER
+            and real_run["head_repository"]["full_name"] == identity["repository"]
+            and real_run["head_sha"] == head and real_run["head_branch"] == identity["branch"]
+            and real_run["run_attempt"] == identity["ci_attempt"] and real_run["id"] == identity["ci_run_id"]
+            and real_run["event"] == "push" and real_run["path"] == WORKFLOW
+            and real_run["status"] == "completed" and real_run["conclusion"] == "failure",
+            "The authoritative failed workflow attempt does not match this event")
+    jobs = api.api("GET", attempt + "/jobs?per_page=100")
     require(any(j["name"] == "verify" and j["conclusion"] == "failure"
                 and any(s["name"] == profile.failed_step and s["conclusion"] == "failure"
                         for s in j.get("steps", [])) for j in jobs["jobs"]),
@@ -203,7 +220,7 @@ def main():
     require(os.environ.get("GITHUB_EVENT_NAME") == "workflow_run", "Expected workflow_run")
     identity = qualified(event, repo)
     mode = os.environ.get("REPAIR_PROVIDER", "reference")
-    require(mode in {"deepseek", "reference"}, "Unknown provider")
+    authorized_provider(identity, mode, os.environ.get("REGISTERED_PAID_REF", ""))
     temp = Path(os.environ["RUNNER_TEMP"])
     source_path, packet_path = temp/"patchtrail-input.json", temp/"patchtrail-packet.json"
     api = None if args.stage == "propose" else GitHub(repo, os.environ["GH_TOKEN"])

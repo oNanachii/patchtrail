@@ -6,11 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
+
+import httpx
+
+from patchtrail.metering import Meter
 
 from scripts.ci_repair.engine import repair
 from scripts.ci_repair.github import claim, inputs, publish, qualified
-from scripts.ci_repair.profiles import PROFILES
+from scripts.ci_repair.profiles import PROFILES, project_source
 
 
 def git(directory, *args, stdin=None):
@@ -74,6 +79,8 @@ class LocalGit:
             return {"path": filename, "type": "file", "size": len(raw), "encoding": "base64",
                     "content": base64.b64encode(raw).decode(),
                     "sha": git(d, "rev-parse", revision + ":" + filename).decode().strip()}
+        if method == "GET" and url == "actions/runs/123/attempts/1":
+            return self.event()["workflow_run"]
         if method == "GET" and url.endswith("/jobs"):
             return {"jobs": [{"name": "verify", "conclusion": "failure", "steps": [
                 {"name": self.profile.failed_step, "conclusion": "failure" if self.failed_steps else "success"}]}]}
@@ -115,6 +122,28 @@ class LocalGit:
         raise AssertionError((method, url))
 
 
+def mock_billing_case(repo, identity, failed, reference, root, container):
+    """Exercise the actual metered provider with a bounded local response and no network transport."""
+    def respond(request):
+        assert request.url.host == "api.deepseek.com"
+        args = {"path": "subject.py", "content": project_source(reference, PROFILES[repo]),
+                "explanation": "Local CI metering integration fixture."}
+        call = {"id": "fix", "type": "function", "function": {"name": "propose_patch", "arguments": json.dumps(args)}}
+        return httpx.Response(200, json={"id": "mock-ci", "model": "deepseek-flash", "choices": [
+            {"finish_reason": "tool_calls", "message": {"role": "assistant", "content": None, "tool_calls": [call]}}],
+            "usage": {"prompt_tokens": 300, "completion_tokens": 80, "total_tokens": 380, "prompt_cache_hit_tokens": 0}})
+
+    def factory(*args, **kwargs):
+        return Meter(*args, **kwargs, transport=httpx.MockTransport(respond))
+
+    with patch("scripts.ci_repair.engine.Meter", side_effect=factory):
+        fixture = repair(repo, identity["head_sha"], failed, reference, root/"metered", "deepseek",
+                         api_key="local-fixture", container=container)
+    assert fixture["model_calls"] == 1 and fixture["estimated_yuan"] > 0 and fixture["verified_tests"] == 2
+    return {"confirmed_simulated_calls": fixture["model_calls"], "simulated_tokens": 380,
+            "verified_tests": fixture["verified_tests"], "external_requests": 0}
+
+
 def acceptance_case(repo, upstream, root, container):
     profile = PROFILES[repo]
     revision = git(upstream, "rev-parse", "HEAD").decode().strip()
@@ -134,7 +163,9 @@ def acceptance_case(repo, upstream, root, container):
     first, second = publish(api, failure, packet, "reference"), publish(api, failure, packet, "reference")
     assert first == second and git(api.directory, "show", first["commit"] + ":" + profile.path).decode() == original
     assert git(api.directory, "rev-parse", "main").decode().strip() == api.base
+    metered = mock_billing_case(repo, failure, source, reference, root, container)
     return {"repository": repo, "upstream_revision": revision, "source_path": profile.path,
+            "metered_transport_fixture": metered,
             "source_sha256": hashlib.sha256(original.encode()).hexdigest(),
             "local_failed_commit": api.head, "local_candidate_commit": first["commit"],
             "patchtrail_receipt": {k: v for k, v in packet.items() if k != "replacement_b64"},
