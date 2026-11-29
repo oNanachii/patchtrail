@@ -122,7 +122,7 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
         <span className="mode-card"><ModeTag mode="demo"/><span className="mode-desc">预置动作与修复，不调用模型。体验审阅与测试流程，不代表模型效果。</span></span></label>
       {showCurated && <label className="mode-option is-live"><input type="radio" name="mode" value="curated" checked={chosenMode === "curated"} onChange={() => { setMode("curated"); setConfirmation(null); }}/>
         <span className="mode-card"><strong>公开模型演示</strong><span className="mode-desc">{health?.curated_demo?.available
-          ? "使用本站预算运行内置任务。容器先复现失败，你可以审阅模型提出的修复。"
+          ? "使用本站预算运行内置任务。访客按 IP 共享过去 24 小时的额度。"
           : demoReason(health?.curated_demo?.reason) + "，目前可体验脚本演示。"}</span></span></label>}
       <label className="mode-option is-live"><input type="radio" name="mode" value="live" checked={chosenMode==="live"} onChange={() => setMode("live")}/>
         <span className="mode-card"><ModeTag mode="live"/><span className="mode-desc">先预检，再单独确认。{session?.role === "operator" ? "使用原操作者配置。" : "使用你的DeepSeek Key。"}真实调用可能产生模型费用。</span></span></label>
@@ -153,7 +153,7 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
       {failure.outcome === "needs_operator" && <p className="small">请用原身份重新连接后核对这次请求。</p>}
       {failure.outcome === "key_conflict" && <p className="small">请求身份发生冲突，请先在自己的运行记录中核对。</p>}</div>}
     {session?.role === "member" && health?.member_limits && <p className="small muted">成员额度：同时{health.member_limits.active_runs}个运行，共{health.member_limits.total_runs}个运行、{health.member_limits.snapshots}份项目快照。</p>}
-    <details className="small model-help"><summary>数据与费用说明</summary><p>邀请连接、导入、预检都不调用模型。真实调用会把本任务源码、测试和工具结果发送给DeepSeek官方服务；平台不收费，费用由你的模型账户承担。退出后已发出的请求仍可能完成并计费。</p></details>
+    <details className="small model-help"><summary>数据与费用说明</summary><p>邀请连接、导入、预检都不调用模型。真实调用会把本任务源码、测试和工具结果发送给 DeepSeek。公开模型演示使用本站预算；自带 Key 的运行由相应模型账户付费。退出后已发出的请求仍可能完成并计费。</p></details>
     <Dialog open={Boolean(confirmation)} onClose={() => setConfirmation(null)} title="确认调用DeepSeek修复？" tone="live" footer={<>
       <button type="button" className="button" onClick={() => setConfirmation(null)} data-autofocus>先不调用</button>
       <button type="button" className="button button-primary is-live" disabled={!confirmationValid || busy} onClick={() => {

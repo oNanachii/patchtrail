@@ -4,6 +4,9 @@ from dataclasses import replace
 from contextlib import asynccontextmanager
 import hmac
 import ipaddress
+import logging
+import os
+from decimal import InvalidOperation
 import re
 import secrets
 import threading
@@ -24,6 +27,8 @@ from .storage import RunNotFound, StoreConflict
 from .workspace import WorkspaceError
 from .web_imports import IMPORT_BODY_LIMIT, WebImportError, WebImportStore
 from .members import MemberRegistry, digest
+from .demo_budget import DemoBilling
+from .demo_quota import PublicDemoIPQuota
 from .exports import repair_zip
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; "
@@ -71,11 +76,31 @@ class CommitImport(BaseModel):
     preview_id: str = Field(strict=True, pattern=r"^upload-[a-f0-9]{64}$")
 
 
-def create_app(service=None):
+def _configured_service(settings):
+    """Wire the site-funded provider only for the main application instance."""
+    if not settings.public_demo or os.getenv("PATCHTRAIL_CURATED_DEMO", "").strip().lower() != "true":
+        return RunService(settings)
+    logger = logging.getLogger(__name__)
+    try:
+        quota = PublicDemoIPQuota(max_starts=int(os.getenv("PATCHTRAIL_CURATED_IP_LIMIT", "2")))
+    except ValueError:
+        logger.warning("Public model demo unavailable: invalid PATCHTRAIL_CURATED_IP_LIMIT")
+        quota = None
+    try:
+        billing = DemoBilling(settings.data_dir / "curated-billing",
+                              os.getenv("PATCHTRAIL_CURATED_API_KEY", "").strip(),
+                              daily_cap_yuan=os.getenv("PATCHTRAIL_CURATED_DAILY_CNY", "2"))
+    except (InvalidOperation, ValueError):
+        logger.warning("Public model demo unavailable: invalid PATCHTRAIL_CURATED_DAILY_CNY")
+        billing = None
+    return RunService(settings, billing=billing, demo_limiter=quota)
+
+
+def create_app(service=None, *, load_project_env=True):
     owned = service is None
-    if owned:
+    if owned and load_project_env:
         load_local_env()
-    active = service or RunService(Settings())
+    active = service if service is not None else _configured_service(Settings())
 
     @asynccontextmanager
     async def lifespan(app):

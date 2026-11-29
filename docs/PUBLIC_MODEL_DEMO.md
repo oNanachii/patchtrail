@@ -6,9 +6,25 @@
 
 - 脚本演示仍为初始选项。访客显式选择公开模型，前端以幂等键创建运行。服务端只接收内置任务 ID。每个实例使用一个执行线程和有界队列。
 - 费用账本按 UTC 自然日划分，每次发送前先持久化最坏费用预留。调用身份绑定运行 ID 与本次请求序号，跨天和重启后仍会检查重复。用量不明时保留当天的预留，当日暂停公开模型派发。新的 UTC 日允许其他运行使用独立日预算，原运行不会自动重试。公共演示账本仅保存请求摘要、调用身份、计费和用量，正文和密钥不入账。
-- 公开调用需要服务器显式装配独立 DemoBilling 和本人实现的每日访客滑动窗口限流器。默认启动的应用可体验脚本。已有密钥、操作员登录或选择了任务均不会自动开启公开收费请求。
+- 同一 IP 默认在滚动 24 小时内最多启动 2 次站点出资的模型演示。服务在核对幂等键后，将额度登记与运行创建写入同一个 SQLite 事务。重试复用原运行，写入失败一并回滚。不同浏览器共用出口 IP 时共用额度，各自仍只控制自己发起的运行。服务保存 IP 的带密钥摘要，后续准入时会清理已离开窗口的记录。
 - 每次运行显示调用次数、已确认 token、用量估价与未知次数。累计通过率以账本已记录请求的公开模型运行为分母，包含尚在运行或等待批准的记录。脚本回退与预检失败不会增加真实运行次数。启动前预算或访客额度用尽会显示原因并运行脚本；启动后产生未知调用则保留原记录，页面另提供同一任务的脚本入口。
 - DemoBilling 的估价使用 DeepSeek Flash 的已确认用量和公开单价，账本的预留用高峰价，页面金额是估计值。预算耗尽的当日会保持停止状态。[单价来源](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+
+## 启用站点出资的模型演示
+
+部署包默认运行脚本演示。正常应用工厂读取下列配置，操作员和邀请成员的模型凭据继续按原有方式使用。站点出资额度只适用于内置任务。
+
+| 配置 | 默认值 | 作用 |
+|---|---|---|
+| PATCHTRAIL_PUBLIC_DEMO | true | 控制访客演示入口 |
+| PATCHTRAIL_CURATED_DEMO | false | 设为 true 才装配站点出资的模型和限流器 |
+| PATCHTRAIL_CURATED_API_KEY | 空 | 从服务进程的私有环境注入本站演示专用的 DeepSeek Key |
+| PATCHTRAIL_CURATED_IP_LIMIT | 2 | 每个 IP 在过去 24 小时允许创建的模型演示次数，正整数 |
+| PATCHTRAIL_CURATED_DAILY_CNY | 2 | UTC 日历日的费用硬上限，单位元；当前计费器支持大于 0 且不超过 31 |
+
+变更配置后重启服务。健康接口的 curated_demo 给出可用状态和回退原因。额度按成功创建的公开模型运行计数，因此运行后遇到预检失败或被取消，已占用的访客名额仍保留到窗口到期。模型费用则只按实际派发记账。预算正在使用时如需调整，建议在下一 UTC 日变更，避免同一本账使用两个上限。
+
+systemd 模板以一个 worker 监听 127.0.0.1:3110，信任来自 127.0.0.1 的反向代理。访客身份取自 Uvicorn 解析后的请求来源。使用随附 Caddy 模板时，后端端口只提供给本机代理；其他代理拓扑须按实际最后一跳设置受信地址。启用后可分别查看 /api/health 和 /api/demo/stats。开关及凭据示例见[部署配置](../deploy/patchtrail.env.example)。
 
 ## 复核
 
@@ -16,7 +32,8 @@
 
 ```sh
 python -m unittest discover -s tests -p 'test_demo_budget.py'
-python -m unittest discover -s tests -p 'test_curated_demo.py'
+python -m unittest discover -s tests -p 'test_curated*.py'
+python -m unittest discover -s tests -p 'test_demo_quota.py'
 npm --prefix frontend test
 npm --prefix frontend run build
 ```
@@ -25,4 +42,4 @@ npm --prefix frontend run build
 
 2026-11-28 的本机浏览器验收使用仅监听回环地址的服务、模拟 HTTP 模型和 Podman 容器。访客启动了一次内置的采购数量修复，打开补丁确认框并批准，验证器实际通过 4 条固定测试。在另一个独立浏览器中打开运行时，页面只提供补丁差异与等待发起人确认的状态。发起浏览器完成了批准。另一次模拟返回访客额度已满，页面切换为脚本，模型请求计数保持原值。390 像素视口没有横向溢出。这次验收验证了界面、审批、记账和容器链路；其中的 token 与金额是模拟值。正式公网使用量与模型修复率仍待上线后的实际记录。
 
-本人练习保留在 RunService 的 demo_limiter(peer) 注入位置。需使用可信请求来源、可持久化的时间窗口和明确的边界行为；完成后另行进行部署、真实费用和本人试用验收。[服务验收测试](../tests/test_curated_demo.py) · [费用边界测试](../tests/test_demo_budget.py)
+[访客配额测试](../tests/test_demo_quota.py) · [正常启动配置测试](../tests/test_curated_factory.py) · [服务验收测试](../tests/test_curated_demo.py) · [费用边界测试](../tests/test_demo_budget.py)

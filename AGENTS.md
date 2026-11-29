@@ -17,7 +17,7 @@ Build a controlled repository debugging and patch-verification workbench for Age
 
 ## 2026-11-16 curated public demonstration amendment
 
-The owner authorized development of an explicitly selected, platform-funded demonstration on the three built-in tasks. The service must run the fixed baseline before the first model request, enforce a daily spend cap and a daily per-IP allowance, preserve the exact digest and workspace-version approval, and share the single-worker bounded queue. Scripted mode remains the default. The owner retains the implementation of the daily IP limiter. An absent limiter or billing configuration selects a visibly scripted run. Imported projects, member BYOK data and operator credentials stay outside this public path. Deployment and enabling actual paid calls require separate authorization.
+The owner authorized development of an explicitly selected, platform-funded demonstration on the three built-in tasks. The service must run the fixed baseline before the first model request, enforce a daily spend cap and a daily per-IP allowance, preserve the exact digest and workspace-version approval, and share the single-worker bounded queue. Scripted mode remains the default. On 2026-11-28 the owner delegated the daily IP limiter implementation to Codex to finish the public demo. An absent limiter or billing configuration selects a visibly scripted run. Imported projects, member BYOK data and operator credentials stay outside this public path. Deployment and enabling actual paid calls require separate authorization.
 
 ## Ownership during this turn
 
