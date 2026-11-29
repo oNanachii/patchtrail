@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-29T07:17:12.309878+00:00",
+  "environment": {
+    "runtime_sha256": "2f51446d1a5bb0855014fa53f9c76f621da95fbeee23902dcc80fabe2e8ab620",
+    "registry_sha256": "744745e0131878acd31a18b5f317661a9d4789ce9af47d77f6f304051df0c8aa",
+    "scripts_sha256": {
+      "dependency_repos.py": "4402edb818235c5cb89104b0b6cf1e64cd215fd3cbfda210378c48ae59478a44",
+      "dependency_repo_inputs.py": "5cb4e1d93863ed82cf113ae1bbdb4cc19f13321b43ba6840bf6dbc35e3863e8c",
+      "benchmark_real_bugs.py": "332b3c98725c01dde238fd2c1a31b6aea97d089c22f9fa25b65887c5f2170381",
+      "benchmark_quixbugs.py": "8b85442c2e164d14ca8e9ae7e5735ff7fa39dbc4ce00cd3caa5d94ba38955a4f",
+      "benchmark_real_bugs_paid.py": "210585e083c8ddf363b58de72dee8bd6ec6f8b5a3ed8d2b548dc53486a69dba7",
+      "benchmark_meter.py": "1a25de335444985da9bbe693d5de8c78e158cd46742d4b1a5275b2b8dfb450c6",
+      "benchmark_quixbugs_data.py": "f8c255889f1bcd4357410007addd73e4ada9d412db45c7b8c33d7b93dcb19b46"
+    }
+  },
+  "external_model_calls": 0,
+  "model": "deepseek-flash",
+  "cases": [
+    {
+      "identity": {
+        "name": "munch",
+        "repository": "Infinidat/munch",
+        "license": "MIT",
+        "base": {
+          "commit": "28c1256e76c00f42aa9315015283f0bba8819c4c",
+          "sha256": "0a72061173aea1f601ee195bffb7a0f8abca106ccd07c96d4b1680c04e43c232"
+        },
+        "fix": {
+          "commit": "ac45751320a5f5db17d5b3372b21b9e4c5dd6c60",
+          "sha256": "f503ba049c150e1544e3cb69cd46808b647bdde80f27d1c3c9456cf71b0a61a8"
+        },
+        "dependency": {
+          "build_key": "5f84b5ca02b320d66f46e911df60f06ad3773713e333180919a893ddb3c0f75d",
+          "base_image": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
+          "lock_sha256": "a11a7696492404e642f411a817893b984511a7f0da0131318d44173b2741c4d9",
+          "containerfile_sha256": "c5b32d302c8c45205abfcdb058a33fe6652f683d97c89b917476262328a8a0c2",
+          "image": "6d75d979f3ab912398e9924b8c3a23527c415d2dab0b372919ed1673857100d9"
+        },
+        "source_hash": "2b402e9ba2202aeb27b9e697eeff9057b662141857c01475225b30c0a6474988",
+        "manifest_sha256": "998d6b1ef1f86f98de7fcf0ec8c1d18f2153bf10c6c886b2bef5d74a8079f40b",
+        "reference_sha256": {
+          "munch/__init__.py": "4fe42c3c7b732b96db385f52d8dd6148cfc230b47f36c192f946403ff220a8b8"
+        },
+        "test_contract": {
+          "fail_to_pass": [
+            "tests/test_munch.py::test_munchify_tuple_list"
+          ],
+          "pass_to_pass": [
+            "tests/test_munch.py::test_base"
+          ]
+        }
+      },
+      "reference_control": {
+        "before": {
+          "complete": true,
+          "passed": false,
+          "tests": 2,
+          "nodes": {
+            "tests/test_munch.py::test_base": "passed",
+            "tests/test_munch.py::test_munchify_tuple_list": "failed"
+          },
+          "runner": "podman",
+          "output_sha256": "58472f45afd73987fe7338d33f077c13c4130be805242f52ecdb317dce055653"
+        },
+        "after": {
+          "complete": true,
+          "passed": true,
+          "tests": 2,
+          "nodes": {
+            "tests/test_munch.py::test_base": "passed",
+            "tests/test_munch.py::test_munchify_tuple_list": "passed"
+          },
+          "runner": "podman",
+          "output_sha256": "6d12dd81a00c28f194aebe7d76fefa71d76b3ea74999e2616960a0f013b7238a"
+        },
+        "proposal_digest": "f6889eec29c2ac692a90af7c1700f69592c427f09606811efcd3b6c9cfc8a7d2",
+        "approval_http_status": 200,
+        "without_dependency_layer": {
+          "complete": false,
+          "exit_code": 4,
+          "reason": "missing_module",
+          "output_sha256": "e23459cd327c5a9e65fc8b469ef8e3f4099545aa586c4def1443d82ddb19f3f4"
+        }
+      },
+      "estimate": {
+        "assumed_calls": 4,
+        "maximum_calls": 8,
+        "first_call_estimated_input_tokens": 1348,
+        "assumed_output_tokens_per_call": 512,
+        "estimated_peak_yuan": 0.037952
+      }
+    },
+    {
+      "identity": {
+        "name": "python-frontmatter",
+        "repository": "eyeseast/python-frontmatter",
+        "license": "MIT",
+        "base": {
+          "commit": "749e5c488bc9469e3641e3694f164d9aab7de962",
+          "sha256": "cfaba85b9444a00a165e7b1cdf6433d1974dc54d2a71d561a0a5e80d5c1d9fd1"
+        },
+        "fix": {
+          "commit": "93244ff24728216e17f96a19481b43ef6a2da18d",
+          "sha256": "edf74ad791ae083ec9f69d1c6b834e1ec8a9f2c68893ad874b56fa51a90644db"
+        },
+        "dependency": {
+          "build_key": "20db81f4058d6a73b475fa829b831ecf0dc2a21fb12a5bf94b54d538d3222c8a",
+          "base_image": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
+          "lock_sha256": "92b9935072af2e25be68e9fc657f0abd6f2ca280573cf4373b1d6beb9a7035fd",
+          "containerfile_sha256": "c5b32d302c8c45205abfcdb058a33fe6652f683d97c89b917476262328a8a0c2",
+          "image": "f5ebed8c10ac89bb37f09cc09124003b467252d93112977937637bcbbe770fc3"
+        },
+        "source_hash": "b30baddc56a6a57853582e2b96ec628f2422e88357789dd2e34ee179bc02aaf9",
+        "manifest_sha256": "8feb68a7799491194f5b9756ac8d03392ef9c37f2b2858a0938043fa88a52ae6",
+        "reference_sha256": {
+          "frontmatter/default_handlers.py": "9c770f3ce4670e41588cb30f0822fd75136aebdda2d33eb0a2d1aecba3a50720"
+        },
+        "test_contract": {
+          "fail_to_pass": [
+            "test.py::FrontmatterTest::test_unicode_post"
+          ],
+          "pass_to_pass": [
+            "test.py::FrontmatterTest::test_no_frontmatter"
+          ]
+        }
+      },
+      "reference_control": {
+        "before": {
+          "complete": true,
+          "passed": false,
+          "tests": 2,
+          "nodes": {
+            "test.py::FrontmatterTest::test_no_frontmatter": "passed",
+            "test.py::FrontmatterTest::test_unicode_post": "failed"
+          },
+          "runner": "podman",
+          "output_sha256": "f03f362ebeb726f96f172c865d368fea285f16f47f89d60b8a93618d5599a2e3"
+        },
+        "after": {
+          "complete": true,
+          "passed": true,
+          "tests": 2,
+          "nodes": {
+            "test.py::FrontmatterTest::test_no_frontmatter": "passed",
+            "test.py::FrontmatterTest::test_unicode_post": "passed"
+          },
+          "runner": "podman",
+          "output_sha256": "2e03799449108d1384051682609ed5d21573bfd3eb9e668edd0d53e8345d22d8"
+        },
+        "proposal_digest": "88b4c36be0569bf2bbd56b1c7313db3be9720b8db5ae1b73e09164b634c19ff6",
+        "approval_http_status": 200,
+        "without_dependency_layer": {
+          "complete": false,
+          "exit_code": 4,
+          "reason": "missing_module",
+          "output_sha256": "002d0cb2ed1527b99b23405fd073a1b25bbbdcb4eb081907192fa9e886c38a70"
+        }
+      },
+      "estimate": {
+        "assumed_calls": 4,
+        "maximum_calls": 8,
+        "first_call_estimated_input_tokens": 1282,
+        "assumed_output_tokens_per_call": 512,
+        "estimated_peak_yuan": 0.036896
+      }
+    },
+    {
+      "identity": {
+        "name": "python-slugify",
+        "repository": "un33k/python-slugify",
+        "license": "MIT",
+        "base": {
+          "commit": "26b81c2e224ebb65c7fba40d37d17d762be3782f",
+          "sha256": "d960c355dfdb3e1ae3ffc053955909a96dde162350d94cf8cb559c092f1e76c3"
+        },
+        "fix": {
+          "commit": "243354893ee8cc270aaae82eff5fe3ae37481439",
+          "sha256": "04670b33a4bf113e58d24eef8198e47ee7f605c4c09073c8959fb4aba95aebee"
+        },
+        "dependency": {
+          "build_key": "7970380353b00633e9abcb3368cbd80f1a9fea287426462e7dac9cc929778db9",
+          "base_image": "9179fe914be64f5b4f7db89b1a8aa5f18936c27eba3b8063f768a3133093a086",
+          "lock_sha256": "d16f3fa01731ee99698d790d791956b45f5299f30510a5314a555ef3c942ba79",
+          "containerfile_sha256": "c5b32d302c8c45205abfcdb058a33fe6652f683d97c89b917476262328a8a0c2",
+          "image": "26ca1f609e7cb5ed3fb1f6e35b1dc25a78e3610bd2f1a62b432f3c4d0bb0138f"
+        },
+        "source_hash": "b48f40667805ae8181ff5502f846543cdce34dec51c04bd423a7018260108ee5",
+        "manifest_sha256": "5fa97e0d6f0843f94ebe48aa2bf58ac19aa2e3d2ab72aee9ab9dfd3e2824ed92",
+        "reference_sha256": {
+          "slugify/special.py": "f1b1c03c69d9fb591eb96e31d9665d15755bf4b1684bb8bd268e2dcbfd83f210"
+        },
+        "test_contract": {
+          "fail_to_pass": [
+            "test.py::TestSlugify::test_pre_translation"
+          ],
+          "pass_to_pass": [
+            "test.py::TestSlugify::test_phonetic_conversion_of_eastern_scripts"
+          ]
+        }
+      },
+      "reference_control": {
+        "before": {
+          "complete": true,
+          "passed": false,
+          "tests": 2,
+          "nodes": {
+            "test.py::TestSlugify::test_phonetic_conversion_of_eastern_scripts": "passed",
+            "test.py::TestSlugify::test_pre_translation": "failed"
+          },
+          "runner": "podman",
+          "output_sha256": "f7f613598782f23b477330989f8312aa1150dbb894fc7c420d3901321cd91fbb"
+        },
+        "after": {
+          "complete": true,
+          "passed": true,
+          "tests": 2,
+          "nodes": {
+            "test.py::TestSlugify::test_phonetic_conversion_of_eastern_scripts": "passed",
+            "test.py::TestSlugify::test_pre_translation": "passed"
+          },
+          "runner": "podman",
+          "output_sha256": "b59fe2383067d4aef15d8cc9c6b1298abce953ea20a4f8c931c6c036da681cdd"
+        },
+        "proposal_digest": "d2d3ca45c01db117625c26cfc9f1812e64592d3537a8ca85151bbc21439051ec",
+        "approval_http_status": 200,
+        "without_dependency_layer": {
+          "complete": false,
+          "exit_code": 4,
+          "reason": "missing_module",
+          "output_sha256": "0d121150b8f10c19a75947b74e921804fa3057fd815a262dc26aeb4703da5ad3"
+        }
+      },
+      "estimate": {
+        "assumed_calls": 4,
+        "maximum_calls": 8,
+        "first_call_estimated_input_tokens": 1760,
+        "assumed_output_tokens_per_call": 512,
+        "estimated_peak_yuan": 0.044544
+      }
+    }
+  ],
+  "planned_maximum_cap_yuan": 2,
+  "plan_sha256": "95feb3457db0f955490390efdcc625a93a4715857040e8f4fdb3e285d9e61f44"
+}

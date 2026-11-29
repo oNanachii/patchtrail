@@ -1,0 +1,8 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+USER 0:0
+COPY wheels.lock /tmp/patchtrail-wheels.lock
+RUN python -I -m pip --isolated install --index-url https://pypi.org/simple --disable-pip-version-check --no-cache-dir --require-hashes --only-binary=:all: --no-deps -r /tmp/patchtrail-wheels.lock \
+    && python -I -m pip check \
+    && rm /tmp/patchtrail-wheels.lock
+USER 65534:65534

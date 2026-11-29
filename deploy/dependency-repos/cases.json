@@ -1,0 +1,102 @@
+[
+  {
+    "name": "munch",
+    "repository": "Infinidat/munch",
+    "title": "Nested list/tuple conversion",
+    "license": "MIT",
+    "notice": "LICENSE.txt",
+    "base": {
+      "commit": "28c1256e76c00f42aa9315015283f0bba8819c4c",
+      "sha256": "0a72061173aea1f601ee195bffb7a0f8abca106ccd07c96d4b1680c04e43c232"
+    },
+    "fix": {
+      "commit": "ac45751320a5f5db17d5b3372b21b9e4c5dd6c60",
+      "sha256": "f503ba049c150e1544e3cb69cd46808b647bdde80f27d1c3c9456cf71b0a61a8"
+    },
+    "source": [
+      "munch/__init__.py",
+      "munch/python3_compat.py"
+    ],
+    "tests": [
+      "tests/conftest.py",
+      "tests/test_munch.py"
+    ],
+    "editable": [
+      "munch/__init__.py"
+    ],
+    "fail_to_pass": [
+      "tests/test_munch.py::test_munchify_tuple_list"
+    ],
+    "pass_to_pass": [
+      "tests/test_munch.py::test_base"
+    ]
+  },
+  {
+    "name": "python-frontmatter",
+    "repository": "eyeseast/python-frontmatter",
+    "title": "Unicode YAML metadata serialization",
+    "license": "MIT",
+    "notice": "LICENSE",
+    "base": {
+      "commit": "749e5c488bc9469e3641e3694f164d9aab7de962",
+      "sha256": "cfaba85b9444a00a165e7b1cdf6433d1974dc54d2a71d561a0a5e80d5c1d9fd1"
+    },
+    "fix": {
+      "commit": "93244ff24728216e17f96a19481b43ef6a2da18d",
+      "sha256": "edf74ad791ae083ec9f69d1c6b834e1ec8a9f2c68893ad874b56fa51a90644db"
+    },
+    "source": [
+      "frontmatter/__init__.py",
+      "frontmatter/default_handlers.py",
+      "frontmatter/util.py"
+    ],
+    "tests": [
+      "test.py",
+      "tests/chinese.txt",
+      "tests/no-frontmatter.txt"
+    ],
+    "editable": [
+      "frontmatter/default_handlers.py"
+    ],
+    "fail_to_pass": [
+      "test.py::FrontmatterTest::test_unicode_post"
+    ],
+    "pass_to_pass": [
+      "test.py::FrontmatterTest::test_no_frontmatter"
+    ]
+  },
+  {
+    "name": "python-slugify",
+    "repository": "un33k/python-slugify",
+    "title": "Uppercase transliteration table completion",
+    "license": "MIT",
+    "notice": "LICENSE",
+    "base": {
+      "commit": "26b81c2e224ebb65c7fba40d37d17d762be3782f",
+      "sha256": "d960c355dfdb3e1ae3ffc053955909a96dde162350d94cf8cb559c092f1e76c3"
+    },
+    "fix": {
+      "commit": "243354893ee8cc270aaae82eff5fe3ae37481439",
+      "sha256": "04670b33a4bf113e58d24eef8198e47ee7f605c4c09073c8959fb4aba95aebee"
+    },
+    "source": [
+      "slugify/__init__.py",
+      "slugify/__main__.py",
+      "slugify/__version__.py",
+      "slugify/slugify.py",
+      "slugify/special.py"
+    ],
+    "tests": [
+      "test.py"
+    ],
+    "editable": [
+      "slugify/special.py"
+    ],
+    "fail_to_pass": [
+      "test.py::TestSlugify::test_pre_translation"
+    ],
+    "pass_to_pass": [
+      "test.py::TestSlugify::test_phonetic_conversion_of_eastern_scripts"
+    ]
+  }
+]

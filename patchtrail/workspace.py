@@ -206,31 +206,43 @@ def prepare_workspace(base: Path, run_id: str, task: TaskSpec) -> Path:
     return target
 
 
-def read_file(workspace: Path, path: str, start: int = 1, end: int = 200) -> dict:
-    if type(start) is not int or type(end) is not int or start < 1 or end < start or end - start >= 400:
+def read_file(workspace: Path, path: str, start: int = 1, end: int | None = None,
+              column_offset: int = 0) -> dict:
+    if type(start) is not int or start < 1:
+        raise WorkspaceError("A positive line number is required")
+    if end is None:
+        end = start + 199
+    if type(end) is not int or end < start or end - start >= 400:
         raise WorkspaceError("Read range must contain between 1 and 400 lines")
-    target = _path(workspace, path)
-    content = target.read_bytes()
+    if type(column_offset) is not int or column_offset < 0 or column_offset > MAX_FILE_BYTES:
+        raise WorkspaceError("Invalid first-line column offset")
+    content = _path(workspace, path).read_bytes()
     try:
         lines = content.decode("utf-8").splitlines()
     except UnicodeDecodeError as exc:
         raise WorkspaceError("Only UTF-8 text files can be read") from exc
-    rendered, count, truncated = [], 0, False
-    for number in range(start, min(end, len(lines)) + 1):
-        line = f"{number}: {lines[number - 1]}"
-        remaining = MAX_READ_CHARACTERS - count
-        if remaining <= 0:
-            truncated = True
+    if column_offset and (start > len(lines) or column_offset > len(lines[start - 1])):
+        raise WorkspaceError("Column offset exceeds the first line")
+    last = min(end, len(lines))
+    rendered, remaining, truncated = [], MAX_READ_CHARACTERS, False
+    next_read = {"start": last + 1} if last < len(lines) else None
+    for number in range(start, last + 1):
+        offset = column_offset if number == start else 0
+        prefix = f"{number}: "
+        space = remaining - len(prefix) - bool(rendered)
+        if space < 1:
+            next_read, truncated = {"start": number}, True
             break
-        if len(line) > remaining:
-            rendered.append(line[:remaining])
-            truncated = True
+        value = lines[number - 1][offset:]
+        rendered.append(prefix + value[:space])
+        if len(value) > space:
+            next_read, truncated = {"start": number, "column_offset": offset + space}, True
             break
-        rendered.append(line)
-        count += len(line) + 1
+        remaining = space - len(value)
+    actual_end = start + len(rendered) - 1 if rendered else min(start - 1, len(lines))
     return {"path": _relative(path), "text": "\n".join(rendered),
-            "content_sha256": _sha(content), "start": start, "end": min(end, len(lines)),
-            "truncated": truncated}
+            "content_sha256": _sha(content), "start": start, "end": actual_end,
+            "total_lines": len(lines), "next_read": next_read, "truncated": truncated}
 
 
 def search_code(workspace: Path, query: str) -> dict:
