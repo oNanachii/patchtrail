@@ -1,0 +1,68 @@
+{
+  "kind": "local CI integration acceptance",
+  "provider": "reference replay",
+  "live_model_calls": 0,
+  "remote_github_requests": 0,
+  "cases": [
+    {
+      "repository": "oNanachii/patchtrail",
+      "upstream_revision": "ac672c6f634371658642786ed0f3d608c79f2683",
+      "source_path": "patchtrail/resources.py",
+      "source_sha256": "fc5314883305e1fcb19032b3da1ef10208748c023c611ef21546020b2dd65b09",
+      "local_failed_commit": "36f075b22aa085fd030d6ecca94e7435971911cb",
+      "local_candidate_commit": "f339fa1c44314b70ac5c01bdd237bddbc8bd196c",
+      "patchtrail_receipt": {
+        "repository": "oNanachii/patchtrail",
+        "failed_sha": "36f075b22aa085fd030d6ecca94e7435971911cb",
+        "path": "patchtrail/resources.py",
+        "mode": "reference",
+        "source_sha256": "0d521c40a2f44792f18bcb9b005a8a738090cd3f14e7fa88ffec6db754377d4a",
+        "patched_sha256": "fc5314883305e1fcb19032b3da1ef10208748c023c611ef21546020b2dd65b09",
+        "run_id": "c09c82d3dbbd4640afecb6cb6a8273d6",
+        "proposal_digest": "9a5670e1342cfacb09b80d62043beb2edea3c93fcd6341624df992ba429ebdc5",
+        "approved_version": 5,
+        "baseline_tests": 2,
+        "baseline_failed": 2,
+        "verified_tests": 2,
+        "model_calls": 0,
+        "estimated_yuan": 0,
+        "branch": "patchtrail-ci/acceptance",
+        "ci_run_id": 123,
+        "ci_attempt": 1
+      },
+      "simulated_draft_prs": 1,
+      "simulated_ci_dispatches": 1,
+      "external_prs_created": 0
+    },
+    {
+      "repository": "oNanachii/text-classification-workbench",
+      "upstream_revision": "a79080091104729f03814982078da05e8f76a50a",
+      "source_path": "textlab/comparison_analysis.py",
+      "source_sha256": "055bda735db894e8ac4f289013fe2c11c1ec255f2e25aeb7d8b230e2f0e28a36",
+      "local_failed_commit": "482c597d86fca67d00eec668046e6a29df30a460",
+      "local_candidate_commit": "eca77ba3aebc9ab3680bdc5eba15aa0525261a90",
+      "patchtrail_receipt": {
+        "repository": "oNanachii/text-classification-workbench",
+        "failed_sha": "482c597d86fca67d00eec668046e6a29df30a460",
+        "path": "textlab/comparison_analysis.py",
+        "mode": "reference",
+        "source_sha256": "c0d0322941240b4be34d4ad5582bd716fe27d9a794c91c69720a75b55c200ec7",
+        "patched_sha256": "055bda735db894e8ac4f289013fe2c11c1ec255f2e25aeb7d8b230e2f0e28a36",
+        "run_id": "a23221c968b946ce8208e225742ad1f2",
+        "proposal_digest": "64e30e08cd532f9fafeda13a47779266df9d3ad4c59247058b3587fcb91af8f1",
+        "approved_version": 5,
+        "baseline_tests": 2,
+        "baseline_failed": 1,
+        "verified_tests": 2,
+        "model_calls": 0,
+        "estimated_yuan": 0,
+        "branch": "patchtrail-ci/acceptance",
+        "ci_run_id": 123,
+        "ci_attempt": 1
+      },
+      "simulated_draft_prs": 1,
+      "simulated_ci_dispatches": 1,
+      "external_prs_created": 0
+    }
+  ]
+}

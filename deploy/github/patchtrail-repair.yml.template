@@ -1,0 +1,21 @@
+name: Offer a PatchTrail repair
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: ['patchtrail-ci/*']
+
+permissions: {}
+jobs:
+  repair:
+    if: >-
+      vars.PATCHTRAIL_CI_ENABLED == 'true' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login == 'oNanachii'
+    permissions: {contents: write, pull-requests: write, actions: write}
+    uses: oNanachii/patchtrail/.github/workflows/ci-repair.yml@CONTROLLER_COMMIT
+    with:
+      controller_sha: 'CONTROLLER_COMMIT'
+      provider: ${{ vars.PATCHTRAIL_CI_PROVIDER || 'reference' }}

@@ -1,0 +1,113 @@
+name: PatchTrail owned CI repair
+on:
+  workflow_call:
+    inputs:
+      controller_sha:
+        description: Full PatchTrail commit also pinned in the caller's uses directive
+        required: true
+        type: string
+      provider:
+        description: reference for free acceptance or deepseek for a metered model attempt
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: pt-repair-${{ github.repository }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+env:
+  REPAIR_PROVIDER: ${{ inputs.provider }}
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  claim:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      (github.repository == 'oNanachii/patchtrail' || github.repository == 'oNanachii/text-classification-workbench') &&
+      github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login == 'oNanachii' &&
+      startsWith(github.event.workflow_run.head_branch, 'patchtrail-ci/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {contents: write, actions: read}
+    outputs:
+      acquired: ${{ steps.lease.outputs.acquired }}
+    steps:
+      - name: Require an immutable controller revision
+        env:
+          PIN: ${{ inputs.controller_sha }}
+        run: '[[ "$PIN" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: oNanachii/patchtrail
+          ref: ${{ inputs.controller_sha }}
+          persist-credentials: false
+      - id: lease
+        name: Validate failed CI and atomically reserve this branch revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.ci_repair.github claim
+
+  repair:
+    needs: claim
+    if: needs.claim.outputs.acquired == 'true'
+    environment: patchtrail-ci-repair
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: oNanachii/patchtrail
+          ref: ${{ inputs.controller_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install locked controller dependencies and fetch the pinned verifier
+        run: |
+          python -m pip install -r requirements.lock.txt
+          docker pull docker.io/library/python@sha256:1148dbb014615300fa7e713b2f94f550c0d1c69780c0805f84f093ceee34dd0b
+      - name: Read the registered source blob at the failed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.ci_repair.github prepare
+      - name: Reproduce, propose and verify in the fixed offline container
+        env:
+          MODEL_KEY: ${{ inputs.provider == 'deepseek' && secrets.PATCHTRAIL_CI_DEEPSEEK_API_KEY || '' }}
+        run: python -m scripts.ci_repair.github propose
+      - name: Retain the compact cost receipt, including interrupted attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: patchtrail-accounting-${{ github.run_id }}
+          path: ${{ runner.temp }}/patchtrail-accounting.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: patchtrail-verified-${{ github.run_id }}
+          path: ${{ runner.temp }}/patchtrail-packet.json
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: repair
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {contents: write, pull-requests: write, actions: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: oNanachii/patchtrail
+          ref: ${{ inputs.controller_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: patchtrail-verified-${{ github.run_id }}
+          path: ${{ runner.temp }}
+      - name: Open a draft against the failing branch and dispatch the original CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.ci_repair.github publish
