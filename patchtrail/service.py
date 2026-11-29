@@ -74,7 +74,7 @@ def _resource_serialized(operation):
 
 
 class RunService:
-    def __init__(self, settings: Settings, runner=None, provider: ModelProvider | None = None, dispatch=True, *, pool=None, member=False, credential_provider=None, billing=None, demo_limiter=None):
+    def __init__(self, settings: Settings, runner=None, provider: ModelProvider | None = None, dispatch=True, *, pool=None, member=False, credential_provider=None, billing=None, demo_limiter=None, operator_contracts=None):
         self.settings = settings
         self.settings.data_dir = settings.data_dir.resolve()
         self.store = Store(settings.data_dir / "runs.sqlite3")
@@ -84,6 +84,9 @@ class RunService:
         self.demo_provider = ScriptedProvider()
         self.billing = billing
         self.demo_limiter = demo_limiter
+        if member and operator_contracts:
+            raise ValueError("Pinned dependency contracts are operator-only")
+        self.operator_contracts = dict(operator_contracts or {})
         self.dispatch = dispatch
         self.pool = pool or ResourcePool()
         self.owns_pool = pool is None
@@ -485,7 +488,7 @@ class RunService:
             self._fail(run_id, "runtime_error", "The task or runtime contract failed; inspect the recorded events")
 
     def _tool(self, name, args, task, workspace, cp, run_id, remaining=None):
-        allowed = {"read_file": {"path", "start", "end"}, "search_code": {"query"},
+        allowed = {"read_file": {"path", "start", "end", "column_offset"}, "search_code": {"query"},
                    "run_check": {"check_id"}, "propose_patch": {"path", "content", "explanation"},
                    "propose_patch_bundle": {"files", "explanation"}}
         if name not in allowed or set(args) - allowed[name]:
@@ -572,8 +575,15 @@ class RunService:
                 return
             confirmed = check.complete
             reason = "verifier_passed" if check.passed else "verifier_failed" if confirmed else "verification_unconfirmed"
-            self.store.transition(run_id, {"verifying"}, "succeeded" if check.passed else "failed",
-                                  {"result": check.to_dict(), "stop_reason": reason})
+            contract = self.operator_contracts.get(task.id)
+            result = check.to_dict()
+            passed = check.passed
+            if contract:
+                result["test_contract_matched"] = contract.matches(check, repaired=True)
+                if passed and not result["test_contract_matched"]:
+                    passed, reason = False, "test_contract_mismatch"
+            self.store.transition(run_id, {"verifying"}, "succeeded" if passed else "failed",
+                                  {"result": result, "stop_reason": reason})
         except StoreConflict:
             return
         except SandboxUnavailable:

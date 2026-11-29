@@ -77,12 +77,21 @@ def _pytest(arguments):
         and recorder.subtest_failures <= recorder.top_passed | recorder.top_failed)
     nested_only = len(recorder.subtest_failures - recorder.top_failed)
     failed = counts["failed"] + nested_only
-    return code, {"framework": "pytest", "tests": tests, "valid": complete,
+    record = {"framework": "pytest", "tests": tests, "valid": complete,
         "passed": code == 0 and counts["passed"] > 0 and failed == 0,
         "failed": failed, "subtests": {**recorder.subtests, "nested_only_parents": nested_only}, "skipped": counts["skipped"] + counts["xfailed"],
         "errors": counts["errors"], "framework_returned": True,
         "session_finished": recorder.finished, "exit_code": code,
         "collected": recorder.collected, "reported_nodes": len(recorder.nodes)}
+    # Preserve exact outcomes only for explicitly named, unparameterized nodes.
+    # File/directory suites keep the original bounded footer.
+    selected = arguments[arguments.index("-v") + 1:] if "-v" in arguments else []
+    if (0 < len(selected) <= 8 and all("::" in node for node in selected)
+            and set(selected) == recorder.nodes):
+        failed_nodes = recorder.top_failed | recorder.subtest_failures
+        record["node_outcomes"] = {node: ("failed" if node in failed_nodes else
+            "passed" if node in recorder.top_passed else "skipped") for node in selected}
+    return code, record
 
 
 def _unittest(arguments):

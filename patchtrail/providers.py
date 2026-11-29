@@ -20,8 +20,8 @@ class ProviderError(RuntimeError):
 
 
 TOOL_SCHEMAS = [
-    {"type": "function", "function": {"name": "read_file", "description": "Read numbered lines from this task's workspace.", "parameters": {
-        "type": "object", "properties": {"path": {"type": "string"}, "start": {"type": "integer"}, "end": {"type": "integer"}}, "required": ["path"], "additionalProperties": False}}},
+    {"type": "function", "function": {"name": "read_file", "description": "Read 1-based line ranges (default 200, at most 400). Use next_read to continue capped text.", "parameters": {
+        "type": "object", "properties": {"path": {"type": "string"}, "start": {"type": "integer"}, "end": {"type": "integer"}, "column_offset": {"type": "integer", "minimum": 0}}, "required": ["path"], "additionalProperties": False}}},
     {"type": "function", "function": {"name": "search_code", "description": "Bounded literal search in the task workspace.", "parameters": {
         "type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"], "additionalProperties": False}}},
     {"type": "function", "function": {"name": "run_check", "description": "Run the immutable test command in a restricted container. Does not modify source.", "parameters": {
