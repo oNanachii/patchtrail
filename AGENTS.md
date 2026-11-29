@@ -28,3 +28,7 @@ The owner authorized development of an explicitly selected, platform-funded demo
 Coordinate interface changes before changing another owner's files.
 
 - For the operator-only real-bug benchmark, the user's 2026-11-16 task brief authorizes preparing pinned upstream Python sources and their tests. Screening uses the catalog's existing limits, fixed offline container and digest/version approval. The benchmark importer does not extend the public or member import surfaces.
+
+## Owned-repository CI integration
+
+P-E permits the separately enabled GitHub Actions workflow to repair registered ordinary functional regressions on owner-pushed acceptance branches in PatchTrail and Text Model Lab. Keep controller revisions and test profiles pinned, branch and source identities checked, paid attempts capped and idempotent, and the repair in a human-reviewed draft PR. Preserve the original project's full CI and frozen experimental evidence. Operator publication, credential provisioning, paid CI calls, and remote PR creation follow the owner's current authorization.

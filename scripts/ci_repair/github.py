@@ -33,7 +33,8 @@ class GitHub:
         self.opener = build_opener(NoRedirect())
 
     def api(self, method, path, data=None, *, missing=False):
-        headers = {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + self.token,
+        headers = {"Accept": "application/vnd.github+json", "Content-Type": "application/json",
+                   "Authorization": "Bearer " + self.token,
                    "User-Agent": "PatchTrail-owned-CI", "X-GitHub-Api-Version": "2026-03-10"}
         request = Request(self.base + "/" + path,
                           data=json.dumps(data).encode() if data is not None else None,
@@ -131,7 +132,8 @@ def publish(api, identity, packet, mode):
     source, _ = inputs(api, identity)
     repo, head, branch = identity["repository"], identity["head_sha"], identity["repair_branch"]
     profile = PROFILES[repo]
-    require(packet["repository"] == repo and packet["failed_sha"] == head and packet["path"] == profile.path
+    require(all(packet.get(k) == identity[k] for k in ("branch", "ci_run_id", "ci_attempt"))
+            and packet["repository"] == repo and packet["failed_sha"] == head and packet["path"] == profile.path
             and packet["mode"] == mode and mode in {"deepseek", "reference"}
             and re.fullmatch("[0-9a-f]{32}", packet["run_id"])
             and re.fullmatch("[0-9a-f]{64}", packet["proposal_digest"])
@@ -217,12 +219,30 @@ def main():
         from scripts.ci_repair.engine import repair
         require(os.environ["GITHUB_RUN_ATTEMPT"] == "1", "A retry cannot start a second model attempt")
         material = json.loads(source_path.read_bytes())
-        packet = repair(repo, identity["head_sha"], material["failed"], material["reference"],
-                        temp/"patchtrail-ci", mode, api_key=os.environ.get("MODEL_KEY", ""))
-        packet_path.write_text(json.dumps(packet))
+        succeeded = False
+        try:
+            packet = repair(repo, identity["head_sha"], material["failed"], material["reference"],
+                            temp/"patchtrail-ci", mode, api_key=os.environ.get("MODEL_KEY", ""))
+            packet.update({k: identity[k] for k in ("branch", "ci_run_id", "ci_attempt")})
+            packet_path.write_text(json.dumps(packet))
+            succeeded = True
+        finally:
+            ledger = temp/"patchtrail-ci"/"calls.json"
+            cost = json.loads(ledger.read_bytes())["summary"] if ledger.is_file() else {}
+            fields = ("confirmed_calls", "unknown_calls", "tariff_yuan", "unresolved_reserved_yuan")
+            receipt = {k: cost.get(k, 0) for k in fields}
+            receipt.update(repository=repo, failed_sha=identity["head_sha"], provider=mode,
+                           verified=succeeded, cap_yuan=1 if mode == "deepseek" else 0)
+            (temp/"patchtrail-accounting.json").write_text(json.dumps(receipt, indent=2) + "\n")
+            print(json.dumps(receipt))
     else:
         packet = json.loads(packet_path.read_bytes())
-        print(json.dumps(publish(api, identity, packet, mode)))
+        receipt = publish(api, identity, packet, mode)
+        print(json.dumps(receipt))
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as output:
+            print("Verified repair submitted for review: " + receipt["pr"], file=output)
+            if receipt["ci_run"]:
+                print("\nOriginal CI on the candidate commit: " + receipt["ci_run"], file=output)
 
 
 if __name__ == "__main__":
