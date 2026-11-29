@@ -14,6 +14,8 @@ from unittest.mock import Mock, patch
 
 import httpx
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.check_profiles import parse_check_command
 from patchtrail.config import ROOT, Settings
 from patchtrail.providers import OpenAICompatibleProvider, ProviderError, TOOL_SCHEMAS, initial_messages
@@ -26,7 +28,7 @@ from scripts.benchmark_quixbugs import summarize
 from scripts.zhipu_benchmark_meter import ENDPOINT, ZhipuMeter
 
 
-class InspectionRunner:
+class InspectionRunner(PassingSyntaxStub):
     """Confirm unchanged fixture bytes only; no Python source is imported."""
     def __init__(self, source_hash):
         self.source_hash, self.calls = source_hash, 0

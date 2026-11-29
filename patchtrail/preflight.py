@@ -11,10 +11,14 @@ from .workspace import prepare_workspace, tree_hash
 
 
 def binding(service, task):
-    return hashlib.sha256(json.dumps({"source_hash": tree_hash(task.source_dir),
+    inputs = {"source_hash": tree_hash(task.source_dir),
         "command": task.check_command, "image": service.settings.pytest_image
         if getattr(task, "check_profile", "unittest") == "pytest" else service.settings.container_image,
-        "binary": service.settings.container_binary, "timeout": getattr(service.runner, "timeout", None)}, sort_keys=True).encode()).hexdigest()
+        "binary": service.settings.container_binary, "timeout": getattr(service.runner, "timeout", None)}
+    contract = service.operator_contracts.get(task.id)
+    if contract:
+        inputs["test_contract"] = contract.as_dict()
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
 
 def baseline(service, task):
@@ -32,6 +36,11 @@ def baseline(service, task):
                   else "already_passed" if check.passed else "ready")
         if "ModuleNotFoundError:" in check.output or "ImportError:" in check.output:
             status = "environment_missing"
+        contract = service.operator_contracts.get(task.id)
+        if contract:
+            result["test_contract"] = contract.as_dict()
+            if status == "ready" and not contract.matches(check, repaired=False):
+                status = "test_contract_mismatch"
         result["check"] = check.to_dict()
     except SandboxUnavailable:
         status = "environment_missing"

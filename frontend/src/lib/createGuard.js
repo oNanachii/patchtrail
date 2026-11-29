@@ -12,7 +12,7 @@
 export const PENDING_KEY = "patchtrail.pendingStart";
 
 /**
- * @typedef {{task_id: string, mode: "demo" | "live", preflight_id?: string}} CreateBody
+ * @typedef {{task_id: string, mode: "demo" | "live" | "curated", preflight_id?: string}} CreateBody
  * @typedef {{key: string, body: CreateBody}} PendingCreate
  * @typedef {{get(): PendingCreate | null, set(value: PendingCreate | null): void}} PendingStore
  * @typedef {"rejected" | "needs_operator" | "key_conflict" | "unknown"} CreateOutcome
@@ -23,7 +23,7 @@ export function validPending(value) {
   if (!value || typeof value !== "object") return null;
   const { key, body } = /** @type {any} */ (value);
   if (typeof key !== "string" || key.length < 8 || key.length > 128) return null;
-  if (!body || typeof body.task_id !== "string" || !["demo", "live"].includes(body.mode)) return null;
+  if (!body || typeof body.task_id !== "string" || !["demo", "live", "curated"].includes(body.mode)) return null;
   if (body.preflight_id !== undefined && !/^[a-f0-9]{32}$/.test(body.preflight_id)) return null;
   return { key, body: { task_id: body.task_id, mode: body.mode, ...(body.preflight_id ? {preflight_id:body.preflight_id} : {}) } };
 }

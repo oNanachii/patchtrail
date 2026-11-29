@@ -1,0 +1,3455 @@
+{
+  "schema_version": 1,
+  "batch_state": "completed",
+  "ledger_stop_reason": null,
+  "model": {
+    "requested": "deepseek-flash",
+    "reported_by_call": {
+      "deepseek-flash": 196
+    },
+    "missing_reported_model_calls": 0
+  },
+  "sha256_of_input_files": {
+    "frozen_plan": "84d6e54c1aa9aba60a92060b16621447081902d61bf26e762c36be301b776eaa",
+    "paired": "1bbfa83b5152681773368958b8e1c39e5eec19a9b325d4cadf92872099eb1ef6",
+    "calls": "9b9f9481b6fa6d16b3dcd60516f972bef5899516aada636aacd2d3114a27a816"
+  },
+  "frozen_plan_sha256": "08a2a548d733728643aac1b2c387cc4f750a14f8e369b9cb650e1b223c09413d",
+  "independent_audit": {
+    "passed": true,
+    "checked_tasks": 43,
+    "checked_calls": 196
+  },
+  "frozen_candidate_count": 86,
+  "frozen_eligible_count": 43,
+  "frozen_estimated_peak_yuan": 5.352928,
+  "budget_cny": {
+    "cap_yuan": 8.0,
+    "tariff_yuan": 1.48099844,
+    "conservative_peak_yuan": 2.96199688,
+    "unresolved_reserved_yuan": 0.0,
+    "cap_liability_yuan": 2.96199688,
+    "available_under_cap_yuan": 5.03800312
+  },
+  "confirmed_usage_only": {
+    "prompt_tokens": 1822217,
+    "completion_tokens": 167896,
+    "total_tokens": 1990113,
+    "prompt_cache_hit_tokens": 1033472,
+    "prompt_cache_miss_tokens": 788745
+  },
+  "overall": {
+    "frozen_tasks": 43,
+    "paired": {
+      "both_fixed": 12,
+      "baseline_only": 7,
+      "agent_only": 3,
+      "neither_fixed": 21,
+      "incomplete_or_unrun": 0,
+      "tasks": 43
+    },
+    "baseline": {
+      "eligible_tasks": 43,
+      "attempted_tasks": 43,
+      "not_run_tasks": 0,
+      "dispatched_tasks": 43,
+      "zero_dispatch_tasks": 0,
+      "fixed_tasks": 19,
+      "unknown_tasks": 0,
+      "repair_rate_frozen": 0.4418604651162791,
+      "dispatched_calls": 43,
+      "confirmed_calls": 43,
+      "unknown_calls": 0,
+      "usage": {
+        "prompt_tokens": 388437,
+        "completion_tokens": 101129,
+        "total_tokens": 489566,
+        "prompt_cache_hit_tokens": 24448,
+        "prompt_cache_miss_tokens": 363989
+      },
+      "estimated_confirmed_yuan": 0.76899396,
+      "unresolved_reserved_yuan": 0.0,
+      "failure_categories": {
+        "invalid_model_response": 1,
+        "output_budget_exhausted": 12,
+        "patch_failed_tests": 7,
+        "unauthorized_or_invalid_patch_rejected": 4
+      }
+    },
+    "agent": {
+      "eligible_tasks": 43,
+      "attempted_tasks": 43,
+      "not_run_tasks": 0,
+      "dispatched_tasks": 43,
+      "zero_dispatch_tasks": 0,
+      "fixed_tasks": 15,
+      "unknown_tasks": 0,
+      "repair_rate_frozen": 0.3488372093023256,
+      "dispatched_calls": 153,
+      "confirmed_calls": 153,
+      "unknown_calls": 0,
+      "usage": {
+        "prompt_tokens": 1433780,
+        "completion_tokens": 66767,
+        "total_tokens": 1500547,
+        "prompt_cache_hit_tokens": 1009024,
+        "prompt_cache_miss_tokens": 424756
+      },
+      "estimated_confirmed_yuan": 0.71200448,
+      "unresolved_reserved_yuan": 0.0,
+      "failure_categories": {
+        "budget_exhausted": 7,
+        "patch_failed_tests": 13,
+        "unauthorized_or_invalid_patch_rejected": 1,
+        "verification_unconfirmed": 7
+      }
+    }
+  },
+  "by_repository": {
+    "PyCQA/mccabe": {
+      "frozen_tasks": 1,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 1,
+        "agent_only": 0,
+        "neither_fixed": 0,
+        "incomplete_or_unrun": 0,
+        "tasks": 1
+      },
+      "baseline": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 1.0,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 3353,
+          "completion_tokens": 2768,
+          "total_tokens": 6121,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3353
+        },
+        "estimated_confirmed_yuan": 0.014425,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {}
+      },
+      "agent": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 8254,
+          "completion_tokens": 299,
+          "total_tokens": 8553,
+          "prompt_cache_hit_tokens": 5376,
+          "prompt_cache_miss_tokens": 2878
+        },
+        "estimated_confirmed_yuan": 0.00418152,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "verification_unconfirmed": 1
+        }
+      }
+    },
+    "asottile/tokenize-rt": {
+      "frozen_tasks": 1,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 0,
+        "agent_only": 0,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 1
+      },
+      "baseline": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 3436,
+          "completion_tokens": 1689,
+          "total_tokens": 5125,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3436
+        },
+        "estimated_confirmed_yuan": 0.010192,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "invalid_model_response": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 50649,
+          "completion_tokens": 7213,
+          "total_tokens": 57862,
+          "prompt_cache_hit_tokens": 41472,
+          "prompt_cache_miss_tokens": 9177
+        },
+        "estimated_confirmed_yuan": 0.03885844,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "unauthorized_or_invalid_patch_rejected": 1
+        }
+      }
+    },
+    "coady/multimethod": {
+      "frozen_tasks": 4,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 0,
+        "agent_only": 0,
+        "neither_fixed": 4,
+        "incomplete_or_unrun": 0,
+        "tasks": 4
+      },
+      "baseline": {
+        "eligible_tasks": 4,
+        "attempted_tasks": 4,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 4,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 23845,
+          "completion_tokens": 16384,
+          "total_tokens": 40229,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 23845
+        },
+        "estimated_confirmed_yuan": 0.089381,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "output_budget_exhausted": 4
+        }
+      },
+      "agent": {
+        "eligible_tasks": 4,
+        "attempted_tasks": 4,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 4,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 20,
+        "confirmed_calls": 20,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 131393,
+          "completion_tokens": 5827,
+          "total_tokens": 137220,
+          "prompt_cache_hit_tokens": 101376,
+          "prompt_cache_miss_tokens": 30017
+        },
+        "estimated_confirmed_yuan": 0.05535252,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "budget_exhausted": 1,
+          "verification_unconfirmed": 3
+        }
+      }
+    },
+    "executablebooks/mdurl": {
+      "frozen_tasks": 2,
+      "paired": {
+        "both_fixed": 1,
+        "baseline_only": 1,
+        "agent_only": 0,
+        "neither_fixed": 0,
+        "incomplete_or_unrun": 0,
+        "tasks": 2
+      },
+      "baseline": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 2,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 1.0,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24912,
+          "completion_tokens": 4444,
+          "total_tokens": 29356,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 24912
+        },
+        "estimated_confirmed_yuan": 0.042688,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {}
+      },
+      "agent": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.5,
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 91024,
+          "completion_tokens": 1674,
+          "total_tokens": 92698,
+          "prompt_cache_hit_tokens": 60544,
+          "prompt_cache_miss_tokens": 30480
+        },
+        "estimated_confirmed_yuan": 0.03838688,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "verification_unconfirmed": 1
+        }
+      }
+    },
+    "facelessuser/bracex": {
+      "frozen_tasks": 1,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 0,
+        "agent_only": 0,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 1
+      },
+      "baseline": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 16585,
+          "completion_tokens": 4096,
+          "total_tokens": 20681,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 16585
+        },
+        "estimated_confirmed_yuan": 0.032969,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "output_budget_exhausted": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 18410,
+          "completion_tokens": 107,
+          "total_tokens": 18517,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 17770
+        },
+        "estimated_confirmed_yuan": 0.0182108,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "budget_exhausted": 1
+        }
+      }
+    },
+    "icholy/durationpy": {
+      "frozen_tasks": 6,
+      "paired": {
+        "both_fixed": 3,
+        "baseline_only": 1,
+        "agent_only": 0,
+        "neither_fixed": 2,
+        "incomplete_or_unrun": 0,
+        "tasks": 6
+      },
+      "baseline": {
+        "eligible_tasks": 6,
+        "attempted_tasks": 6,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 6,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 4,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.6666666666666666,
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 10307,
+          "completion_tokens": 8205,
+          "total_tokens": 18512,
+          "prompt_cache_hit_tokens": 3584,
+          "prompt_cache_miss_tokens": 6723
+        },
+        "estimated_confirmed_yuan": 0.03961468,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 2
+        }
+      },
+      "agent": {
+        "eligible_tasks": 6,
+        "attempted_tasks": 6,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 6,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 3,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.5,
+        "dispatched_calls": 15,
+        "confirmed_calls": 15,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 56125,
+          "completion_tokens": 8764,
+          "total_tokens": 64889,
+          "prompt_cache_hit_tokens": 28928,
+          "prompt_cache_miss_tokens": 27197
+        },
+        "estimated_confirmed_yuan": 0.06283156,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 2,
+          "verification_unconfirmed": 1
+        }
+      }
+    },
+    "konradhalas/dacite": {
+      "frozen_tasks": 2,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 0,
+        "agent_only": 1,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 2
+      },
+      "baseline": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 19846,
+          "completion_tokens": 5181,
+          "total_tokens": 25027,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 19846
+        },
+        "estimated_confirmed_yuan": 0.04057,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1,
+          "unauthorized_or_invalid_patch_rejected": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.5,
+        "dispatched_calls": 9,
+        "confirmed_calls": 9,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 129041,
+          "completion_tokens": 3778,
+          "total_tokens": 132819,
+          "prompt_cache_hit_tokens": 98560,
+          "prompt_cache_miss_tokens": 30481
+        },
+        "estimated_confirmed_yuan": 0.0475642,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1
+        }
+      }
+    },
+    "mewwts/addict": {
+      "frozen_tasks": 2,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 1,
+        "agent_only": 0,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 2
+      },
+      "baseline": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.5,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6383,
+          "completion_tokens": 3286,
+          "total_tokens": 9669,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 6383
+        },
+        "estimated_confirmed_yuan": 0.019527,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "unauthorized_or_invalid_patch_rejected": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 32368,
+          "completion_tokens": 3481,
+          "total_tokens": 35849,
+          "prompt_cache_hit_tokens": 19968,
+          "prompt_cache_miss_tokens": 12400
+        },
+        "estimated_confirmed_yuan": 0.02672336,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 2
+        }
+      }
+    },
+    "micktwomey/pyiso8601": {
+      "frozen_tasks": 4,
+      "paired": {
+        "both_fixed": 2,
+        "baseline_only": 0,
+        "agent_only": 1,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 4
+      },
+      "baseline": {
+        "eligible_tasks": 4,
+        "attempted_tasks": 4,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 4,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 2,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.5,
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 15486,
+          "completion_tokens": 7080,
+          "total_tokens": 22566,
+          "prompt_cache_hit_tokens": 2944,
+          "prompt_cache_miss_tokens": 12542
+        },
+        "estimated_confirmed_yuan": 0.04092088,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1,
+          "unauthorized_or_invalid_patch_rejected": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 4,
+        "attempted_tasks": 4,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 4,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 3,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.75,
+        "dispatched_calls": 8,
+        "confirmed_calls": 8,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 51156,
+          "completion_tokens": 6914,
+          "total_tokens": 58070,
+          "prompt_cache_hit_tokens": 20608,
+          "prompt_cache_miss_tokens": 30548
+        },
+        "estimated_confirmed_yuan": 0.05861616,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1
+        }
+      }
+    },
+    "msiemens/tinydb": {
+      "frozen_tasks": 7,
+      "paired": {
+        "both_fixed": 1,
+        "baseline_only": 0,
+        "agent_only": 0,
+        "neither_fixed": 6,
+        "incomplete_or_unrun": 0,
+        "tasks": 7
+      },
+      "baseline": {
+        "eligible_tasks": 7,
+        "attempted_tasks": 7,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 7,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.14285714285714285,
+        "dispatched_calls": 7,
+        "confirmed_calls": 7,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 173636,
+          "completion_tokens": 26006,
+          "total_tokens": 199642,
+          "prompt_cache_hit_tokens": 12800,
+          "prompt_cache_miss_tokens": 160836
+        },
+        "estimated_confirmed_yuan": 0.265116,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "output_budget_exhausted": 6
+        }
+      },
+      "agent": {
+        "eligible_tasks": 7,
+        "attempted_tasks": 7,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 7,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.14285714285714285,
+        "dispatched_calls": 28,
+        "confirmed_calls": 28,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 418832,
+          "completion_tokens": 8244,
+          "total_tokens": 427076,
+          "prompt_cache_hit_tokens": 303744,
+          "prompt_cache_miss_tokens": 115088
+        },
+        "estimated_confirmed_yuan": 0.15413888,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "budget_exhausted": 4,
+          "patch_failed_tests": 1,
+          "verification_unconfirmed": 1
+        }
+      }
+    },
+    "nficano/humps": {
+      "frozen_tasks": 2,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 2,
+        "agent_only": 0,
+        "neither_fixed": 0,
+        "incomplete_or_unrun": 0,
+        "tasks": 2
+      },
+      "baseline": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 2,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 1.0,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 9361,
+          "completion_tokens": 3694,
+          "total_tokens": 13055,
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 7441
+        },
+        "estimated_confirmed_yuan": 0.0222554,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {}
+      },
+      "agent": {
+        "eligible_tasks": 2,
+        "attempted_tasks": 2,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 2,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 8,
+        "confirmed_calls": 8,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 76603,
+          "completion_tokens": 3843,
+          "total_tokens": 80446,
+          "prompt_cache_hit_tokens": 52480,
+          "prompt_cache_miss_tokens": 24123
+        },
+        "estimated_confirmed_yuan": 0.0405446,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 2
+        }
+      }
+    },
+    "python-hyper/uritemplate": {
+      "frozen_tasks": 3,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 1,
+        "agent_only": 0,
+        "neither_fixed": 2,
+        "incomplete_or_unrun": 0,
+        "tasks": 3
+      },
+      "baseline": {
+        "eligible_tasks": 3,
+        "attempted_tasks": 3,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 3,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 1,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.3333333333333333,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 25236,
+          "completion_tokens": 9841,
+          "total_tokens": 35077,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 25236
+        },
+        "estimated_confirmed_yuan": 0.0646,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1,
+          "unauthorized_or_invalid_patch_rejected": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 3,
+        "attempted_tasks": 3,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 3,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 17,
+        "confirmed_calls": 17,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 184042,
+          "completion_tokens": 7511,
+          "total_tokens": 191553,
+          "prompt_cache_hit_tokens": 145024,
+          "prompt_cache_miss_tokens": 39018
+        },
+        "estimated_confirmed_yuan": 0.07196248,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "budget_exhausted": 1,
+          "patch_failed_tests": 2
+        }
+      }
+    },
+    "sgillies/affine": {
+      "frozen_tasks": 1,
+      "paired": {
+        "both_fixed": 0,
+        "baseline_only": 0,
+        "agent_only": 0,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 1
+      },
+      "baseline": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 7779,
+          "completion_tokens": 4096,
+          "total_tokens": 11875,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 7779
+        },
+        "estimated_confirmed_yuan": 0.024163,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "output_budget_exhausted": 1
+        }
+      },
+      "agent": {
+        "eligible_tasks": 1,
+        "attempted_tasks": 1,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 1,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 0,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.0,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 16256,
+          "completion_tokens": 2700,
+          "total_tokens": 18956,
+          "prompt_cache_hit_tokens": 10240,
+          "prompt_cache_miss_tokens": 6016
+        },
+        "estimated_confirmed_yuan": 0.0170208,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1
+        }
+      }
+    },
+    "toumorokoshi/deepmerge": {
+      "frozen_tasks": 7,
+      "paired": {
+        "both_fixed": 5,
+        "baseline_only": 0,
+        "agent_only": 1,
+        "neither_fixed": 1,
+        "incomplete_or_unrun": 0,
+        "tasks": 7
+      },
+      "baseline": {
+        "eligible_tasks": 7,
+        "attempted_tasks": 7,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 7,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 5,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.7142857142857143,
+        "dispatched_calls": 7,
+        "confirmed_calls": 7,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 48272,
+          "completion_tokens": 4359,
+          "total_tokens": 52631,
+          "prompt_cache_hit_tokens": 3200,
+          "prompt_cache_miss_tokens": 45072
+        },
+        "estimated_confirmed_yuan": 0.062572,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 2
+        }
+      },
+      "agent": {
+        "eligible_tasks": 7,
+        "attempted_tasks": 7,
+        "not_run_tasks": 0,
+        "dispatched_tasks": 7,
+        "zero_dispatch_tasks": 0,
+        "fixed_tasks": 6,
+        "unknown_tasks": 0,
+        "repair_rate_frozen": 0.8571428571428571,
+        "dispatched_calls": 23,
+        "confirmed_calls": 23,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 169627,
+          "completion_tokens": 6412,
+          "total_tokens": 176039,
+          "prompt_cache_hit_tokens": 120064,
+          "prompt_cache_miss_tokens": 49563
+        },
+        "estimated_confirmed_yuan": 0.07761228,
+        "unresolved_reserved_yuan": 0.0,
+        "failure_categories": {
+          "patch_failed_tests": 1
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "addict-302c8ae249",
+      "repository": "mewwts/addict",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 2313,
+          "completion_tokens": 1023,
+          "total_tokens": 3336,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 2313
+        },
+        "estimated_confirmed_yuan": 0.006405,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 46,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 13347,
+          "completion_tokens": 1208,
+          "total_tokens": 14555,
+          "prompt_cache_hit_tokens": 7936,
+          "prompt_cache_miss_tokens": 5411
+        },
+        "estimated_confirmed_yuan": 0.01040172,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 46,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "baseline_only"
+    },
+    {
+      "case": "addict-aef31926d5",
+      "repository": "mewwts/addict",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "unauthorized_or_invalid_patch_rejected",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 4070,
+          "completion_tokens": 2263,
+          "total_tokens": 6333,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 4070
+        },
+        "estimated_confirmed_yuan": 0.013122,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 19021,
+          "completion_tokens": 2273,
+          "total_tokens": 21294,
+          "prompt_cache_hit_tokens": 12032,
+          "prompt_cache_miss_tokens": 6989
+        },
+        "estimated_confirmed_yuan": 0.01632164,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 67,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 17,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "affine-3d1a493ae0",
+      "repository": "sgillies/affine",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 7779,
+          "completion_tokens": 4096,
+          "total_tokens": 11875,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 7779
+        },
+        "estimated_confirmed_yuan": 0.024163,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 16256,
+          "completion_tokens": 2700,
+          "total_tokens": 18956,
+          "prompt_cache_hit_tokens": 10240,
+          "prompt_cache_miss_tokens": 6016
+        },
+        "estimated_confirmed_yuan": 0.0170208,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 62,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 39,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "bracex-159987a134",
+      "repository": "facelessuser/bracex",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 16585,
+          "completion_tokens": 4096,
+          "total_tokens": 20681,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 16585
+        },
+        "estimated_confirmed_yuan": 0.032969,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 18410,
+          "completion_tokens": 107,
+          "total_tokens": 18517,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 17770
+        },
+        "estimated_confirmed_yuan": 0.0182108,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "dacite-3e122e9b45",
+      "repository": "konradhalas/dacite",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 9942,
+          "completion_tokens": 1794,
+          "total_tokens": 11736,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 9942
+        },
+        "estimated_confirmed_yuan": 0.017118,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 197,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 37821,
+          "completion_tokens": 1858,
+          "total_tokens": 39679,
+          "prompt_cache_hit_tokens": 24192,
+          "prompt_cache_miss_tokens": 13629
+        },
+        "estimated_confirmed_yuan": 0.02154484,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 197,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "agent_only"
+    },
+    {
+      "case": "dacite-fb481a7e37",
+      "repository": "konradhalas/dacite",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "unauthorized_or_invalid_patch_rejected",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 9904,
+          "completion_tokens": 3387,
+          "total_tokens": 13291,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 9904
+        },
+        "estimated_confirmed_yuan": 0.023452,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 91220,
+          "completion_tokens": 1920,
+          "total_tokens": 93140,
+          "prompt_cache_hit_tokens": 74368,
+          "prompt_cache_miss_tokens": 16852
+        },
+        "estimated_confirmed_yuan": 0.02601936,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 6
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 189,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "deepmerge-24aac28779",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6561,
+          "completion_tokens": 775,
+          "total_tokens": 7336,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 6561
+        },
+        "estimated_confirmed_yuan": 0.009661,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 53,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24943,
+          "completion_tokens": 1039,
+          "total_tokens": 25982,
+          "prompt_cache_hit_tokens": 18176,
+          "prompt_cache_miss_tokens": 6767
+        },
+        "estimated_confirmed_yuan": 0.01128652,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 4
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 53,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "deepmerge-35bc74d91e",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6536,
+          "completion_tokens": 824,
+          "total_tokens": 7360,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 5512
+        },
+        "estimated_confirmed_yuan": 0.00882848,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 56,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 17982,
+          "completion_tokens": 1015,
+          "total_tokens": 18997,
+          "prompt_cache_hit_tokens": 11648,
+          "prompt_cache_miss_tokens": 6334
+        },
+        "estimated_confirmed_yuan": 0.01062696,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 56,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "deepmerge-6cd8d9d4a0",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 5611,
+          "completion_tokens": 451,
+          "total_tokens": 6062,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 4971
+        },
+        "estimated_confirmed_yuan": 0.0067878,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 35,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 12535,
+          "completion_tokens": 814,
+          "total_tokens": 13349,
+          "prompt_cache_hit_tokens": 8448,
+          "prompt_cache_miss_tokens": 4087
+        },
+        "estimated_confirmed_yuan": 0.00751196,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 35,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "deepmerge-c6cd3521f6",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 7848,
+          "completion_tokens": 465,
+          "total_tokens": 8313,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 6952
+        },
+        "estimated_confirmed_yuan": 0.00882992,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 42,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 22114,
+          "completion_tokens": 730,
+          "total_tokens": 22844,
+          "prompt_cache_hit_tokens": 14208,
+          "prompt_cache_miss_tokens": 7906
+        },
+        "estimated_confirmed_yuan": 0.01111016,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 42,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "deepmerge-d180db5850",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 5423,
+          "completion_tokens": 432,
+          "total_tokens": 5855,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 5423
+        },
+        "estimated_confirmed_yuan": 0.007151,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 34,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 7655,
+          "completion_tokens": 572,
+          "total_tokens": 8227,
+          "prompt_cache_hit_tokens": 3840,
+          "prompt_cache_miss_tokens": 3815
+        },
+        "estimated_confirmed_yuan": 0.0061798,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 34,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "deepmerge-f730bf3c86",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 11451,
+          "completion_tokens": 1172,
+          "total_tokens": 12623,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 10811
+        },
+        "estimated_confirmed_yuan": 0.0155118,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 85,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 7,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 5,
+        "confirmed_calls": 5,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 71843,
+          "completion_tokens": 1572,
+          "total_tokens": 73415,
+          "prompt_cache_hit_tokens": 55808,
+          "prompt_cache_miss_tokens": 16035
+        },
+        "estimated_confirmed_yuan": 0.02343916,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 5
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 85,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 16,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "deepmerge-fb716b6a2f",
+      "repository": "toumorokoshi/deepmerge",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 4842,
+          "completion_tokens": 240,
+          "total_tokens": 5082,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 4842
+        },
+        "estimated_confirmed_yuan": 0.005802,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 19,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 12555,
+          "completion_tokens": 670,
+          "total_tokens": 13225,
+          "prompt_cache_hit_tokens": 7936,
+          "prompt_cache_miss_tokens": 4619
+        },
+        "estimated_confirmed_yuan": 0.00745772,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 19,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "agent_only"
+    },
+    {
+      "case": "durationpy-81f9067dd0",
+      "repository": "icholy/durationpy",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 1728,
+          "completion_tokens": 1298,
+          "total_tokens": 3026,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1728
+        },
+        "estimated_confirmed_yuan": 0.00692,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 5,
+        "confirmed_calls": 5,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 23781,
+          "completion_tokens": 1617,
+          "total_tokens": 25398,
+          "prompt_cache_hit_tokens": 18048,
+          "prompt_cache_miss_tokens": 5733
+        },
+        "estimated_confirmed_yuan": 0.01256196,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 5
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "durationpy-861e777404",
+      "repository": "icholy/durationpy",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 1561,
+          "completion_tokens": 1257,
+          "total_tokens": 2818,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1305
+        },
+        "estimated_confirmed_yuan": 0.00633812,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 5751,
+          "completion_tokens": 1285,
+          "total_tokens": 7036,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 3575
+        },
+        "estimated_confirmed_yuan": 0.00875852,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "baseline_only"
+    },
+    {
+      "case": "durationpy-864bb2b744",
+      "repository": "icholy/durationpy",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 1789,
+          "completion_tokens": 1560,
+          "total_tokens": 3349,
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 509
+        },
+        "estimated_confirmed_yuan": 0.0067746,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6762,
+          "completion_tokens": 1452,
+          "total_tokens": 8214,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 4586
+        },
+        "estimated_confirmed_yuan": 0.01043752,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "durationpy-8b0a06edbd",
+      "repository": "icholy/durationpy",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 1659,
+          "completion_tokens": 1253,
+          "total_tokens": 2912,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1275
+        },
+        "estimated_confirmed_yuan": 0.00629468,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6043,
+          "completion_tokens": 1309,
+          "total_tokens": 7352,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 3867
+        },
+        "estimated_confirmed_yuan": 0.00914652,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "durationpy-af49d1c606",
+      "repository": "icholy/durationpy",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 1738,
+          "completion_tokens": 1401,
+          "total_tokens": 3139,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 1098
+        },
+        "estimated_confirmed_yuan": 0.0067148,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6406,
+          "completion_tokens": 1560,
+          "total_tokens": 7966,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 4230
+        },
+        "estimated_confirmed_yuan": 0.01051352,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 2,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "durationpy-c459391704",
+      "repository": "icholy/durationpy",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 1832,
+          "completion_tokens": 1436,
+          "total_tokens": 3268,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 808
+        },
+        "estimated_confirmed_yuan": 0.00657248,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 3,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 7382,
+          "completion_tokens": 1541,
+          "total_tokens": 8923,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 5206
+        },
+        "estimated_confirmed_yuan": 0.01141352,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 2,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "SyntaxError"
+          ]
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "humps-2a462a7e40",
+      "repository": "nficano/humps",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 4554,
+          "completion_tokens": 1837,
+          "total_tokens": 6391,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 4554
+        },
+        "estimated_confirmed_yuan": 0.011902,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 76,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 5,
+        "confirmed_calls": 5,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 48611,
+          "completion_tokens": 2040,
+          "total_tokens": 50651,
+          "prompt_cache_hit_tokens": 35968,
+          "prompt_cache_miss_tokens": 12643
+        },
+        "estimated_confirmed_yuan": 0.02152236,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 5
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 76,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 10,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "baseline_only"
+    },
+    {
+      "case": "humps-d71bf416de",
+      "repository": "nficano/humps",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 4807,
+          "completion_tokens": 1857,
+          "total_tokens": 6664,
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 2887
+        },
+        "estimated_confirmed_yuan": 0.0103534,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 77,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 27992,
+          "completion_tokens": 1803,
+          "total_tokens": 29795,
+          "prompt_cache_hit_tokens": 16512,
+          "prompt_cache_miss_tokens": 11480
+        },
+        "estimated_confirmed_yuan": 0.01902224,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 77,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 34,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "baseline_only"
+    },
+    {
+      "case": "mccabe-a0b780e37c",
+      "repository": "PyCQA/mccabe",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 3353,
+          "completion_tokens": 2768,
+          "total_tokens": 6121,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3353
+        },
+        "estimated_confirmed_yuan": 0.014425,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 11,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 8254,
+          "completion_tokens": 299,
+          "total_tokens": 8553,
+          "prompt_cache_hit_tokens": 5376,
+          "prompt_cache_miss_tokens": 2878
+        },
+        "estimated_confirmed_yuan": 0.00418152,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 2,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "IndentationError"
+          ]
+        }
+      },
+      "paired_outcome": "baseline_only"
+    },
+    {
+      "case": "mdurl-26aa23b513",
+      "repository": "executablebooks/mdurl",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 12491,
+          "completion_tokens": 3233,
+          "total_tokens": 15724,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 12491
+        },
+        "estimated_confirmed_yuan": 0.025423,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 187,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 62590,
+          "completion_tokens": 304,
+          "total_tokens": 62894,
+          "prompt_cache_hit_tokens": 46592,
+          "prompt_cache_miss_tokens": 15998
+        },
+        "estimated_confirmed_yuan": 0.01814584,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 4
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 2,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "NameError"
+          ]
+        }
+      },
+      "paired_outcome": "baseline_only"
+    },
+    {
+      "case": "mdurl-41ae21bae1",
+      "repository": "executablebooks/mdurl",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 12421,
+          "completion_tokens": 1211,
+          "total_tokens": 13632,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 12421
+        },
+        "estimated_confirmed_yuan": 0.017265,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 188,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 28434,
+          "completion_tokens": 1370,
+          "total_tokens": 29804,
+          "prompt_cache_hit_tokens": 13952,
+          "prompt_cache_miss_tokens": 14482
+        },
+        "estimated_confirmed_yuan": 0.02024104,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 188,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "multimethod-34de4c9f15",
+      "repository": "coady/multimethod",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 6116,
+          "completion_tokens": 4096,
+          "total_tokens": 10212,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 6116
+        },
+        "estimated_confirmed_yuan": 0.0225,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 5,
+        "confirmed_calls": 5,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 22522,
+          "completion_tokens": 551,
+          "total_tokens": 23073,
+          "prompt_cache_hit_tokens": 17664,
+          "prompt_cache_miss_tokens": 4858
+        },
+        "estimated_confirmed_yuan": 0.00741528,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 5
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 2,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "IndentationError"
+          ]
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "multimethod-8196b7604b",
+      "repository": "coady/multimethod",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 5879,
+          "completion_tokens": 4096,
+          "total_tokens": 9975,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 5879
+        },
+        "estimated_confirmed_yuan": 0.022263,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 8,
+        "confirmed_calls": 8,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 65576,
+          "completion_tokens": 2754,
+          "total_tokens": 68330,
+          "prompt_cache_hit_tokens": 55168,
+          "prompt_cache_miss_tokens": 10408
+        },
+        "estimated_confirmed_yuan": 0.02252736,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 8
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "multimethod-c39221c471",
+      "repository": "coady/multimethod",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 5870,
+          "completion_tokens": 4096,
+          "total_tokens": 9966,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 5870
+        },
+        "estimated_confirmed_yuan": 0.022254,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 29149,
+          "completion_tokens": 635,
+          "total_tokens": 29784,
+          "prompt_cache_hit_tokens": 19328,
+          "prompt_cache_miss_tokens": 9821
+        },
+        "estimated_confirmed_yuan": 0.01274756,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 4
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 2,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "IndentationError"
+          ]
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "multimethod-e34ff7361c",
+      "repository": "coady/multimethod",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 5980,
+          "completion_tokens": 4096,
+          "total_tokens": 10076,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 5980
+        },
+        "estimated_confirmed_yuan": 0.022364,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 14146,
+          "completion_tokens": 1887,
+          "total_tokens": 16033,
+          "prompt_cache_hit_tokens": 9216,
+          "prompt_cache_miss_tokens": 4930
+        },
+        "estimated_confirmed_yuan": 0.01266232,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 2,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "ImportError"
+          ]
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "pyiso8601-81ff287384",
+      "repository": "micktwomey/pyiso8601",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 3109,
+          "completion_tokens": 1732,
+          "total_tokens": 4841,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3109
+        },
+        "estimated_confirmed_yuan": 0.010037,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 25,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 10530,
+          "completion_tokens": 1668,
+          "total_tokens": 12198,
+          "prompt_cache_hit_tokens": 3968,
+          "prompt_cache_miss_tokens": 6562
+        },
+        "estimated_confirmed_yuan": 0.01331336,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 25,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "pyiso8601-b6ca8b0740",
+      "repository": "micktwomey/pyiso8601",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "unauthorized_or_invalid_patch_rejected",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 3767,
+          "completion_tokens": 1778,
+          "total_tokens": 5545,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 3639
+        },
+        "estimated_confirmed_yuan": 0.01075356,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 11276,
+          "completion_tokens": 1791,
+          "total_tokens": 13067,
+          "prompt_cache_hit_tokens": 5120,
+          "prompt_cache_miss_tokens": 6156
+        },
+        "estimated_confirmed_yuan": 0.0134224,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 37,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "agent_only"
+    },
+    {
+      "case": "pyiso8601-d724fec9ab",
+      "repository": "micktwomey/pyiso8601",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 4177,
+          "completion_tokens": 1778,
+          "total_tokens": 5955,
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 2897
+        },
+        "estimated_confirmed_yuan": 0.0100346,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 36,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 13342,
+          "completion_tokens": 1711,
+          "total_tokens": 15053,
+          "prompt_cache_hit_tokens": 5504,
+          "prompt_cache_miss_tokens": 7838
+        },
+        "estimated_confirmed_yuan": 0.01479208,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 36,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "pyiso8601-dc7f577cff",
+      "repository": "micktwomey/pyiso8601",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 4433,
+          "completion_tokens": 1792,
+          "total_tokens": 6225,
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 2897
+        },
+        "estimated_confirmed_yuan": 0.01009572,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 36,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 16008,
+          "completion_tokens": 1744,
+          "total_tokens": 17752,
+          "prompt_cache_hit_tokens": 6016,
+          "prompt_cache_miss_tokens": 9992
+        },
+        "estimated_confirmed_yuan": 0.01708832,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 36,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 9,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tinydb-19066e0313",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24200,
+          "completion_tokens": 1430,
+          "total_tokens": 25630,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 24200
+        },
+        "estimated_confirmed_yuan": 0.02992,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 223,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 1
+        }
+      },
+      "agent": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 2,
+        "confirmed_calls": 2,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 26995,
+          "completion_tokens": 1519,
+          "total_tokens": 28514,
+          "prompt_cache_hit_tokens": 12288,
+          "prompt_cache_miss_tokens": 14707
+        },
+        "estimated_confirmed_yuan": 0.02102876,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 2
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 223,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 1
+        }
+      },
+      "paired_outcome": "both_fixed"
+    },
+    {
+      "case": "tinydb-6d7c4fc3e0",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24898,
+          "completion_tokens": 4096,
+          "total_tokens": 28994,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 24898
+        },
+        "estimated_confirmed_yuan": 0.041282,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 60678,
+          "completion_tokens": 4037,
+          "total_tokens": 64715,
+          "prompt_cache_hit_tokens": 44160,
+          "prompt_cache_miss_tokens": 16518
+        },
+        "estimated_confirmed_yuan": 0.0335492,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 4
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 228,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 7,
+          "skipped": 1
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tinydb-717616bc3a",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24717,
+          "completion_tokens": 4096,
+          "total_tokens": 28813,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 24717
+        },
+        "estimated_confirmed_yuan": 0.041101,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "verification_unconfirmed",
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 84169,
+          "completion_tokens": 1470,
+          "total_tokens": 85639,
+          "prompt_cache_hit_tokens": 68608,
+          "prompt_cache_miss_tokens": 15561
+        },
+        "estimated_confirmed_yuan": 0.02281316,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 6
+        },
+        "verification": {
+          "passed": false,
+          "complete": false,
+          "exit_code": 4,
+          "tests_run": 0,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0,
+          "observed_exception_types": [
+            "SyntaxError"
+          ]
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tinydb-811910ccf6",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 25546,
+          "completion_tokens": 4096,
+          "total_tokens": 29642,
+          "prompt_cache_hit_tokens": 4608,
+          "prompt_cache_miss_tokens": 20938
+        },
+        "estimated_confirmed_yuan": 0.03741416,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 45806,
+          "completion_tokens": 219,
+          "total_tokens": 46025,
+          "prompt_cache_hit_tokens": 29184,
+          "prompt_cache_miss_tokens": 16622
+        },
+        "estimated_confirmed_yuan": 0.01808168,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tinydb-bd034d0e95",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24560,
+          "completion_tokens": 4096,
+          "total_tokens": 28656,
+          "prompt_cache_hit_tokens": 3328,
+          "prompt_cache_miss_tokens": 21232
+        },
+        "estimated_confirmed_yuan": 0.03768256,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 5,
+        "confirmed_calls": 5,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 78313,
+          "completion_tokens": 419,
+          "total_tokens": 78732,
+          "prompt_cache_hit_tokens": 61440,
+          "prompt_cache_miss_tokens": 16873
+        },
+        "estimated_confirmed_yuan": 0.0197778,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 5
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tinydb-e83efcdf7d",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 24661,
+          "completion_tokens": 4096,
+          "total_tokens": 28757,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 24533
+        },
+        "estimated_confirmed_yuan": 0.04091956,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 62032,
+          "completion_tokens": 256,
+          "total_tokens": 62288,
+          "prompt_cache_hit_tokens": 44416,
+          "prompt_cache_miss_tokens": 17616
+        },
+        "estimated_confirmed_yuan": 0.01952832,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 4
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tinydb-f296847b24",
+      "repository": "msiemens/tinydb",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "output_budget_exhausted",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 25054,
+          "completion_tokens": 4096,
+          "total_tokens": 29150,
+          "prompt_cache_hit_tokens": 4736,
+          "prompt_cache_miss_tokens": 20318
+        },
+        "estimated_confirmed_yuan": 0.03679672,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 4,
+        "confirmed_calls": 4,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 60839,
+          "completion_tokens": 324,
+          "total_tokens": 61163,
+          "prompt_cache_hit_tokens": 43648,
+          "prompt_cache_miss_tokens": 17191
+        },
+        "estimated_confirmed_yuan": 0.01935996,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 4
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "tokenize-rt-cb7836bd8c",
+      "repository": "asottile/tokenize-rt",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "invalid_model_response",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 3436,
+          "completion_tokens": 1689,
+          "total_tokens": 5125,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3436
+        },
+        "estimated_confirmed_yuan": 0.010192,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "unauthorized_or_invalid_patch_rejected",
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 50649,
+          "completion_tokens": 7213,
+          "total_tokens": 57862,
+          "prompt_cache_hit_tokens": 41472,
+          "prompt_cache_miss_tokens": 9177
+        },
+        "estimated_confirmed_yuan": 0.03885844,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 6
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "uritemplate-9a3307e54b",
+      "repository": "python-hyper/uritemplate",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 9404,
+          "completion_tokens": 3688,
+          "total_tokens": 13092,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 9404
+        },
+        "estimated_confirmed_yuan": 0.024156,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 58,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 6,
+        "confirmed_calls": 6,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 59544,
+          "completion_tokens": 3729,
+          "total_tokens": 63273,
+          "prompt_cache_hit_tokens": 47232,
+          "prompt_cache_miss_tokens": 12312
+        },
+        "estimated_confirmed_yuan": 0.02817264,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 6
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 58,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 4,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "uritemplate-abb1308fa8",
+      "repository": "python-hyper/uritemplate",
+      "baseline": {
+        "result": "failed",
+        "failure_category": "unauthorized_or_invalid_patch_rejected",
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 7810,
+          "completion_tokens": 3063,
+          "total_tokens": 10873,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 7810
+        },
+        "estimated_confirmed_yuan": 0.020062,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "patch_failed_tests",
+        "dispatched_calls": 3,
+        "confirmed_calls": 3,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 23307,
+          "completion_tokens": 3151,
+          "total_tokens": 26458,
+          "prompt_cache_hit_tokens": 13312,
+          "prompt_cache_miss_tokens": 9995
+        },
+        "estimated_confirmed_yuan": 0.02286524,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 3
+        },
+        "verification": {
+          "passed": false,
+          "complete": true,
+          "exit_code": 1,
+          "tests_run": 60,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "paired_outcome": "neither_fixed"
+    },
+    {
+      "case": "uritemplate-afe23f8a58",
+      "repository": "python-hyper/uritemplate",
+      "baseline": {
+        "result": "succeeded",
+        "failure_category": null,
+        "dispatched_calls": 1,
+        "confirmed_calls": 1,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 8022,
+          "completion_tokens": 3090,
+          "total_tokens": 11112,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 8022
+        },
+        "estimated_confirmed_yuan": 0.020382,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 1
+        },
+        "verification": {
+          "passed": true,
+          "complete": true,
+          "exit_code": 0,
+          "tests_run": 61,
+          "timed_out": false,
+          "truncated": false,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "agent": {
+        "result": "failed",
+        "failure_category": "budget_exhausted",
+        "dispatched_calls": 8,
+        "confirmed_calls": 8,
+        "unknown_calls": 0,
+        "usage": {
+          "prompt_tokens": 101191,
+          "completion_tokens": 631,
+          "total_tokens": 101822,
+          "prompt_cache_hit_tokens": 84480,
+          "prompt_cache_miss_tokens": 16711
+        },
+        "estimated_confirmed_yuan": 0.0209246,
+        "unresolved_reserved_yuan": 0.0,
+        "reported_models": {
+          "deepseek-flash": 8
+        }
+      },
+      "paired_outcome": "baseline_only"
+    }
+  ],
+  "measurement": {
+    "completed_date_local": "2026-11-28",
+    "approval_actor": "benchmark script",
+    "success_criterion": "passed frozen upstream tests with unchanged collection and skip counts",
+    "tariff_basis": "confirmed API usage and published per-token rates; not an account invoice",
+    "runs_per_method_per_case": 1
+  }
+}

@@ -23,6 +23,10 @@ def _pytest(arguments):
             self.collected = 0
             self.nodes = set()
             self.counts = {name: 0 for name in ("passed", "failed", "skipped", "xfailed", "xpassed", "errors")}
+            self.subtests = {"passed": 0, "failed": 0}
+            self.subtest_failures = set()
+            self.top_passed = set()
+            self.top_failed = set()
             self.finished = False
             self.exit_status = None
 
@@ -33,12 +37,24 @@ def _pytest(arguments):
             if report.failed:
                 self.counts["errors"] += 1
 
+        @pytest.hookimpl(trylast=True)
         def pytest_runtest_logreport(self, report):
+            # Subtests are emitted as extra reports for an already collected parent.
+            if isinstance(report, getattr(pytest, "SubtestReport", ())):
+                if report.when != "call" or hasattr(report, "wasxfail") or report.outcome not in self.subtests:
+                    self.counts["errors"] += 1
+                else:
+                    self.subtests[report.outcome] += 1
+                    if report.failed:
+                        self.subtest_failures.add(report.nodeid)
+                return
             self.nodes.add(report.nodeid)
             if report.when == "call":
                 if report.passed:
+                    self.top_passed.add(report.nodeid)
                     self.counts["xpassed" if hasattr(report, "wasxfail") else "passed"] += 1
                 elif report.failed:
+                    self.top_failed.add(report.nodeid)
                     self.counts["failed"] += 1
                 elif report.skipped:
                     self.counts["xfailed" if hasattr(report, "wasxfail") else "skipped"] += 1
@@ -57,13 +73,25 @@ def _pytest(arguments):
     tests = sum(counts[name] for name in ("passed", "failed", "skipped", "xfailed", "xpassed"))
     complete = (recorder.finished and recorder.exit_status == code and code in (0, 1)
         and counts["errors"] == 0 and counts["passed"] + counts["failed"] > 0
-        and tests == recorder.collected == len(recorder.nodes))
-    return code, {"framework": "pytest", "tests": tests, "valid": complete,
-        "passed": code == 0 and counts["passed"] > 0 and counts["failed"] == 0,
-        "failed": counts["failed"], "skipped": counts["skipped"] + counts["xfailed"],
+        and tests == recorder.collected == len(recorder.nodes)
+        and recorder.subtest_failures <= recorder.top_passed | recorder.top_failed)
+    nested_only = len(recorder.subtest_failures - recorder.top_failed)
+    failed = counts["failed"] + nested_only
+    record = {"framework": "pytest", "tests": tests, "valid": complete,
+        "passed": code == 0 and counts["passed"] > 0 and failed == 0,
+        "failed": failed, "subtests": {**recorder.subtests, "nested_only_parents": nested_only}, "skipped": counts["skipped"] + counts["xfailed"],
         "errors": counts["errors"], "framework_returned": True,
         "session_finished": recorder.finished, "exit_code": code,
         "collected": recorder.collected, "reported_nodes": len(recorder.nodes)}
+    # Preserve exact outcomes only for explicitly named, unparameterized nodes.
+    # File/directory suites keep the original bounded footer.
+    selected = arguments[arguments.index("-v") + 1:] if "-v" in arguments else []
+    if (0 < len(selected) <= 8 and all("::" in node for node in selected)
+            and set(selected) == recorder.nodes):
+        failed_nodes = recorder.top_failed | recorder.subtest_failures
+        record["node_outcomes"] = {node: ("failed" if node in failed_nodes else
+            "passed" if node in recorder.top_passed else "skipped") for node in selected}
+    return code, record
 
 
 def _unittest(arguments):

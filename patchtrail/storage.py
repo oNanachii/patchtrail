@@ -26,12 +26,14 @@ TRANSITIONS = {
     "interrupted": {"queued", "verifying", "failed", "cancelled"},
     "succeeded": set(), "failed": set(), "cancelled": set(),
 }
+CURATED_MODES = frozenset({"curated", "curated_fallback"})
 ACTIVE_STATES = {"queued", "diagnosing", "awaiting_approval", "verifying"}
 JSON_FIELDS = {"limits", "checkpoint", "proposal", "result"}
 UPDATE_FIELDS = {"checkpoint", "proposal", "result", "stop_reason"}
 RUN_COLUMNS = (
     "id, task_id, mode, state, version, limits, checkpoint, proposal, result, "
-    "stop_reason, created_at, updated_at"
+    "stop_reason, created_at, updated_at, "
+    "(SELECT visitor_hash FROM curated_owners WHERE run_id = runs.id) AS curated_owner_hash"
 )
 
 
@@ -40,12 +42,29 @@ def _json(value):
                       separators=(",", ":"), allow_nan=False)
 
 
+def validate_replay(row, task_id, mode, limits, visitor_hash):
+    """Match the original request, even if the first transaction chose the scripted fallback."""
+    if visitor_hash is not None and row.get("curated_owner_hash") != visitor_hash:
+        raise StoreConflict("Idempotency key belongs to another visitor")
+    modes = CURATED_MODES if mode in CURATED_MODES else {mode}
+    if row["task_id"] != task_id or row["mode"] not in modes:
+        raise StoreConflict("Idempotency key was already used for a different request")
+    stored_limits = row["limits"]
+    if mode in CURATED_MODES:
+        stored_limits = {k: v for k, v in stored_limits.items() if k != "fallback_reason"}
+        limits = {k: v for k, v in limits.items() if k != "fallback_reason"}
+    if _json(stored_limits) != _json(limits):
+        raise StoreConflict("Idempotency key was already used for different limits")
+
+
 def _now():
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
 def _run(row):
     result = dict(row)
+    if result.get("curated_owner_hash") is None:
+        result.pop("curated_owner_hash", None)
     for field in JSON_FIELDS:
         result[field] = json.loads(result[field]) if result[field] is not None else None
     return result
@@ -94,6 +113,20 @@ class Store:
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS curated_owners (
+                    run_id TEXT PRIMARY KEY REFERENCES runs(id),
+                    visitor_hash TEXT NOT NULL CHECK(length(visitor_hash) = 64)
+                );
+                CREATE TABLE IF NOT EXISTS curated_ip_key (
+                    singleton INTEGER PRIMARY KEY CHECK(singleton = 1),
+                    secret BLOB NOT NULL CHECK(length(secret) = 32)
+                );
+                CREATE TABLE IF NOT EXISTS curated_ip_starts (
+                    ip_hash BLOB NOT NULL CHECK(length(ip_hash) = 32),
+                    started_at REAL NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS curated_starts_by_ip ON curated_ip_starts(ip_hash);
+                CREATE INDEX IF NOT EXISTS curated_starts_by_time ON curated_ip_starts(started_at);
                 CREATE TABLE IF NOT EXISTS events (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     run_id TEXT NOT NULL REFERENCES runs(id),
@@ -118,6 +151,15 @@ class Store:
             if active:
                 query += " WHERE state NOT IN ('succeeded','failed','cancelled')"
             return connection.execute(query).fetchone()[0]
+        finally:
+            connection.close()
+
+    @_serialized_operation
+    def curated_states(self):
+        connection = self._connect()
+        try:
+            return [(row[0], row[1]) for row in
+                    connection.execute("SELECT id, state FROM runs WHERE mode = 'curated'")]
         finally:
             connection.close()
 
@@ -157,25 +199,32 @@ class Store:
         return connection.execute("SELECT * FROM events WHERE id = ?", (cursor.lastrowid,)).fetchone()
 
     @_serialized_operation
-    def create_run(self, task_id: str, mode: str, request_key: str, limits: dict) -> dict:
+    def create_run(self, task_id: str, mode: str, request_key: str, limits: dict, *, visitor_hash=None,
+                   ip_quota=None, demo_peer=None) -> dict:
         if not all(isinstance(value, str) and value for value in (task_id, mode, request_key)):
             raise ValueError("Task, mode and request key must be non-empty strings")
         if not isinstance(limits, dict):
             raise ValueError("Limits must be an object")
-        encoded_limits = _json(limits)
         with self._transaction() as connection:
             previous = connection.execute("SELECT * FROM runs WHERE request_key = ?", (request_key,)).fetchone()
             if previous is not None:
-                if (previous["task_id"], previous["mode"], previous["limits"]) != (task_id, mode, encoded_limits):
-                    raise StoreConflict("Idempotency key was already used for a different request")
                 row = _run(self._find(connection, previous["id"]))
+                validate_replay(row, task_id, mode, limits, visitor_hash)
                 return {**row, "created": False}
+            if mode == "curated" and ip_quota is not None:
+                reason = ip_quota.reserve(connection, demo_peer)
+                if reason is not None:
+                    mode = "curated_fallback"
+                    limits = {**limits, "fallback_reason": reason}
             run_id, timestamp = uuid.uuid4().hex, _now()
             connection.execute(
                 "INSERT INTO runs(id, task_id, mode, request_key, state, limits, created_at, updated_at) "
                 "VALUES (?, ?, ?, ?, 'queued', ?, ?, ?)",
-                (run_id, task_id, mode, request_key, encoded_limits, timestamp, timestamp),
+                (run_id, task_id, mode, request_key, _json(limits), timestamp, timestamp),
             )
+            if visitor_hash is not None:
+                connection.execute("INSERT INTO curated_owners(run_id, visitor_hash) VALUES (?, ?)",
+                                   (run_id, visitor_hash))
             return {**_run(self._find(connection, run_id)), "created": True}
 
     @_serialized_operation

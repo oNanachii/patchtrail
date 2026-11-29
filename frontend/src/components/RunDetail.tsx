@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { demoReason, demoUsageStatus, formatDemoCost } from "../lib/demoLabels";
 import { isCheckResult } from "../lib/checks.js";
 import { formatCount, formatDateTime, formatDuration, formatRelative, parseTime, shortHash } from "../lib/format.js";
 import { runStopReason, TERMINAL } from "../lib/labels.js";
@@ -21,8 +22,9 @@ export type RunActions = {
   downloadFiles?: (run: Run) => Promise<void>;
 };
 
-export function RunDetail({ run, events, error, tasks, health, now, actions, focusKey }: {
+export function RunDetail({ onScripted, run, events, error, tasks, health, now, actions, focusKey }: {
   run: Run;
+  onScripted?: (selection: {task_id: string; mode: "demo"}) => void;
   events: RunEvent[];
   error: Described | null;
   tasks: Task[] | null;
@@ -41,7 +43,7 @@ export function RunDetail({ run, events, error, tasks, health, now, actions, foc
 
   const created = parseTime(run.created_at);
   const updated = parseTime(run.updated_at);
-  const cancellable = !TERMINAL.has(run.state);
+  const cancellable = !TERMINAL.has(run.state) && run.can_control !== false;
   const check = isCheckResult(run.result) ? run.result as CheckResultData : null;
   const filesReady = run.state === "succeeded" && check?.passed === true;
 
@@ -72,7 +74,7 @@ export function RunDetail({ run, events, error, tasks, health, now, actions, foc
             try { await actions.downloadPatch?.(run); setDownload({ busy: false, error: null }); }
             catch (caught) { setDownload({ busy: false, error: caught as Described }); }
           }}>下载提案 .diff</button>}
-          {run.state === "interrupted" && (
+          {run.state === "interrupted" && run.can_control !== false && (run.public_demo_kind !== "curated" || run.proposal) && (
             <button type="button" className="button button-primary" onClick={() => setDialog("resume")}>
               <Icon name="resume" size={15} />明确恢复…
             </button>
@@ -101,6 +103,8 @@ export function RunDetail({ run, events, error, tasks, health, now, actions, foc
 
       <ResultSummary run={run} task={task} check={check} filesReady={filesReady} />
       <ModeBanner run={run} events={events} health={health} />
+      {run.scripted_alternative && onScripted && <button className="button" type="button"
+        onClick={() => onScripted(run.scripted_alternative!)}>用同一任务另开脚本演示</button>}
       <StageTrack run={run} events={events} now={now} />
       <NextAction run={run} onResume={() => setDialog("resume")} />
 
@@ -123,8 +127,8 @@ export function RunDetail({ run, events, error, tasks, health, now, actions, foc
         </div>
       </div>
 
-      <CancelDialog open={dialog === "cancel"} run={run} onClose={() => setDialog(null)} onCancel={actions.cancel} />
-      <ResumeDialog open={dialog === "resume"} run={run} onClose={() => setDialog(null)} onResume={actions.resume} />
+      <CancelDialog open={dialog === "cancel" && run.can_control !== false} run={run} onClose={() => setDialog(null)} onCancel={actions.cancel} />
+      <ResumeDialog open={dialog === "resume" && run.can_control !== false} run={run} onClose={() => setDialog(null)} onResume={actions.resume} />
     </article>
   );
 }
@@ -138,7 +142,8 @@ function ResultSummary({ run, task, check, filesReady }: {
   else if (run.state === "verifying") testSummary = "正在独立工作区运行固定测试，结果尚未确认。";
   else if (run.state === "failed") testSummary = reason?.detail ?? "本次运行没有获得通过结果，请查看下方检查记录。";
   else if (run.state === "cancelled") testSummary = "运行已取消，没有生成可交付的修复文件包。";
-  else if (run.state === "interrupted") testSummary = "运行已中断，需要明确恢复后才能继续。";
+  else if (run.state === "interrupted") testSummary = run.public_demo_kind === "curated" && !run.proposal
+    ? "公开模型调查已中断。可另开脚本演示。" : "运行已中断，需要明确恢复后才能继续。";
   return (
     <section className="panel" aria-labelledby="result-summary-title">
       <header className="section-head"><h3 id="result-summary-title"><Icon name="file" />这次修复</h3></header>
@@ -156,6 +161,16 @@ function ResultSummary({ run, task, check, filesReady }: {
 
 function ModeBanner({ run, events, health }: { run: Run; events: RunEvent[]; health: Health | null }) {
   const created = findCreated(events);
+  if (run.public_demo_kind === "curated_fallback") {
+    return <div className="mode-banner is-demo"><Icon name="script" size={16}/>
+      <p><strong>已切换到脚本演示。</strong>{demoReason(run.fallback_reason)}。本次使用预置修复，模型调用为 0。</p></div>;
+  }
+  if (run.public_demo_kind === "curated") {
+    const usage = run.public_demo_usage;
+    return <div className="mode-banner is-live"><Icon name="spark" size={16}/>
+      <p><strong>公开模型演示</strong> · {usage ? <>{usage.calls} 次模型请求 · {formatCount(usage.total_tokens)} 个已确认 token · 用量估价 {formatDemoCost(usage.estimated_yuan)}
+        {demoUsageStatus(usage)}</> : "用量暂未确认"}</p></div>;
+  }
   if (run.mode === "demo") {
     return (
       <div className="mode-banner is-demo">
@@ -193,6 +208,9 @@ function NextAction({ run, onResume }: { run: Run; onResume: () => void }) {
         </Callout>
       );
     case "awaiting_approval":
+      if (run.can_control === false) {
+        return <Callout tone="neutral" icon="gate" title="等待发起访客确认">你可以查看补丁差异和随后产生的测试结果。</Callout>;
+      }
       return (
         <Callout tone="attention" icon="gate" title="需要你：审阅修改，再确认运行测试"
           actions={
@@ -225,6 +243,9 @@ function NextAction({ run, onResume }: { run: Run; onResume: () => void }) {
     case "cancelled":
       return <Callout tone="muted" icon="stop" title="已取消">取消是终态，不能恢复。可以用同一任务新建一次运行。</Callout>;
     case "interrupted": {
+      if (run.can_control === false || (run.public_demo_kind === "curated" && !run.proposal)) {
+        return <Callout tone="warning" icon="alert" title="公开模型演示已中断">已保留本次请求的用量记录。</Callout>;
+      }
       const unknown = run.checkpoint.unconfirmed_model_request;
       return (
         <Callout tone="warning" icon="alert" title={reason?.title ?? "运行已中断"}

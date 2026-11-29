@@ -8,15 +8,18 @@ import secrets
 import selectors
 import signal
 import subprocess
+import tempfile
 import time
 
 from .check_profiles import parse_check_command
+from .syntax_launcher import CATEGORIES as SYNTAX_CATEGORIES, ERROR_TYPES as SYNTAX_ERRORS
 from .workspace import RUN_ID, WorkspaceError, tree_hash
 
 
 OUTPUT_LIMIT = 64 * 1024
 COMPLETION_LIMIT = 16 * 1024
 _LAUNCHER_SOURCE = Path(__file__).with_name("test_launcher.py").read_text(encoding="utf-8")
+_SYNTAX_SOURCE = Path(__file__).with_name("syntax_launcher.py").read_text(encoding="utf-8")
 
 
 def _extract_completion(output: str, marker: str) -> tuple[str, dict]:
@@ -73,6 +76,15 @@ def _unittest_subtest_skips(lines: list[str]) -> int:
     return skipped
 
 
+def _pytest_failed_subtests(text: str) -> list[str]:
+    # Captured stdout can contain progress lines beginning with SUBFAILED too.
+    # Only the framework's final short-summary section enumerates failed reports.
+    sections = re.split(r"(?m)^=+ short test summary info =+\s*$", text)
+    if len(sections) < 2:
+        return []
+    return re.findall(r"(?m)^SUBFAILED[^\n]*? ([^\s]+\.py::.+?)(?: - |$)", sections[-1])
+
+
 class SandboxUnavailable(RuntimeError):
     """The configured container CLI or daemon is unavailable; no host fallback exists."""
 
@@ -127,18 +139,34 @@ class CheckResult:
             if terminal:
                 counts = {}
                 for part in terminal.group(1).split(", "):
-                    match = re.fullmatch(r"([0-9]{1,6}) (passed|failed|skipped|xfailed|xpassed|error|errors|deselected|warning|warnings)", part)
+                    match = re.fullmatch(r"([0-9]{1,6}) (passed|failed|skipped|xfailed|xpassed|error|errors|deselected|warning|warnings|subtests passed)", part)
                     if not match:
                         return {"framework": "pytest", "tests": 0, "valid": False}
                     key = {"errors": "error", "warnings": "warning"}.get(match.group(2), match.group(2))
                     if key in counts:
                         return {"framework": "pytest", "tests": 0, "valid": False}
                     counts[key] = int(match.group(1))
-                count = sum(counts.get(key, 0) for key in ("passed", "failed", "skipped", "xfailed", "xpassed"))
-                executed = counts.get("passed", 0) + counts.get("failed", 0)
+                # pytest counts failed subtests alongside top-level outcomes in its footer.
+                # Its verbose summary identifies every failed subtest separately.
+                failed_subtests = _pytest_failed_subtests(text)
+                sub_failed = len(failed_subtests)
+                nested_only = 0
+                sub_passed = counts.get("subtests passed", 0)
+                subreports = (self.completion_report or {}).get("subtests") if isinstance(self.completion_report, dict) else None
+                if sub_failed or sub_passed or subreports is not None:
+                    if (not isinstance(subreports, dict)
+                            or any(type(subreports.get(key)) is not int for key in ("failed", "passed", "nested_only_parents"))
+                            or subreports["failed"] != sub_failed or subreports["passed"] != sub_passed
+                            or not 0 <= subreports["nested_only_parents"] <= min(len(set(failed_subtests)), counts.get("passed", 0))
+                            or sub_failed > counts.get("failed", 0)):
+                        return {"framework": "pytest", "tests": 0, "valid": False}
+                    nested_only = subreports["nested_only_parents"]
+                count = sum(counts.get(key, 0) for key in ("passed", "failed", "skipped", "xfailed", "xpassed")) - sub_failed
+                failed = counts.get("failed", 0) - sub_failed + nested_only
+                executed = counts.get("passed", 0) + counts.get("failed", 0) - sub_failed
                 valid = (executed > 0 and counts.get("error", 0) == 0
                          and ((self.exit_code == 0 and counts.get("failed", 0) == 0)
-                              or (self.exit_code == 1 and counts.get("failed", 0) > 0)))
+                              or (self.exit_code == 1 and failed > 0)))
                 collected = re.findall(r"(?m)^(?:collecting \.\.\. )?collected ([0-9]{1,6}) items?(?: / ([^\n]+))?$", text)
                 if collected:
                     total, selection = collected[-1]
@@ -148,7 +176,7 @@ class CheckResult:
                 return {"framework": "pytest", "tests": count, "valid": valid,
                         "passed": counts.get("passed", 0) > 0 and counts.get("failed", 0) == 0,
                         "skipped": counts.get("skipped", 0) + counts.get("xfailed", 0),
-                        "failed": counts.get("failed", 0)}
+                        "failed": failed}
         return {"framework": self.check_profile or "unknown", "tests": 0, "valid": False}
 
     @property
@@ -186,11 +214,14 @@ class CheckResult:
     def test_outcomes(self) -> list[dict]:
         outcomes = []
         framework = self.framework
+        failed_parents = set(_pytest_failed_subtests(self.output)) if framework == "pytest" else set()
         for line in self.output.splitlines():
             match = re.match(r"^(\S+::\S+)\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)(?:\s|$)", line)
             if match and framework == "pytest":
                 state = {"PASSED": "passed", "FAILED": "failed", "ERROR": "error",
                          "SKIPPED": "skipped", "XFAIL": "xfailed", "XPASS": "xpassed"}[match.group(2)]
+                if match.group(1) in failed_parents:
+                    state = "failed"
                 outcomes.append({"name": match.group(1), "state": state})
             elif framework == "unittest":
                 match = re.match(r"^(.+ \([^)]+\)) \.\.\. (ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success)$", line)
@@ -279,29 +310,65 @@ class DockerRunner:
         if "," in str(workspace) or "\n" in str(workspace):
             raise WorkspaceError("Workspace path cannot be encoded as a safe OCI mount")
         tree_hash(workspace)
+        marker = "PATCHTRAIL_COMPLETION_" + secrets.token_hex(24) + ":"
+        launch = ("python", "-I", "-B", "-c", _LAUNCHER_SOURCE, profile, marker, *command)
+        return self._run_container(launch, marker, profile, workspace=workspace)
+
+    def check_python_syntax(self, files):
+        """Check replacement bytes against their digest with the task's own interpreter."""
+        marker = "PATCHTRAIL_SYNTAX_" + secrets.token_hex(24) + ":"
+        launch = ("python", "-I", "-S", "-B", "-W", "ignore", "-c", _SYNTAX_SOURCE, marker)
+        # Use a private unnamed stream. No candidate or repository file is mounted.
+        with tempfile.TemporaryFile() as stream:
+            stream.write(json.dumps([item["content"] for item in files], ensure_ascii=False).encode())
+            stream.seek(0)
+            try:
+                result = self._run_container(launch, marker, "syntax", input_stream=stream)
+            except (OSError, subprocess.SubprocessError) as exc:
+                raise SandboxUnavailable("The isolated compiler could not complete") from exc
+        receipt = result.completion_report or {}
+        checked = receipt.get("files")
+        if (result.timed_out or result.truncated or result.exit_code != 0
+                or receipt.get("status") != "complete" or not isinstance(checked, list)
+                or len(checked) != len(files)):
+            raise SandboxUnavailable("The isolated compiler did not return a complete receipt")
+        issues = []
+        for item, outcome in zip(files, checked, strict=True):
+            if not isinstance(outcome, dict) or outcome.get("sha256") != item["new_sha256"]:
+                raise SandboxUnavailable("The isolated compiler checked different replacement bytes")
+            if set(outcome) == {"sha256"}:
+                continue
+            line = outcome.get("line")
+            if (set(outcome) != {"sha256", "error", "detail", "line"}
+                    or outcome["error"] not in SYNTAX_ERRORS or outcome["detail"] not in SYNTAX_CATEGORIES
+                    or (line is not None and (type(line) is not int or line < 1))):
+                raise SandboxUnavailable("The isolated compiler returned an invalid diagnostic")
+            issues.append({"path": item["path"], "category": outcome["error"],
+                           "line": line, "detail": outcome["detail"]})
+        return issues
+
+    def _run_container(self, launch, marker, profile, *, workspace=None, input_stream=None):
         started = time.monotonic()
         if not self.available():
             raise SandboxUnavailable("Container runner is unavailable; host execution is disabled")
-        remaining = self.timeout - (time.monotonic() - started)
-        if remaining <= 0:
+        if self.timeout <= time.monotonic() - started:
             raise SandboxUnavailable("Container availability probe exhausted the execution budget")
         name = "patchtrail-" + secrets.token_hex(12)
-        marker = "PATCHTRAIL_COMPLETION_" + secrets.token_hex(24) + ":"
-        # The caller still supplies only a validated fixed profile command.
-        # An owned launcher records normal framework return before success is
-        # accepted; arbitrary stdout and a zero process exit are insufficient.
-        launch = ("python", "-I", "-B", "-c", _LAUNCHER_SOURCE, profile, marker, *command)
         argv = [self.binary, "run", "--name", name, "--rm", "--pull=never",
                 "--network", "none", "--read-only", "--user", "65534:65534",
                 "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
                 "--pids-limit", "64", "--cpus", "0.5", "--memory", "128m",
                 "--ulimit", "nofile=128:128", "--ulimit", "fsize=1048576:1048576",
                 "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m,mode=1777",
-                "--mount", f"type=bind,source={workspace},target=/workspace,readonly",
-                "--workdir", "/workspace", "--env", "HOME=/tmp",
+                "--env", "HOME=/tmp",
                 "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "PYTHONUNBUFFERED=1",
-                "--env", "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1", "--env", "PYTEST_ADDOPTS=",
-                self.image, *launch]
+                "--env", "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1", "--env", "PYTEST_ADDOPTS="]
+        if workspace is not None:
+            argv.extend(["--mount", f"type=bind,source={workspace},target=/workspace,readonly",
+                         "--workdir", "/workspace"])
+        if input_stream is not None:
+            argv.extend(["-i", "--workdir", "/tmp"])
+        argv.extend([self.image, *launch])
         process = None
         output = bytearray()
         truncated = False
@@ -309,7 +376,8 @@ class DockerRunner:
         selector = selectors.DefaultSelector()
         try:
             try:
-                process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                process = subprocess.Popen(argv, stdin=input_stream if input_stream is not None else subprocess.DEVNULL,
+                                           stdout=subprocess.PIPE,
                                            stderr=subprocess.STDOUT, env=self._environment(),
                                            start_new_session=True)
             except OSError as exc:

@@ -8,6 +8,8 @@ Python · FastAPI · SQLite · DeepSeek 函数调用 · Docker / rootless Podman
 
 [在线演示](https://patchtrail.madokanun.top) · [3 分钟上手](docs/BYOK_QUICKSTART.md) · [架构与取舍](docs/ARCHITECTURE.md) · [版本历史](docs/HISTORY.md)
 
+[三个带依赖的上游仓库：DeepSeek 修复实验与结果](docs/PINNED_DEPENDENCY_REPOSITORIES.md)
+
 ## 解决什么问题
 
 AI 给出的修改建议，需要先复现问题、审阅差异，再运行测试。PatchTrail 面向带失败测试的小型 Python 任务：受邀成员先在容器中预检，再让 Agent 调查并提出补丁；批准具体补丁后，在新副本中用原有固定测试验证。
@@ -45,6 +47,7 @@ flowchart TB
 
 | 指标 | 结果 | 出处 |
 | --- | --- | --- |
+| 开源库真实缺陷配对评测（2026-11-28） | 14 个库、43 道冻结题。DeepSeek 单次生成修好 **19/43**，PatchTrail Agent 修好 **15/43**；196 次真实请求，确认用量计价 **¥1.4810** | [评测与案例](docs/BENCHMARK_REAL_BUGS.md) · [逐题记录](artifacts/real-bugs-deepseek-20261128.json) |
 | v0.1：已知自编回归任务（2026-10-28） | **3 个任务各运行一次，均通过**；共 10 次真实模型调用，每项修复后 4 条容器用例通过 | [首轮真实模型记录](artifacts/live-model-validation.json) |
 | v0.2：自有源码小功能（2026-10-28） | **3 个预登记任务、5 次尝试，2 个任务完成**；首次运行器误判后的授权重试和全部失败记录均保留 | [全部尝试记录](artifacts/imported-live-validation.json) |
 | v0.2：审查环节拒绝的补丁 | 未完成的 pytest 摘要任务有 **2 份**补丁因回归被拒，均未应用 | [拒绝原因及复核范围](artifacts/imported-live-validation.json) |
@@ -60,6 +63,8 @@ flowchart TB
 - 邀请制 beta，单机、单个执行 worker；容器隔离降低了风险，但不是对任意陌生代码的安全认证。
 
 ## 在线演示和快速开始
+
+公开模型演示已上线。选择“公开模型演示”即可使用站点预算运行内置任务，无需填写自己的 Key。当前每个 IP 在过去 24 小时内最多启动 2 次，站点费用硬上限为每个 UTC 日 ¥2。模型提出补丁后，发起访客审阅并批准，容器再运行原测试。[已通过测试的一次真实演示](https://patchtrail.madokanun.top/#run=fb07937b2eba4272b2052379d0337604) · [用量与配置](docs/PUBLIC_MODEL_DEMO.md)
 
 **在线演示：<https://patchtrail.madokanun.top>**。点“一键体验脚本演示”就能走完上面的流程，不用注册、不用填 Key；演示补丁是预先写好的（不调用模型），测试在真实容器里运行。想用自己的项目，需要管理员给的邀请码和自己的 DeepSeek Key（平台不收费，模型费用由你的 DeepSeek 账户承担），步骤见 [3 分钟上手](docs/BYOK_QUICKSTART.md)。
 
@@ -123,7 +128,7 @@ PATCHTRAIL_MODEL_OPTIONS='{"thinking":{"type":"disabled"}}'
 
 通用端点默认使用 `max_tokens`；需要对应字段的端点可设置 `PATCHTRAIL_OUTPUT_TOKEN_PARAMETER=max_completion_tokens`，数值仍取同一个服务端输出上限，不能借供应商参数另设更高额度。DeepSeek 及成员流程始终使用原有 `max_tokens`。
 
-公开演示始终使用脚本 provider。**成员 BYOK 仍只访问 DeepSeek 官方端点**，不继承通用端点、Key 或供应商参数；当操作者切换通用模型时，成员默认仍用 `deepseek-flash`（可用服务端 `PATCHTRAIL_MEMBER_MODEL` 指定 DeepSeek 模型）。智谱 Agent 的固定题集对比和费用记录见 [QuixBugs 报告](docs/BENCHMARK_QUIXBUGS.md)。
+脚本演示使用预置动作。站点出资的公开模型演示需单独启用并配置专用 DeepSeek Key。**成员 BYOK 仍只访问 DeepSeek 官方端点**，不继承通用端点、Key 或供应商参数；当操作者切换通用模型时，成员默认仍用 `deepseek-flash`（可用服务端 `PATCHTRAIL_MEMBER_MODEL` 指定 DeepSeek 模型）。智谱 Agent 的固定题集对比和费用记录见 [QuixBugs 报告](docs/BENCHMARK_QUIXBUGS.md)。
 
 ## 管理员：邀请码与命令行导入
 
@@ -168,3 +173,7 @@ cd /opt/patchtrail/current
 `.github/workflows/ci.yml` 在推送、拉取请求和手动触发时运行 Python 单元测试、前端测试、TypeScript 检查、生产构建及三个内置任务的真实 Docker 验证。容器镜像按摘要预加载，执行时禁网；模型接口使用模拟替身或脚本模式，不需要任何密钥。CI 使用临时工作目录，不读取本地 `var/` 或 `.env`。
 
 Ruff 配置在 `pyproject.toml`，固定版本为 `0.17.3`；`ruff check --output-format=github .` 检查启用的规则，发现问题会阻断 CI，不自动修改源码。测试、构建和容器验证失败也会阻断 CI。徽章展示 GitHub 的实际运行状态，本地通过不代表云端已经通过。
+
+### 从失败 CI 生成修复 PR
+
+PatchTrail 可在所有者的 PatchTrail 和 Text Model Lab 仓库中，针对已登记的功能回归生成草稿修复 PR，并派发仓库原 CI。工作流支持零费用的参考回放或单次上限 ¥1 的 DeepSeek 模式。[接入方式、本机验收及运行记录](docs/GITHUB_CI_REPAIR.md)

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -23,8 +24,12 @@ def main():
         settings = Settings(data_dir=Path(temporary), api_key="", admin_token="")
         service = RunService(settings, dispatch=False)
         try:
-            if not service.runner.available():
-                raise RuntimeError("OCI runtime unavailable; no host fallback")
+            # A just-provisioned CI runner can briefly time out during its first daemon probe.
+            deadline = time.monotonic() + 30
+            while not service.runner.available():
+                if time.monotonic() >= deadline:
+                    raise RuntimeError("OCI runtime unavailable after a bounded readiness wait; no host fallback")
+                time.sleep(1)
             for task in list_tasks():
                 row = service.create(task["id"], "demo", "oci-check-" + task["id"])
                 service.diagnose(row["id"])

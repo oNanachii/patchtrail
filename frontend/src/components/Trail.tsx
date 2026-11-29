@@ -206,6 +206,13 @@ function ToolEntry({ tool }: { tool: ToolCall }) {
 
 function ToolResult({ tool }: { tool: ToolCall }) {
   const r = tool.result;
+  if (r?.error === "python_syntax_error" && Array.isArray(r.files)) {
+    return <ul className="hits" aria-label="补丁语法诊断">
+      {r.files.map((file: { path: string; line: number | null; category: string; detail: string }) =>
+        <li key={file.path}><code className="hit-loc">{file.path}{file.line ? `:${file.line}` : ""}</code>
+          <span>{file.category} · {file.detail}</span></li>)}
+    </ul>;
+  }
   if (!r || r.error) return null;
   if (tool.name === "read_file" && typeof r.text === "string") {
     return (

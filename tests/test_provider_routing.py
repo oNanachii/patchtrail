@@ -10,6 +10,8 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 import httpx
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.members import MemberRegistry, digest
@@ -23,7 +25,7 @@ from patchtrail.tasks import CHECK_COMMAND, get_task
 TASK = "quantity-shortfall"
 
 
-class RoutingInspectionRunner:
+class RoutingInspectionRunner(PassingSyntaxStub):
     """Compare curated bytes only; no fixture imports, subprocesses or host execution."""
     def __init__(self):
         self.calls = 0

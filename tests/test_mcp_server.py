@@ -9,6 +9,8 @@ from unittest.mock import patch
 import httpx
 from mcp.server.mcpserver.exceptions import ToolError
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.sandbox import CheckResult, SandboxUnavailable
@@ -20,7 +22,7 @@ TASK = "quantity-shortfall"
 BASE_URL = "http://127.0.0.1:8874"
 
 
-class InspectionRunner:
+class InspectionRunner(PassingSyntaxStub):
     """Byte comparison only: never import fixtures or execute a host command."""
     def __init__(self):
         self.online, self.calls = True, 0

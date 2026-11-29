@@ -23,7 +23,73 @@ USAGE = ("prompt_tokens", "completion_tokens", "total_tokens", "prompt_cache_hit
          "prompt_cache_miss_tokens")
 
 
-def verify(path):
+def _frozen_check(raw, expected, label, require):
+    """Reconstruct the verdict from original framework output and completion footer."""
+    from dataclasses import fields
+    from patchtrail.sandbox import CheckResult
+
+    try:
+        check = CheckResult(**{field.name: raw[field.name] for field in fields(CheckResult)})
+        derived = check.to_dict()
+    except (AttributeError, KeyError, TypeError, ValueError):
+        require(False, label + " missing or malformed raw verifier receipt")
+        return False, False
+    for key in ("passed", "complete", "tests_run", "framework", "test_outcomes"):
+        require(raw.get(key) == derived[key], label + " stored " + key + " disagrees with raw output")
+    footer = check.completion_report
+    same_suite = (isinstance(footer, dict) and check.complete and check.runner == expected["runner"]
+                  and check.framework == "pytest" and check.tests_run == expected["tests"]
+                  and footer.get("skipped") == expected["skipped"])
+    if label.endswith("/preflight"):
+        same_suite = (same_suite and check.exit_code == 1 and not check.passed
+                      and footer.get("failed") == expected["failed"])
+    return check.passed, same_suite
+
+
+def _frozen_schedule(cases, frozen_cases, record, calls, ledger, require):
+    require([c["name"] for c in cases] == [c["name"] for c in frozen_cases],
+            "Paid case order or population differs from the frozen plan")
+    require(record["state"] in {"running", "stopped", "interrupted", "completed"}, "Unknown batch state")
+    if record["state"] in {"stopped", "completed"}:
+        require(ledger["summary"].get("stopped") is (record["state"] == "stopped"),
+                "Batch termination disagrees with the ledger")
+    after_gap = False
+    after_stop = False
+    ordered_indexes = []
+    for i, (case, frozen) in enumerate(zip(cases, frozen_cases)):
+        name = frozen["name"]
+        expected = METHODS if i % 2 == 0 else METHODS[::-1]
+        require(frozen["eligible"] is True and case.get("eligible") is True, name + " frozen eligible task excluded")
+        require(case.get("source_hash") == frozen["source_hash"], name + " changed frozen source hash")
+        receipt = case.get("preflight") or {}
+        require(receipt.get("task_id") == frozen["task_id"], name + " preflight belongs to another task")
+        _, same = _frozen_check(receipt.get("check") or {}, frozen["before"], name + "/preflight", require)
+        require(same, name + " preflight differs from frozen regression control")
+        if "order" in case or any(method in case for method in METHODS):
+            require(case.get("order") == list(expected), name + " method order differs from frozen schedule")
+        for method in expected:
+            row = case.get(method)
+            if row is None:
+                after_gap = True
+                continue
+            require(not after_gap and not after_stop, name + "/" + method + " ran past a schedule gap or stop")
+            ordered_indexes.extend(row["call_indexes"])
+            category = row.get("failure_category")
+            if not row["call_indexes"]:
+                if category == "cost_cap":
+                    require(ledger.get("stop_reason") == "cost_cap", name + " zero-dispatch cap lacks ledger stop")
+                else:
+                    run = row.get("run") or {}
+                    require(method == "agent" and run.get("state") == "failed"
+                            and run.get("stop_reason") in {"context_budget", "time_budget", "budget_exhausted"}
+                            and run.get("checkpoint", {}).get("calls", 0) == 0 and category == "budget_exhausted",
+                            name + " zero-dispatch outcome has no matching pre-dispatch stop")
+            if category == "cost_cap" or row["unknown_calls"]:
+                after_stop = True
+    require(ordered_indexes == list(range(1, len(calls) + 1)), "Ledger calls do not follow the frozen method schedule")
+
+
+def verify(path, *, task_titles=None, frozen_cases=None):
     errors = []
 
     def require(condition, message):
@@ -58,8 +124,17 @@ def verify(path):
     calls = ledger["calls"]
     cases = record["cases"]
     names = [case["name"] for case in cases]
-    require(len(names) == 40 and len(set(names)) == 40 and set(names) == NAMES,
-            "Expected each of the 40 pinned Python tasks exactly once")
+    strict = frozen_cases is not None
+    frozen_by_name = {c["name"]: c for c in frozen_cases} if strict else {}
+    if strict:
+        frozen_titles = {c["name"]: c["title"] for c in frozen_cases}
+        require(task_titles is None or task_titles == frozen_titles, "Task titles differ from frozen plan")
+        task_titles = frozen_titles
+        _frozen_schedule(cases, frozen_cases, record, calls, ledger, require)
+    elif task_titles is None:
+        task_titles = {name: "QuixBugs Python: " + name for name in NAMES}
+    require(len(names) == len(task_titles) and set(names) == set(task_titles),
+            "Expected each pinned Python task exactly once")
     equal(ledger.get("model"), "deepseek-flash", "ledger model")
     equal(record["environment"]["model"], ledger.get("model"), "configured model")
     cap = Decimal(str(ledger["cap_yuan"]))
@@ -162,7 +237,7 @@ def verify(path):
                 if index not in independent_calls:
                     continue
                 call, actual = calls[index - 1], independent_calls[index]
-                equal(call["context"].get("task"), "QuixBugs Python: " + name, label + " call task")
+                equal(call["context"].get("task"), task_titles.get(name), label + " call task")
                 equal(call["context"].get("method"), method, label + " call method")
                 equal(call["context"].get("call"), ordinal, label + " call ordinal")
                 if method == "baseline":
@@ -180,7 +255,7 @@ def verify(path):
             if method == "agent":
                 run = row["run"]
                 fixed = run["state"] == "succeeded" and passed(run.get("result"))
-                equal(row["status"], run["state"], label + " run status")
+                equal(row.get("runtime_status") if strict else row["status"], run["state"], label + " run status")
                 approval = row.get("approval")
                 if approval:
                     proposal, checkpoint = run["proposal"], run["checkpoint"]["approval"]
@@ -197,6 +272,22 @@ def verify(path):
             else:
                 fixed = passed(row.get("verification"))
                 require(len(indexes) <= 1, label + " baseline iterated")
+            if strict and name in frozen_by_name:
+                raw = row.get("verification") if method == "baseline" else row["run"].get("result")
+                runtime_state = row.get("runtime_status")
+                require(isinstance(runtime_state, str), label + " missing runtime status")
+                raw_passed, same_suite = False, False
+                if isinstance(raw, dict) and "output" in raw:
+                    raw_passed, same_suite = _frozen_check(raw, frozen_by_name[name]["after"], label, require)
+                require((runtime_state == "succeeded") == raw_passed, label + " runtime success lacks verifier support")
+                changed_suite = raw_passed and not same_suite
+                equal(row["status"], "failed" if changed_suite else runtime_state, label + " benchmark status")
+                if changed_suite:
+                    equal(row.get("failure_category"), "changed_test_suite", label + " benchmark failure category")
+                fixed = raw_passed and same_suite
+                require(not fixed or (indexes and unknown == 0), label + " successful without confirmed dispatch")
+                if method == "agent":
+                    equal(run["task_id"], frozen_by_name[name]["task_id"], label + " bound Agent task")
             equal(row["status"] == "succeeded", fixed, label + " verifier success")
             require(not fixed or row.get("failure_category") is None, label + " success has failure category")
             require(fixed or bool(row.get("failure_category")), label + " failure has no category")
@@ -221,14 +312,29 @@ def verify(path):
             "total_tariff_yuan": sum((item["tariff"] for item in items), Decimal(0)),
             "mean_elapsed_seconds": sum((item["seconds"] for item in items), Decimal(0)) / count if count else None,
             "failures": dict(Counter(item["failure"] for item in items if item["failure"]))}
+        if strict:
+            total = len(frozen_cases)
+            expected.update(eligible_tasks=total, not_run_tasks=total - count,
+                            repair_rate=successes / total if total else None,
+                            dispatched_tasks=sum(item["calls"] > 0 for item in items),
+                            zero_dispatch_tasks=sum(item["calls"] == 0 for item in items),
+                            unknown_tasks=sum(item["unknown"] > 0 for item in items),
+                            cost_per_frozen_task_yuan=expected["total_tariff_yuan"] / total if total else None)
         for key, value in expected.items():
             equal(actual.get(key), value, method + " summary " + key)
     paired = [case["name"] for case in eligible if all(method in case for method in METHODS)]
+    if strict:
+        paired = [case["name"] for case in cases
+                  if all(case.get(method, {}).get("model_calls", 0) > 0
+                         and case[method]["unknown_calls"] == 0 for method in METHODS)
+                  and all((case["name"], method) in outcomes for method in METHODS)]
     expected_pair = {"tasks": len(paired), "both_fixed": 0, "baseline_only": 0,
                      "agent_only": 0, "neither_fixed": 0}
     for name in paired:
         b, a = outcomes[name, "baseline"], outcomes[name, "agent"]
         expected_pair["both_fixed" if a and b else "baseline_only" if b else "agent_only" if a else "neither_fixed"] += 1
+    if strict:
+        expected_pair["incomplete_or_unrun"] = len(frozen_cases) - len(paired)
     equal(record["summary"]["paired"], expected_pair, "paired summary")
     return {"artifact": path.name, "checked_tasks": len(cases), "eligible_tasks": len(eligible),
             "paired_tasks": len(paired), "checked_calls": len(calls), "unknown_calls": unknown_count,

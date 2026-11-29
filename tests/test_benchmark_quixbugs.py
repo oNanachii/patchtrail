@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 import httpx
 
+from syntax_fixture import PassingSyntaxStub
+
 from patchtrail.api import create_app
 from patchtrail.config import Settings
 from patchtrail.providers import ScriptedProvider, TOOL_SCHEMAS, initial_messages
@@ -22,7 +24,7 @@ from scripts.benchmark_quixbugs import (MeteredAgent, approve_http, call_metrics
                                         main as benchmark_main, run_baseline, summarize)
 
 
-class InspectionRunner:
+class InspectionRunner(PassingSyntaxStub):
     """Only compare bytes; never execute model output or fixture code."""
     def __init__(self, task):
         self.task = task

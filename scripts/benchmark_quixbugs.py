@@ -42,13 +42,15 @@ def utcnow():
     return datetime.now(timezone.utc).isoformat()
 
 
-def baseline_payload(task, check, model, max_output_tokens=4096):
+def baseline_payload(task, check, model, max_output_tokens=4096, *, source_paths=None):
     # Exactly one completion: source + failing output, no tools and no test-source oracle.
-    sources = {path.relative_to(task.source_dir).as_posix(): path.read_text()
-               for path in sorted(task.source_dir.rglob('*.py'))
-               if not any(part in {'tests', 'python_testcases'}
-                          for part in path.relative_to(task.source_dir).parts)
-               and not path.name.startswith('test_')}
+    if source_paths is None:
+        source_paths = [path.relative_to(task.source_dir).as_posix()
+                        for path in sorted(task.source_dir.rglob('*.py'))
+                        if not any(part in {'tests', 'python_testcases'}
+                                   for part in path.relative_to(task.source_dir).parts)
+                        and not path.name.startswith('test_')]
+    sources = {path: (task.source_dir / path).read_text() for path in source_paths}
     return {'model': model, 'messages': [
         {'role': 'system', 'content': (
             'Repair the bug using the supplied source and failing test output. '
@@ -96,11 +98,12 @@ def call_metrics(calls):
             'unknown_calls': sum(call.get('status') != 'confirmed' for call in calls)}
 
 
-def run_baseline(service, task, preflight, meter):
+def run_baseline(service, task, preflight, meter, *, source_paths=None):
     started, first = time.monotonic(), len(meter.calls)
     result = {'started_at_utc': utcnow(), 'method': 'baseline', 'status': 'failed'}
     try:
-        body = meter.send(baseline_payload(task, preflight['check'], service.settings.model),
+        body = meter.send(baseline_payload(task, preflight['check'], service.settings.model,
+                                           source_paths=source_paths),
                           120, {'task': task.title, 'method': 'baseline', 'call': 1})
         choice = body['choices'][0]
         result['reported_model'] = body.get('model')
