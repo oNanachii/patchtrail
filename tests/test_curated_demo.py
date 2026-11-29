@@ -304,6 +304,48 @@ class PublicDemoTests(unittest.TestCase):
         self.assertTrue(self.client.get(path, headers=operator).json()["can_control"])
         self.assertEqual(self.client.post(path + "/cancel", headers=operator).status_code, 200)
 
+    def test_second_visitor_queues_while_first_metered_http_response_is_pending(self):
+        entered, release = threading.Event(), threading.Event()
+        dispatches = []
+        task = get_task(TASK)
+        def complete(request):
+            dispatches.append(1)
+            if len(dispatches) == 1:
+                entered.set()
+                if not release.wait(8):
+                    raise AssertionError("First test response was not released")
+            proposal = {"path": task.demo_path, "content": task.demo_content, "explanation": "Recorded fixture"}
+            return httpx.Response(200, json={"model": "deepseek-flash", "usage": {
+                "prompt_tokens": 40, "completion_tokens": 2, "total_tokens": 42, "prompt_cache_hit_tokens": 0},
+                "choices": [{"finish_reason": "tool_calls", "message": {"role": "assistant", "content": None,
+                    "tool_calls": [{"id": "p1", "type": "function", "function": {
+                        "name": "propose_patch", "arguments": json.dumps(proposal)}}]}}]})
+
+        self.service.billing = DemoBilling(self.service.settings.data_dir / "visitor-queue-ledger",
+                                           "fixture-only-key", transport=httpx.MockTransport(complete))
+        self.service.dispatch = True
+        try:
+            first = self.post("visitor-one").json()
+            self.assertTrue(entered.wait(4))
+            with TestClient(self.app, base_url="https://testserver", client=("192.0.2.7", 9000)) as other:
+                health = other.get("/api/health").json()
+                self.assertTrue(health["curated_demo"]["available"])
+                usage = self.row(first)["public_demo_usage"]
+                self.assertEqual((usage["pending_calls"], usage["unknown_calls"]), (1, 0))
+                second = other.post("/api/runs", json={"task_id": TASK, "mode": "curated"},
+                                    headers={"Idempotency-Key": "visitor-two"}).json()
+                self.assertEqual((second["state"], second["public_demo_kind"]), ("queued", "curated"))
+                self.assertEqual(self.service.store.get_run(second["id"])["state"], "queued")
+                self.assertEqual(len(dispatches), 1)
+        finally:
+            release.set()
+            self.service.pool.executor.shutdown(wait=True)
+        self.assertEqual(len(dispatches), 2)
+        for row in (first, second):
+            self.assertEqual(self.row(row)["state"], "awaiting_approval")
+        usage = self.stats()["usage"]
+        self.assertEqual((usage["confirmed_calls"], usage["pending_calls"], usage["unknown_calls"]), (2, 0, 0))
+
     def test_one_worker_and_bounded_queue(self):
         self.service.dispatch = True
         self.billing.entered, self.billing.release = threading.Event(), threading.Event()

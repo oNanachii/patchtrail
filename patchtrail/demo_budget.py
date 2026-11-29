@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from .config import Settings
-from .metering import CapExceeded, Meter, MeterStopped
+from .metering import CapExceeded, Meter, MeterStopped, read_meter_activity
 from .providers import DeepSeekProvider, ProviderError
 from .tasks import get_task
 
@@ -25,11 +25,14 @@ class DemoBilling:
     def _day(self):
         return self.clock().astimezone(timezone.utc).date().isoformat()
 
-    def _read_days(self):
+    def _read_days(self, *, observe_senders=False):
         ledgers = {}
         try:
             for path in self.directory.glob("????-??-??.json"):
-                ledger = json.loads(path.read_bytes())
+                if observe_senders:
+                    ledger, sending = read_meter_activity(path)
+                else:
+                    ledger, sending = json.loads(path.read_bytes()), False
                 if (ledger["schema_version"] != 1 or ledger["model"] != "deepseek-flash"
                         or not isinstance(ledger["calls"], list)):
                     raise ValueError("Unrecognized demo ledger")
@@ -38,6 +41,10 @@ class DemoBilling:
                             or type(call["context"]["call"]) is not int
                             or call["status"] not in {"confirmed", "pending", "unknown"}):
                         raise ValueError("Unexpected demo record")
+                pending = [call for call in ledger["calls"] if call["status"] == "pending"]
+                ledger["_sending"] = bool(sending and len(pending) == 1
+                                          and pending[0] is ledger["calls"][-1]
+                                          and not ledger["stop_reason"])
                 ledgers[path.stem] = ledger
         except (KeyError, OSError, TypeError, ValueError) as exc:
             raise ProviderError("Public demo billing records are unavailable") from exc
@@ -48,17 +55,21 @@ class DemoBilling:
             return "model_unavailable"
         today = ledgers.get(day)
         if today:
-            if any(call["status"] != "confirmed" for call in today["calls"]):
+            if any(call["status"] == "unknown" or call["status"] == "pending" and not today["_sending"]
+                   for call in today["calls"]):
                 return "unconfirmed_call"
             if Decimal(str(today["cap_yuan"])) != self.cap:
                 return "budget_configuration_changed"
-            if (today["stop_reason"] or Decimal(str(today["summary"]["cap_liability_yuan"])) >= self.cap):
+            # An active reservation may settle below its ceiling before a queued
+            # run starts. The dispatch path still reserves the exact next payload.
+            liability = "conservative_peak_yuan" if today["_sending"] else "cap_liability_yuan"
+            if today["stop_reason"] or Decimal(str(today["summary"][liability])) >= self.cap:
                 return "daily_budget_exhausted"
         return None
 
     def availability(self):
         try:
-            reason = self._reason(self._read_days(), self._day())
+            reason = self._reason(self._read_days(observe_senders=True), self._day())
         except (ProviderError, KeyError, ValueError, ArithmeticError, TypeError):
             reason = "billing_unavailable"
         return {"available": reason is None, "reason": reason}
@@ -68,11 +79,20 @@ class DemoBilling:
                 for call in ledger["calls"]}
 
     def totals(self, run_id=None):
-        calls = [call for ledger in self._read_days().values() for call in ledger["calls"]
-                 if run_id is None or call["context"]["run_id"] == run_id]
-        confirmed = [call for call in calls if call["status"] == "confirmed"]
-        return {"calls": len(calls), "confirmed_calls": len(confirmed),
-                "unknown_calls": len(calls) - len(confirmed),
+        confirmed = []
+        pending = unknown = 0
+        for ledger in self._read_days(observe_senders=True).values():
+            for call in ledger["calls"]:
+                if run_id is not None and call["context"]["run_id"] != run_id:
+                    continue
+                if call["status"] == "confirmed":
+                    confirmed.append(call)
+                elif call["status"] == "pending" and ledger["_sending"]:
+                    pending += 1
+                else:
+                    unknown += 1
+        return {"calls": len(confirmed) + pending + unknown, "confirmed_calls": len(confirmed),
+                "pending_calls": pending, "unknown_calls": unknown,
                 "total_tokens": sum(call["usage"]["total_tokens"] for call in confirmed),
                 "estimated_yuan": float(sum(Decimal(str(call["tariff_yuan"])) for call in confirmed))}
 
