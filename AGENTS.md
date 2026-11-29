@@ -28,3 +28,5 @@ The owner authorized development of an explicitly selected, platform-funded demo
 Coordinate interface changes before changing another owner's files.
 
 - For the operator-only real-bug benchmark, the user's 2026-11-16 task brief authorizes preparing pinned upstream Python sources and their tests. Screening uses the catalog's existing limits, fixed offline container and digest/version approval. The benchmark importer does not extend the public or member import surfaces.
+
+The user authorized P-D operator-only preparation of reviewed, commit-pinned GitHub codeload archives and hash-locked PyPI wheels on 2026-11-28. The operator CLI uses separate networked dependency builds and read-only, offline test images. Only the registered source and fixed pytest nodes enter a task. Public/member uploads and existing deployment endpoints retain their original scope. A paid three-repository run requires a separately approved plan and cap.
