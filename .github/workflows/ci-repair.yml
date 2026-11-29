@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 env:
   REPAIR_PROVIDER: ${{ inputs.provider }}
+  REGISTERED_PAID_REF: ${{ vars.PATCHTRAIL_CI_PAID_REF }}
   PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
