@@ -64,7 +64,7 @@ export function PatchReview({ run, events, onApprove }: {
         </dl>
       </details>
 
-      {awaiting && (
+      {awaiting && run.can_control !== false && (
         <div className="approve-bar">
           <p>
             确认只针对当前这份修改；内容或版本变化时，服务会拒绝旧确认。
@@ -81,7 +81,7 @@ export function PatchReview({ run, events, onApprove }: {
         </p>
       )}
 
-      <ApproveDialog snapshot={snapshot} run={run} onClose={() => setSnapshot(null)} onApprove={onApprove} />
+      <ApproveDialog snapshot={run.can_control === false ? null : snapshot} run={run} onClose={() => setSnapshot(null)} onApprove={onApprove} />
     </section>
   );
 }

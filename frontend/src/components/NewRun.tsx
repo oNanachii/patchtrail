@@ -10,7 +10,9 @@ import { createAuthEpoch } from "../lib/authEpoch.js";
 import { canUsePreflight, validPreflight } from "../lib/sessionState.js";
 import { describeError } from "../lib/labels.js";
 
-type Mode = "demo" | "live";
+import { demoReason } from "../lib/demoLabels";
+
+type Mode = "demo" | "live" | "curated";
 export type CreateFailure = { message: string; code: string; status: number; server?: string; outcome: string };
 const PREFLIGHT_LABELS: Record<Preflight["status"], string> = {
   ready: "已复现原始测试失败，可以继续", already_passed: "原始测试已通过，无需启动修复",
@@ -40,7 +42,9 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
   const locked = Boolean(pending);
   const chosenTask = locked ? pending!.body.task_id : taskId;
   const task = tasks?.find((t) => t.id === chosenTask) ?? null;
-  const chosenMode: Mode = locked ? pending!.body.mode : task?.private ? "live" : mode;
+  const showCurated = Boolean(health?.public_demo && health.curated_demo && !task?.private && !token);
+  const chosenMode: Mode = locked ? pending!.body.mode : task?.private ? "live" :
+    mode === "curated" && !showCurated ? "demo" : mode;
   const selectionKey = `${chosenTask}:${task?.source_hash}:${credentialEpoch}`;
   selectionRef.current = selectionKey;
   const flight = preflight?.key === selectionKey ? preflight.result : null;
@@ -61,7 +65,7 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
     else if (session.role === "operator" && !health?.model_configured) blockers.push({text:"原操作者的服务端模型Key尚未配置；成员可使用自己的Key连接。",action:"operator"});
   } else if (!locked && health && !health.container_available) blockers.push({text:"容器测试环境不可用，暂时不能运行演示。"});
   if (!health && online) blockers.push({text:"正在读取服务状态…"});
-  const canStart = !busy && !checking && Boolean(chosenTask) && blockers.length === 0 && (locked || chosenMode === "demo" || ready);
+  const canStart = !busy && !checking && Boolean(chosenTask) && blockers.length === 0 && (locked || chosenMode !== "live" || ready);
   const canCheck = !locked && !busy && !checking && Boolean(task && token && tokenStatus === "accepted" && online);
   const confirmationValid = Boolean(confirmation && isCredentialCurrent(confirmation.epoch) && confirmation.task.id === task?.id
     && confirmation.task.source_hash === task?.source_hash && canUsePreflight(confirmation.flight,task));
@@ -97,7 +101,7 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
     {token && importedNotice?.epoch===credentialEpoch && <p className="small import-success" role="status">{importedNotice.message}</p>}
     {locked && pending && <div className="pending-box" role="status">
       <p className="pending-title"><Icon name="alert" size={15}/>上次创建请求的结果未确认</p>
-      <p>{task?.title ?? pending.body.task_id} · {pending.body.mode === "live" ? "真实模型调用" : "脚本演示"}</p>
+      <p>{task?.title ?? pending.body.task_id} · {pending.body.mode === "curated" ? "公开模型演示" : pending.body.mode === "live" ? "真实模型调用" : "脚本演示"}</p>
       <p className="small">核对会使用原请求编号与内容。服务端若已创建，就返回原运行；不会另建一次调用。</p>
       <details className="small"><summary>请求编号</summary><code>{shortHash(pending.key,8,4)}</code></details>
     </div>}
@@ -116,6 +120,10 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
       <legend>执行方式</legend>
       <label className="mode-option is-demo"><input type="radio" name="mode" value="demo" disabled={task?.private} checked={chosenMode==="demo"} onChange={() => { setMode("demo"); setConfirmation(null); }}/>
         <span className="mode-card"><ModeTag mode="demo"/><span className="mode-desc">预置动作与修复，不调用模型。体验审阅与测试流程，不代表模型效果。</span></span></label>
+      {showCurated && <label className="mode-option is-live"><input type="radio" name="mode" value="curated" checked={chosenMode === "curated"} onChange={() => { setMode("curated"); setConfirmation(null); }}/>
+        <span className="mode-card"><strong>公开模型演示</strong><span className="mode-desc">{health?.curated_demo?.available
+          ? "使用本站预算运行内置任务。访客按 IP 共享过去 24 小时的额度。"
+          : demoReason(health?.curated_demo?.reason) + "，目前可体验脚本演示。"}</span></span></label>}
       <label className="mode-option is-live"><input type="radio" name="mode" value="live" checked={chosenMode==="live"} onChange={() => setMode("live")}/>
         <span className="mode-card"><ModeTag mode="live"/><span className="mode-desc">先预检，再单独确认。{session?.role === "operator" ? "使用原操作者配置。" : "使用你的DeepSeek Key。"}真实调用可能产生模型费用。</span></span></label>
     </fieldset>
@@ -138,14 +146,14 @@ export function NewRun({ tasks, tasksError, health, online, token, tokenStatus, 
       </div>}
     </div>}
     <button type="button" className={`button button-primary button-block${chosenMode === "live" && !locked ? " is-live" : ""}`} disabled={!canStart} onClick={start} aria-describedby={failure ? "create-error" : undefined}>
-      {busy ? <Spinner/> : <Icon name={locked ? "resume" : "play"} size={15}/>}{locked ? "核对上次创建请求" : chosenMode === "live" ? "确认真实模型调用…" : "开始脚本演示"}
+      {busy ? <Spinner/> : <Icon name={locked ? "resume" : "play"} size={15}/>}{locked ? "核对上次创建请求" : chosenMode === "curated" ? "尝试运行公开模型演示" : chosenMode === "live" ? "确认真实模型调用…" : "开始脚本演示"}
     </button>
     {failure && <div id="create-error" className="create-failure"><ErrorLine error={failure}/>
       {failure.outcome === "unknown" && <p className="small">结果未知，已保留同一请求。再次点击核对，不另建运行。</p>}
       {failure.outcome === "needs_operator" && <p className="small">请用原身份重新连接后核对这次请求。</p>}
       {failure.outcome === "key_conflict" && <p className="small">请求身份发生冲突，请先在自己的运行记录中核对。</p>}</div>}
     {session?.role === "member" && health?.member_limits && <p className="small muted">成员额度：同时{health.member_limits.active_runs}个运行，共{health.member_limits.total_runs}个运行、{health.member_limits.snapshots}份项目快照。</p>}
-    <details className="small model-help"><summary>数据与费用说明</summary><p>邀请连接、导入、预检都不调用模型。真实调用会把本任务源码、测试和工具结果发送给DeepSeek官方服务；平台不收费，费用由你的模型账户承担。退出后已发出的请求仍可能完成并计费。</p></details>
+    <details className="small model-help"><summary>数据与费用说明</summary><p>邀请连接、导入、预检都不调用模型。真实调用会把本任务源码、测试和工具结果发送给 DeepSeek。公开模型演示使用本站预算；自带 Key 的运行由相应模型账户付费。退出后已发出的请求仍可能完成并计费。</p></details>
     <Dialog open={Boolean(confirmation)} onClose={() => setConfirmation(null)} title="确认调用DeepSeek修复？" tone="live" footer={<>
       <button type="button" className="button" onClick={() => setConfirmation(null)} data-autofocus>先不调用</button>
       <button type="button" className="button button-primary is-live" disabled={!confirmationValid || busy} onClick={() => {

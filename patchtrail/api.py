@@ -4,6 +4,11 @@ from dataclasses import replace
 from contextlib import asynccontextmanager
 import hmac
 import ipaddress
+import logging
+import os
+from decimal import InvalidOperation
+import re
+import secrets
 import threading
 import time
 import sqlite3
@@ -11,17 +16,19 @@ from typing import Literal
 
 from fastapi import FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
 from .config import ROOT, Settings, load_local_env, runtime_code_hash
-from .service import RunService, ServiceError, public_run
+from .service import CURATED_MODES, PUBLIC_MODES, RunService, ServiceError
 from .storage import RunNotFound, StoreConflict
 from .workspace import WorkspaceError
 from .web_imports import IMPORT_BODY_LIMIT, WebImportError, WebImportStore
 from .members import MemberRegistry, digest
+from .demo_budget import DemoBilling
+from .demo_quota import PublicDemoIPQuota
 from .exports import repair_zip
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; "
@@ -31,7 +38,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; "
 class CreateRun(BaseModel):
     model_config = ConfigDict(extra="forbid")
     task_id: str = Field(pattern=r"^[a-z0-9-]{3,64}$")
-    mode: Literal["demo", "live"] = "demo"
+    mode: Literal["demo", "live", "curated"] = "demo"
     preflight_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
 
 
@@ -69,11 +76,31 @@ class CommitImport(BaseModel):
     preview_id: str = Field(strict=True, pattern=r"^upload-[a-f0-9]{64}$")
 
 
+def _configured_service(settings):
+    """Wire the site-funded provider only for the main application instance."""
+    if not settings.public_demo or os.getenv("PATCHTRAIL_CURATED_DEMO", "").strip().lower() != "true":
+        return RunService(settings)
+    logger = logging.getLogger(__name__)
+    try:
+        quota = PublicDemoIPQuota(max_starts=int(os.getenv("PATCHTRAIL_CURATED_IP_LIMIT", "2")))
+    except ValueError:
+        logger.warning("Public model demo unavailable: invalid PATCHTRAIL_CURATED_IP_LIMIT")
+        quota = None
+    try:
+        billing = DemoBilling(settings.data_dir / "curated-billing",
+                              os.getenv("PATCHTRAIL_CURATED_API_KEY", "").strip(),
+                              daily_cap_yuan=os.getenv("PATCHTRAIL_CURATED_DAILY_CNY", "2"))
+    except (InvalidOperation, ValueError):
+        logger.warning("Public model demo unavailable: invalid PATCHTRAIL_CURATED_DAILY_CNY")
+        billing = None
+    return RunService(settings, billing=billing, demo_limiter=quota)
+
+
 def create_app(service=None, *, load_project_env=True):
-    if load_project_env:
-        load_local_env()
     owned = service is None
-    active = service or RunService(Settings())
+    if owned and load_project_env:
+        load_local_env()
+    active = service if service is not None else _configured_service(Settings())
 
     @asynccontextmanager
     async def lifespan(app):
@@ -120,11 +147,11 @@ def create_app(service=None, *, load_project_env=True):
         supplied = request.headers.get("authorization", "")
         return bool(configured) and hmac.compare_digest(supplied.encode(), ("Bearer " + configured).encode())
 
-    def require_member_transport(request):
+    def trusted_transport(request):
         # Use the ASGI scheme established by the trusted server/proxy layer;
         # never read client-supplied forwarding headers here.
         if request.url.scheme == "https":
-            return
+            return True
         client_host = request.client.host if request.client else ""
         requested_host = request.url.hostname or ""
         def loopback(value):
@@ -132,9 +159,12 @@ def create_app(service=None, *, load_project_env=True):
                 return ipaddress.ip_address(value).is_loopback
             except ValueError:
                 return False
-        if (request.url.scheme == "http" and loopback(client_host)
-                and (requested_host == "localhost" or loopback(requested_host))):
-            return  # Explicit local development: both destination and peer are loopback.
+        return (request.url.scheme == "http" and loopback(client_host)
+                and (requested_host == "localhost" or loopback(requested_host)))
+
+    def require_member_transport(request):
+        if trusted_transport(request):
+            return
         raise ServiceError("https_required", "Member credentials require HTTPS; HTTP is allowed only for local loopback development", 400)
 
     def scope(request):
@@ -157,10 +187,47 @@ def create_app(service=None, *, load_project_env=True):
             raise ServiceError("operator_required", "Member or operator authentication is required", 401)
         return current, store, role, credential
 
-    def access_run(request, row):
+    def cookie_name(request):
+        return "__Host-patchtrail-visitor" if request.url.scheme == "https" else "patchtrail-local-visitor"
+
+    def visitor_hash(request):
+        if not trusted_transport(request):
+            return None
+        token = request.cookies.get(cookie_name(request), "")
+        return digest(token) if re.fullmatch("[a-f0-9]{64}", token) else None
+
+    def issue_visitor_cookie(request, response):
+        response.set_cookie(cookie_name(request), secrets.token_hex(32), max_age=30 * 86400,
+                            path="/", httponly=True, secure=request.url.scheme == "https", samesite="strict")
+
+    def require_same_origin(request):
+        # Browser ambient cookies may also be sent from a sibling origin on the same site.
+        origin = request.headers.get("origin")
+        if ((origin and origin != f"{request.url.scheme}://{request.url.netloc}")
+                or request.headers.get("sec-fetch-site") in {"same-site", "cross-site"}):
+            raise ServiceError("visitor_origin_required", "Use the public demonstration on its own origin", 403)
+
+    def can_control(request, row):
+        if is_operator(request):
+            return True
+        owner = row.get("curated_owner_hash")
+        visitor = visitor_hash(request)
+        return bool(owner and visitor and hmac.compare_digest(owner, visitor))
+
+    def present(request, current, row, *, include_usage=True):
+        result = current.present(row, include_usage=include_usage)
+        if row["mode"] in CURATED_MODES:
+            result["can_control"] = can_control(request, row)
+        return result
+
+    def access_run(request, row, *, mutate=False):
         current, _, role, _ = scope(request)
-        if (row["mode"] == "live" or not current.settings.public_demo) and role == "anonymous":
+        if role == "anonymous" and (row["mode"] not in PUBLIC_MODES or not current.settings.public_demo):
             operator(request)
+        if mutate and row["mode"] in CURATED_MODES and role == "anonymous":
+            require_same_origin(request)
+            if not can_control(request, row):
+                raise ServiceError("visitor_owner_required", "Only the initiating visitor or operator can change this run", 403)
 
     @app.middleware("http")
     async def headers(request, call_next):
@@ -282,7 +349,10 @@ def create_app(service=None, *, load_project_env=True):
         return {"logged_out": True}
 
     @app.get("/api/health")
-    def health():
+    def health(request: Request, response: Response):
+        if (active.settings.public_demo and not request.headers.get("authorization")
+                and trusted_transport(request) and visitor_hash(request) is None):
+            issue_visitor_cookie(request, response)
         return {"status": "ok", "version": __version__, "model_configured": bool(active.settings.live_api_key),
                 "runtime_code_hash": runtime_code_hash(), "run_limits": active.settings.limits,
                 "model": active.settings.model, "operator_configured": bool(active.settings.admin_token),
@@ -291,8 +361,15 @@ def create_app(service=None, *, load_project_env=True):
                 "web_import_available": True, "byok_available": True, "session_ttl_seconds": members.ttl,
                 "member_limits": {"active_runs": 2, "total_runs": 20, "snapshots": 5},
                 "web_import_limits": {"max_files": 200, "max_file_bytes": 128 * 1024, "max_source_bytes": 2 * 1024 * 1024, "max_request_bytes": IMPORT_BODY_LIMIT},
-                "demo_mode": "scripted provider; actual container verifier required",
+                "demo_mode": "scripted provider by default; actual container verifier required",
+                "curated_demo": active.curated_availability(),
                 "scope": "public curated demo; operator-only bounded source-file previews and private snapshots; fixed tests; no archives, remote Git or shell"}
+
+    @app.get("/api/demo/stats")
+    def curated_stats():
+        if not active.settings.public_demo:
+            raise ServiceError("public_demo_disabled", "Public demo is disabled", 404)
+        return active.curated_stats()
 
     @app.get("/api/tasks")
     def tasks(request: Request):
@@ -339,15 +416,15 @@ def create_app(service=None, *, load_project_env=True):
             operator(request)
         rows = current.store.list_runs()
         if role == "anonymous":
-            rows = [row for row in rows if row["mode"] == "demo"]
-        return {"runs": [public_run(row) for row in rows]}
+            rows = [row for row in rows if row["mode"] in PUBLIC_MODES]
+        return {"runs": [present(request, current, row, include_usage=False) for row in rows]}
 
     @app.get("/api/runs/{run_id}")
     def run(run_id: str, request: Request):
         current, _, _, _ = scope(request)
         row = current.store.get_run(run_id)
         access_run(request, row)
-        return public_run(row)
+        return present(request, current, row)
 
     @app.get("/api/runs/{run_id}/events")
     def events(run_id: str, request: Request, after: int = 0):
@@ -362,7 +439,7 @@ def create_app(service=None, *, load_project_env=True):
         current, _, _, _ = scope(request)
         row = current.store.get_run(run_id)
         access_run(request, row)
-        return {"run": public_run(row), "events": current.store.events(run_id),
+        return {"run": present(request, current, row), "events": current.store.events(run_id),
                 "evidence_boundary": "scripted runtime checks and live model outcomes are separate; no claim of general repair accuracy"}
 
     @app.get("/api/runs/{run_id}/patch.diff", response_class=PlainTextResponse)
@@ -392,8 +469,23 @@ def create_app(service=None, *, load_project_env=True):
     def create(body: CreateRun, request: Request,
                idempotency_key: str = Header(alias="Idempotency-Key", min_length=8, max_length=128)):
         current, _, role, credential = scope(request)
+        if body.mode == "curated" and (role == "member" or not current.settings.public_demo):
+            raise ServiceError("curated_only", "Use a public built-in task for the sponsored demonstration", 403)
         if body.mode == "live" or body.task_id.startswith("project-") or not current.settings.public_demo:
             operator(request)
+        owner_hash = None
+        if body.mode == "curated" and role == "anonymous":
+            require_same_origin(request)
+            if not trusted_transport(request):
+                raise ServiceError("https_required", "Public model runs need HTTPS or local loopback", 400)
+            owner_hash = visitor_hash(request)
+            if owner_hash is None:
+                if request.query_params.get("visitor_cookie") == "1":
+                    raise ServiceError("visitor_cookie_required", "Allow this site's cookie to start a public model run", 428)
+                # Establish control before creating or billing. Repeating a lost handshake has no side effects.
+                response = RedirectResponse(request.url.path + "?visitor_cookie=1", status_code=307)
+                issue_visitor_cookie(request, response)
+                return response
         key = (role + ":" + (credential or "")) if role == "member" else request.client.host if request.client else "local"
         # A retry of an existing key does not consume another public start allowance.
         if not current.store.find_request(idempotency_key):
@@ -405,25 +497,27 @@ def create_app(service=None, *, load_project_env=True):
                 if len(queue) >= 6:
                     raise ServiceError("rate_limited", "Please wait before starting another run", 429)
                 queue.append(now)
-        return public_run(current.create(body.task_id, body.mode, idempotency_key, body.preflight_id, credential))
+        row = current.create(body.task_id, body.mode, idempotency_key, body.preflight_id, credential,
+                             demo_peer=request.client.host if request.client else None, visitor_hash=owner_hash)
+        return present(request, current, row)
 
     @app.post("/api/runs/{run_id}/approve")
     def approve(run_id: str, body: ApproveRun, request: Request):
         current, _, _, credential = scope(request)
-        access_run(request, current.store.get_run(run_id))
-        return public_run(current.approve(run_id, body.proposal_digest, body.expected_version))
+        access_run(request, current.store.get_run(run_id), mutate=True)
+        return present(request, current, current.approve(run_id, body.proposal_digest, body.expected_version))
 
     @app.post("/api/runs/{run_id}/cancel")
     def cancel(run_id: str, request: Request):
         current, _, _, credential = scope(request)
-        access_run(request, current.store.get_run(run_id))
-        return public_run(current.cancel(run_id))
+        access_run(request, current.store.get_run(run_id), mutate=True)
+        return present(request, current, current.cancel(run_id))
 
     @app.post("/api/runs/{run_id}/resume")
     def resume(run_id: str, body: ResumeRun, request: Request):
         current, _, _, credential = scope(request)
-        access_run(request, current.store.get_run(run_id))
-        return public_run(current.resume(run_id, body.expected_version, credential))
+        access_run(request, current.store.get_run(run_id), mutate=True)
+        return present(request, current, current.resume(run_id, body.expected_version, credential))
 
     web = ROOT / "web"
     app.mount("/assets", StaticFiles(directory=web), name="assets")

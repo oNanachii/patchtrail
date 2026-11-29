@@ -9,7 +9,7 @@ WorkingDirectory=/opt/patchtrail/current
 EnvironmentFile=%h/.config/patchtrail/patchtrail.env
 Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/opt/patchtrail/current/.venv/bin/python -m uvicorn patchtrail.api:create_app --factory --host 127.0.0.1 --port 3110 --workers 1 --no-access-log
+ExecStart=/opt/patchtrail/current/.venv/bin/python -m uvicorn patchtrail.api:create_app --factory --host 127.0.0.1 --port 3110 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=45

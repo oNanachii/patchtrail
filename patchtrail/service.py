@@ -11,14 +11,17 @@ from .config import Settings, runtime_code_hash
 from .resources import ResourcePool
 from .preflight import baseline, binding
 from .providers import ModelProvider, ProviderError, ScriptedProvider, create_provider, initial_messages
+from .demo_quota import PublicDemoIPQuota
 from .projects import ProjectCatalog
 from .sandbox import DockerRunner, SandboxUnavailable
-from .storage import Store, StoreConflict
+from .storage import CURATED_MODES, Store, StoreConflict, validate_replay
 from .tasks import get_task, list_tasks
 from .workspace import (WorkspaceError, apply_proposal, build_proposal, build_patch_bundle, prepare_workspace,
                         read_file, search_code, tree_hash)
 
 TERMINAL = {"succeeded", "failed", "cancelled"}
+SCRIPTED = {"demo", "curated_fallback"}
+PUBLIC_MODES = SCRIPTED | CURATED_MODES
 
 
 class ServiceError(RuntimeError):
@@ -37,6 +40,7 @@ class CheckUnconfirmed(RuntimeError):
 
 def public_run(row):
     result = copy.deepcopy(row)
+    result.pop("curated_owner_hash", None)
     checkpoint = result.get("checkpoint") or {}
     result["checkpoint"] = {key: checkpoint.get(key) for key in
                             ("calls", "steps", "usage", "elapsed_ms", "last_tool") if key in checkpoint}
@@ -46,7 +50,14 @@ def public_run(row):
         for file in result["proposal"].get("files", []):
             file.pop("content", None)
     result["private"] = row["task_id"].startswith("project-")
-    result["provider_label"] = (ScriptedProvider.label if row["mode"] == "demo" else
+    if row["mode"] in {"curated", "curated_fallback"}:
+        result["public_demo_kind"] = row["mode"]
+        result["mode"] = "demo" if row["mode"] == "curated_fallback" else "live"
+        if row["mode"] == "curated_fallback":
+            result["fallback_reason"] = row["limits"].get("fallback_reason", "unavailable")
+        elif row["state"] in {"failed", "interrupted"}:
+            result["scripted_alternative"] = {"task_id": row["task_id"], "mode": "demo"}
+    result["provider_label"] = (ScriptedProvider.label if row["mode"] in SCRIPTED else
                                 checkpoint.get("provider_label", "DeepSeek live model"))
     result["configured_model"] = checkpoint.get("configured_model")
     result["observed_models"] = sorted({m["reported_model"] for m in checkpoint.get("provider_metadata", [])
@@ -63,7 +74,7 @@ def _resource_serialized(operation):
 
 
 class RunService:
-    def __init__(self, settings: Settings, runner=None, provider: ModelProvider | None = None, dispatch=True, *, pool=None, member=False, credential_provider=None):
+    def __init__(self, settings: Settings, runner=None, provider: ModelProvider | None = None, dispatch=True, *, pool=None, member=False, credential_provider=None, billing=None, demo_limiter=None):
         self.settings = settings
         self.settings.data_dir = settings.data_dir.resolve()
         self.store = Store(settings.data_dir / "runs.sqlite3")
@@ -71,6 +82,8 @@ class RunService:
         self.runner = runner or DockerRunner(settings.container_binary, settings.container_image)
         self.provider = provider or create_provider(settings)
         self.demo_provider = ScriptedProvider()
+        self.billing = billing
+        self.demo_limiter = demo_limiter
         self.dispatch = dispatch
         self.pool = pool or ResourcePool()
         self.owns_pool = pool is None
@@ -92,7 +105,9 @@ class RunService:
                     self._fail(row["id"], "session_required", "Server restarted before dispatch; sign in and create a new run")
         if dispatch and not member:
             for row in self.store.list_runs(100):
-                if row["state"] == "queued":
+                if row["state"] == "queued" and row["mode"] == "curated":
+                    self._fail(row["id"], "public_restart", "Public model dispatch expired after restart")
+                elif row["state"] == "queued":
                     self._submit(row["id"], self.diagnose)
 
     def close(self):
@@ -165,20 +180,67 @@ class RunService:
             raise ServiceError("preflight_required", "Run a fresh failing baseline check before confirming a model call", 409)
         return copy.deepcopy(result)
 
-    @_resource_serialized
-    def create(self, task_id, mode, request_key, preflight_id=None, credential=None):
+    def curated_availability(self):
+        if not self.settings.public_demo or self.member:
+            return {"available": False, "reason": "public_demo_disabled"}
+        if self.billing is None and self.demo_limiter is None:
+            return {"available": False, "reason": "curated_demo_disabled"}
+        if self.demo_limiter is None:
+            return {"available": False, "reason": "daily_limiter_unavailable"}
+        if self.billing is None:
+            return {"available": False, "reason": "billing_unavailable"}
         try:
-            task = self.resolve_task(task_id)
+            status = self.billing.availability()
+            if status["available"] is True:
+                return {"available": True, "reason": None}
+            reason = status.get("reason")
+            public_reasons = {"model_unavailable", "unconfirmed_call", "budget_configuration_changed",
+                              "daily_budget_exhausted", "billing_unavailable"}
+            return {"available": False, "reason": reason if reason in public_reasons else "billing_unavailable"}
+        except Exception:
+            return {"available": False, "reason": "billing_unavailable"}
+
+    def curated_stats(self):
+        empty = {"real_runs": None, "passed_runs": None, "pass_rate": None, "usage": None}
+        if self.billing is None:
+            return empty
+        try:
+            billed = self.billing.billed_run_ids()
+            usage = self.billing.totals()
+            outcomes = self.store.curated_states()
+            runs = [state for run_id, state in outcomes if run_id in billed]
+            passed = runs.count("succeeded")
+            return {"real_runs": len(runs), "passed_runs": passed,
+                    "pass_rate": passed / len(runs) if runs else None, "usage": usage}
+        except Exception:
+            return empty
+
+    def present(self, row, *, include_usage=True):
+        result = public_run(row)
+        if include_usage and row["mode"] == "curated" and self.billing is not None:
+            try:
+                result["public_demo_usage"] = self.billing.totals(row["id"])
+            except Exception:
+                result["public_demo_usage"] = None
+        return result
+
+    @_resource_serialized
+    def create(self, task_id, mode, request_key, preflight_id=None, credential=None, *, demo_peer=None, visitor_hash=None):
+        if visitor_hash is not None and mode != "curated":
+            raise ValueError("Visitor ownership applies only to curated runs")
+        if mode not in {"demo", "live", "curated"}:
+            raise ServiceError("invalid_mode", "Unknown run mode")
+        try:
+            task = get_task(task_id) if mode == "curated" else self.resolve_task(task_id)
         except KeyError:
             raise ServiceError("unknown_task", "Unknown task", 404) from None
-        if mode not in {"demo", "live"}:
-            raise ServiceError("invalid_mode", "Mode must be demo or live")
+        if mode == "curated" and (self.member or not self.settings.public_demo or preflight_id or credential):
+            raise ServiceError("curated_only", "Choose a public built-in task with its own baseline", 403)
         if getattr(task, "private", False) and mode != "live":
             raise ServiceError("private_task_requires_live", "Imported project tasks require an authenticated live run")
         previous = self.store.find_request(request_key)
         if previous:
-            if (previous["task_id"], previous["mode"], previous["limits"]) != (task_id, mode, self.settings.limits):
-                raise StoreConflict("Idempotency key was already used for a different request")
+            validate_replay(previous, task_id, mode, self.settings.limits, visitor_hash)
             return previous
         receipt = None
         if mode == "live" and (self.member or preflight_id):
@@ -196,23 +258,37 @@ class RunService:
             raise ServiceError("sandbox_unavailable", "Container runner is unavailable; host execution is disabled", 503)
         # Single-process queue by design. Serialize capacity check and creation.
         with self.lock:
-            previous = self.store.find_request(request_key)
-            if previous:
-                if (previous["task_id"], previous["mode"], previous["limits"]) != (task_id, mode, self.settings.limits):
-                    raise StoreConflict("Idempotency key was already used for a different request")
-                return previous
             if self.member and (self.store.count_runs() >= 20 or self.store.count_runs(active=True) >= 2):
                 raise ServiceError("member_quota", "Member run quota reached (2 active, 20 total)", 429)
             if self.pool.active_runs() >= 6 or self.pool.pending >= self.pool.capacity:
                 raise ServiceError("queue_full", "The small preview queue is full", 429)
-            row = self.store.create_run(task_id, mode, request_key, self.settings.limits)
+            limits = self.settings.limits
+            ip_quota = None
+            if mode == "curated":
+                status = self.curated_availability()
+                reason = status["reason"]
+                if status["available"] and isinstance(self.demo_limiter, PublicDemoIPQuota):
+                    ip_quota = self.demo_limiter
+                elif status["available"]:
+                    try:
+                        if not demo_peer or self.demo_limiter(demo_peer) is not True:
+                            reason = "daily_ip_limit"
+                    except Exception:
+                        reason = "daily_limiter_unavailable"
+                if reason:
+                    mode = "curated_fallback"
+                    limits = {**limits, "fallback_reason": reason}
+            row = self.store.create_run(task_id, mode, request_key, limits, visitor_hash=visitor_hash,
+                                        ip_quota=ip_quota, demo_peer=demo_peer)
+            mode = row["mode"]
             if credential:
                 self.run_credentials[row["id"]] = credential
             if receipt:
                 self.run_preflights[row["id"]] = receipt
         if row["created"]:
             self.store.append_event(row["id"], "run_created", {"mode": mode,
-                "provider": self.demo_provider.label if mode == "demo" else self.settings.model,
+                "provider": (self.demo_provider.label if mode in SCRIPTED else
+                             "Public billed DeepSeek" if mode == "curated" else self.settings.model),
                 "runtime_code_hash": runtime_code_hash(),
                 "task_version": tree_hash(task.source_dir),
                 "project_id": getattr(task, "project_id", ""),
@@ -240,18 +316,20 @@ class RunService:
         row = self.store.get_run(run_id)
         try:
             row = self.store.transition(run_id, {"queued"}, "diagnosing", expected_version=row["version"])
-            task = self.resolve_task(row["task_id"])
+            task = (get_task(row["task_id"]) if row["mode"] in {"curated", "curated_fallback"}
+                    else self.resolve_task(row["task_id"]))
             workspace = prepare_workspace(self.settings.data_dir / "workspaces", run_id, task)
             cp = row["checkpoint"] or {"messages": initial_messages(task), "calls": 0, "steps": 0,
                                       "seen": [], "usage": {}, "elapsed_ms": 0}
-            cp.setdefault("configured_model", self.settings.model if row["mode"] == "live" else "scripted")
+            cp.setdefault("configured_model", "public-deepseek" if row["mode"] == "curated" else
+                          self.settings.model if row["mode"] == "live" else "scripted")
             cp.setdefault("provider_metadata", [])
             prior_elapsed = cp.get("elapsed_ms", 0)
             if cp.get("pending_model_request"):
                 self.store.append_event(run_id, "explicit_resume_after_unknown_model_outcome",
                                         {"previous_request": cp["pending_model_request"]})
                 cp.pop("pending_model_request", None)
-            if row["mode"] == "live":
+            if row["mode"] in {"live", "curated"}:
                 receipt = self.run_preflights.pop(run_id, None)
                 if receipt and (receipt["expires_at"] <= time.time() or receipt["binding"] != binding(self, task)):
                     raise ServiceError("preflight_required", "Baseline receipt expired or source changed", 409)
@@ -268,7 +346,14 @@ class RunService:
                 cp["baseline_check"] = receipt["check"]
                 cp["messages"].append({"role": "user", "content": "Application baseline check: " + json.dumps(receipt["check"])})
                 self._checkpoint(run_id, cp)
-            provider = self.demo_provider if row["mode"] == "demo" else self.provider
+            if row["mode"] == "curated":
+                status = self.curated_availability()
+                if not status["available"]:
+                    self._fail(run_id, status["reason"], "Public model unavailable; a separate scripted run is available")
+                    return
+                provider = self.billing.provider_for(run_id)
+            else:
+                provider = self.demo_provider if row["mode"] in SCRIPTED else self.provider
             cp.setdefault("provider_label", provider.label)
             while not self.closed:
                 if self.store.get_run(run_id)["state"] != "diagnosing":
@@ -387,7 +472,11 @@ class RunService:
                     self._checkpoint(run_id, cp)
                 except StoreConflict:
                     pass
-            self._fail(run_id, "model_error", str(exc))
+            if row["mode"] == "curated":
+                reason = self.curated_availability()["reason"] or "model_error"
+                self._fail(run_id, reason, "Public model call did not complete. Its billing record is retained; start a separate scripted demonstration.")
+            else:
+                self._fail(run_id, "model_error", str(exc))
         except (WorkspaceError, OSError, ValueError, KeyError, TypeError):
             self._fail(run_id, "runtime_error", "The task or runtime contract failed; inspect the recorded events")
 
@@ -404,7 +493,7 @@ class RunService:
         if name == "run_check":
             if args != {"check_id": "tests"}:
                 raise ValueError("Only the configured tests check is allowed")
-            if cp.get("baseline_check") and self.store.get_run(run_id)["mode"] == "live":
+            if cp.get("baseline_check") and self.store.get_run(run_id)["mode"] in {"live", "curated"}:
                 return cp["baseline_check"], None
             runner = self._runner_for(task, remaining)
             outcome = runner.run(workspace, task.check_command, run_id)
@@ -481,6 +570,8 @@ class RunService:
     @_resource_serialized
     def resume(self, run_id, expected_version, credential=None):
         row = self.store.get_run(run_id)
+        if row["mode"] == "curated" and not row["proposal"]:
+            raise ServiceError("public_resume_disabled", "Interrupted public model calls cannot be retried; choose a separate scripted demonstration", 409)
         if self.dispatch and self.pool.pending >= self.pool.capacity:
             raise ServiceError("queue_full", "The shared execution queue is full", 429)
         if credential:

@@ -15,6 +15,10 @@ Build a controlled repository debugging and patch-verification workbench for Age
 - Reference upstream designs honestly. Do not copy upstream code without attribution and the applicable license. Do not reuse upstream benchmark scores.
 - Keep scope small: one agent, SQLite, a bounded tool loop, immutable task fixtures, run events, patch approval and deterministic verification. No speculative multi-agent framework or vector database.
 
+## 2026-11-16 curated public demonstration amendment
+
+The owner authorized development of an explicitly selected, platform-funded demonstration on the three built-in tasks. The service must run the fixed baseline before the first model request, enforce a daily spend cap and a daily per-IP allowance, preserve the exact digest and workspace-version approval, and share the single-worker bounded queue. Scripted mode remains the default. On 2026-11-28 the owner delegated the daily IP limiter implementation to Codex to finish the public demo. An absent limiter or billing configuration selects a visibly scripted run. Imported projects, member BYOK data and operator credentials stay outside this public path. Deployment and enabling actual paid calls require separate authorization.
+
 ## Ownership during this turn
 
 - Root: service/providers/API/web/deployment/docs/integration.

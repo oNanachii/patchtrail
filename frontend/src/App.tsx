@@ -12,9 +12,10 @@ import { createAuthEpoch, obsoleteAuthError } from "./lib/authEpoch.js";
 import { createCatalogGeneration } from "./lib/importState.js";
 import { connectInvitation, isSecureCredentialOrigin, sessionScope, validSession } from "./lib/sessionState.js";
 import { createPendingRegistry, submitCreate } from "./lib/createGuard.js";
+import { formatDemoCost } from "./lib/demoLabels";
 import { formatClock } from "./lib/format.js";
 import { describeError, stateLabel, TERMINAL, WORKING } from "./lib/labels.js";
-import type { Health, Run, RunEvent, Task, TokenStatus, SessionInfo } from "./types";
+import type { DemoStats, Health, Run, RunEvent, Task, TokenStatus, SessionInfo } from "./types";
 
 type Described = ReturnType<typeof describeError> & { network?: boolean };
 
@@ -74,13 +75,19 @@ export function App() {
   }, []);
 
   const [health, setHealth] = useState<Health | null>(null);
+  const [demoStats, setDemoStats] = useState<DemoStats | null>(null);
   const refreshHealth = usePoll(async (signal) => {
     try {
-      setHealth(await request("/api/health", { signal }));
+      const state: Health = await request("/api/health", { signal });
+      setHealth(state);
+      if (state.public_demo && state.curated_demo) {
+        const stats = await anonymousRequest("/api/demo/stats", { signal });
+        if (!signal.aborted) setDemoStats(stats);
+      } else setDemoStats(null);
     } catch {
-      // Connection state already reflects network failures.
+      if (!signal.aborted) setDemoStats(null);
     }
-  }, 20000, [request]);
+  }, 20000, [request, anonymousRequest]);
 
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const taskCatalogGeneration = useRef(createCatalogGeneration());
@@ -289,7 +296,7 @@ export function App() {
   useEffect(() => { setPendingRecord({scope:pendingScope,value:store.get()}); }, [store,pendingScope]);
   const [creating, setCreating] = useState(false);
   const [createFailure, setCreateFailure] = useState<CreateFailure | null>(null);
-  const start = async (selection: { task_id: string; mode: "demo" | "live"; preflight_id?: string }) => {
+  const start = async (selection: { task_id: string; mode: "demo" | "live" | "curated"; preflight_id?: string }) => {
     if (creating || tokenRef.current && !session) return;
     const ticket = authEpoch.current.capture();
     setCreating(true);
@@ -459,6 +466,11 @@ export function App() {
             tokenStatus={tokenStatus} session={session} pending={pending} busy={creating} failure={createFailure} onStart={start}
             onOperator={() => setOperatorOpen(true)} request={request} credentialEpoch={authEpoch.current.capture()} isCredentialCurrent={(epoch) => authEpoch.current.isCurrent(epoch)} onImported={importedTask}
             operatorCheck={operatorCheck} onVerifyOperator={() => { void verifyOperator(); }} />
+          {demoStats?.usage && demoStats.real_runs !== null && <section className="panel" aria-label="公开模型演示累计用量">
+            <h2 className="panel-title">公开模型演示记录</h2>
+            <p>{demoStats.real_runs} 次运行 · {demoStats.passed_runs} 次通过测试{demoStats.pass_rate != null && `（${(100 * demoStats.pass_rate).toFixed(1)}%）`}</p>
+            <p className="small muted">{demoStats.usage.calls} 次模型请求 · 已确认用量估价 {formatDemoCost(demoStats.usage.estimated_yuan)}{demoStats.usage.unknown_calls > 0 && ` · ${demoStats.usage.unknown_calls} 次待核对`}</p>
+          </section>}
           <RunList runs={runs && detail.run ? runs.map((run) => run.id === detail.run!.id && detail.run!.version > run.version ? detail.run! : run) : runs} error={runsError} tasks={tasks} selectedId={selectedId} onSelect={chooseRun}
             tokenStatus={tokenStatus} publicDemo={health?.public_demo} now={now} onOperator={() => setOperatorOpen(true)} />
         </aside>
@@ -470,7 +482,7 @@ export function App() {
             </button>
           )}
           {!selectedId ? <Overview onDemo={() => { const demo = tasks?.find((task) => !task.private); if (demo) void start({task_id:demo.id,mode:"demo"}); }} demoDisabled={creating || Boolean(pending) || !tasks?.some((task) => !task.private) || !health?.container_available || health?.public_demo === false} onConnect={() => setOperatorOpen(true)} /> : detail.run ? (
-            <RunDetail run={detail.run} events={detail.events} error={detail.error} tasks={tasks} health={health}
+            <RunDetail onScripted={(creating || pending || token) ? undefined : start} run={detail.run} events={detail.events} error={detail.error} tasks={tasks} health={health}
               now={now} actions={actions} focusKey={focusKey} />
           ) : detail.error ? (
             <DetailError error={detail.error} id={selectedId} onOperator={() => setOperatorOpen(true)} onRetry={refreshDetail} />
@@ -540,7 +552,7 @@ function Overview({onDemo,demoDisabled,onConnect}: {onDemo:()=>void;demoDisabled
         <h2>适合什么任务</h2>
         <p>带有可复现失败测试的小型 Python 项目，使用标准库或固定 pytest 环境。最多200个文本文件、2 MiB、3个可修改源码文件；不自动安装依赖或拉取远程仓库。</p>
         <ul>
-          <li>邀请制成员独立保存项目与记录；平台不收费，真实调用费用由你的模型服务账户承担。</li>
+          <li>成员的私有项目使用自己的模型账户。公开模型演示使用本站的每日预算。</li>
           <li>连接、导入和预检不调用模型。退出或过期后停止新模型请求，已发出的请求仍可能完成并计费。</li>
           <li>结果只覆盖选定的固定测试；脚本演示、真实模型效果和人工验收分别记录。</li>
         </ul>

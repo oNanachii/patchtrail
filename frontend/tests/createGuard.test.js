@@ -193,3 +193,22 @@ test("current credential failures stay actionable rather than being swallowed", 
   const failure = new ApiError({ status: 401, code: "operator_required", message: "current credential denied" });
   await assert.rejects(epoch.guard(epoch.capture(), async () => { throw failure; }), (error) => error === failure);
 });
+
+test("reloading retains the exact curated request even when its response was lost", async () => {
+  const storage = memoryStorage();
+  const selection = {task_id: "quantity-shortfall", mode: "curated"};
+  const pending = {key: "visitor-checked-key", body: selection};
+  pendingStore(storage, "public").set(pending);
+  const restored = pendingStore(storage, "public");
+  assert.deepEqual(restored.get(), pending);
+  let sent;
+  const {run} = await submitCreate({
+    store: restored, selection,
+    newKey: () => { throw new Error("created another key"); },
+    request: async (_url, options) => { sent = options; return RUN; },
+  });
+  assert.deepEqual(sent.body, selection);
+  assert.equal(sent.headers["Idempotency-Key"], pending.key);
+  assert.equal(run.mode, "demo"); // The server may have admitted a scripted fallback.
+  assert.equal(restored.get(), null);
+});

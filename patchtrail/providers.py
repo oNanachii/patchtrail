@@ -197,6 +197,10 @@ class OpenAICompatibleProvider:
             raise
         except (httpx.HTTPError, TimeoutError, ValueError, RecursionError):
             raise ProviderError(f"{self.provider_name} response could not be confirmed; inspect the run before retrying", uncertain=True) from None
+        return self.parse_completion(body, api_key)
+
+    def parse_completion(self, body, api_key):
+        """Parse a redacted response from either the direct or the metered transport."""
         try:
             if not isinstance(body, dict):
                 raise ValueError("invalid body")
