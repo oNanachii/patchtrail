@@ -1,0 +1,120 @@
+{
+  "deployed_code_commit": "9bbeb8cdfc16e49d4cf4b030eeca8afc261092da",
+  "release_date_local": "2026-11-28",
+  "timezone": "America/Los_Angeles",
+  "site": "https://patchtrail.madokanun.top",
+  "public_run_url": "https://patchtrail.madokanun.top/#run=fb07937b2eba4272b2052379d0337604",
+  "runtime_sha256": "f71c6b9b345b5ae683275d09086d9ed54951fcd35c27cf61adcdd66958555314",
+  "public_page_and_static_asset_sha256": {
+    "THIRD_PARTY_LICENSES.txt": "c046a5026b5cae8442bb57b702c86b23b7ec0c57525cda1f1675d1d59790b148",
+    "favicon.svg": "3401254a79b18aac3bb6a0390e68c603fde191ebfd87d3f253ce170fa73dbe26",
+    "import_manifest.example.json": "996b5033425147a41a9bfa1bff18318f2e88dd6e2a06068da4e73c89db063543",
+    "index-D59vHyYO.css": "51db3d898130b95680fcc9419b3e987d95151532db18a6b6a5cb2dd92724ce05",
+    "index-s_EI7NHz.js": "a98a0fd4d3215d7ddeba92ddaf6932d02d730c1bc27f13478ccd4c183fcac477",
+    "index.html": "f5e1c04bd6ac259259bba6c9fd41add4396eb8b286a335ed58ca2db9460d8831",
+    "jetbrains-mono-cyrillic-ext-wght-normal-EocZY2iu.woff2": "593ccd6fe36e299e151aeae4521be9bfe83ac487d96d7cdb44f50be4a04041c7",
+    "jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a",
+    "jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109",
+    "jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+    "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+    "jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2"
+  },
+  "serving_verified": {
+    "trusted_https": true,
+    "curated_available": true,
+    "container_available": true,
+    "api_cache_control": "no-store"
+  },
+  "operator_settings_verified_in_serving_process": {
+    "curated_enabled": true,
+    "daily_cap_cny": 2,
+    "billing_day": "UTC",
+    "max_model_starts_per_ip": 2,
+    "ip_window_hours": 24
+  },
+  "run": {
+    "id": "fb07937b2eba4272b2052379d0337604",
+    "task": "quantity-shortfall",
+    "started": "2026-11-29T06:06:04.417137+00:00",
+    "finished": "2026-11-29T06:07:10.117823+00:00",
+    "completed_local": "2026-11-28T22:07:10.117823-08:00",
+    "kind": "curated",
+    "observed_models": [
+      "deepseek-flash"
+    ],
+    "states": [
+      "diagnosing",
+      "awaiting_approval",
+      "verifying",
+      "succeeded"
+    ],
+    "stop_reason": "verifier_passed",
+    "baseline": {
+      "runner": "podman",
+      "complete": true,
+      "passed": false,
+      "exit_code": 1,
+      "tests_run": 4,
+      "timed_out": false,
+      "truncated": false,
+      "failed_tests": 2,
+      "skipped_tests": 0
+    },
+    "verification": {
+      "runner": "podman",
+      "complete": true,
+      "passed": true,
+      "exit_code": 0,
+      "tests_run": 4,
+      "timed_out": false,
+      "truncated": false,
+      "failed_tests": 0,
+      "skipped_tests": 0
+    },
+    "approval_actor": "Codex reviewed the diff and approved it in the initiating public browser on behalf of the site owner",
+    "proposal_digest": "81e089894b5170c34092060529017980db40270fdf7e2849ffa120c50fafd7b0",
+    "approved_version": 8,
+    "changed_file": "src/quantities.py",
+    "downloaded_replacement_sha256": "18975a2307bfb228f717d3695635b6bc9adf0354251538e5c96a16eefdd42be3",
+    "public_demo_usage": {
+      "calls": 2,
+      "confirmed_calls": 2,
+      "pending_calls": 0,
+      "unknown_calls": 0,
+      "total_tokens": 4805,
+      "estimated_yuan": 0.00359164
+    }
+  },
+  "receipt_reconciliation": {
+    "utc_ledger_day": "2026-11-29",
+    "confirmed_run_cost_cny": 0.00359164,
+    "cost_basis": "confirmed model token usage at the published tariff; no separate invoice reconciliation",
+    "daily_conservative_liability_cny_at_check": 0.00718328,
+    "unresolved_reservation_cny_at_check": 0,
+    "visitor_model_starts_at_check": 1
+  },
+  "totals_observed_after_test": {
+    "real_runs": 1,
+    "passed_runs": 1,
+    "pass_rate": 1.0,
+    "usage": {
+      "calls": 2,
+      "confirmed_calls": 2,
+      "pending_calls": 0,
+      "unknown_calls": 0,
+      "total_tokens": 4805,
+      "estimated_yuan": 0.00359164
+    }
+  },
+  "pre_cutover": {
+    "candidate_unittest_profile_passed": 4,
+    "candidate_pytest_profile_passed": 2,
+    "model_calls_for_candidate_checks": 0,
+    "backup_database_quick_check": "passed"
+  },
+  "browser": {
+    "anonymous_session": true,
+    "console_errors": 0,
+    "screenshot": "browser/public-model-live/live-20261128.png"
+  }
+}
