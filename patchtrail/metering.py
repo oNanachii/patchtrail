@@ -118,6 +118,37 @@ def _usage(body):
     return clean
 
 
+def _ledger_lock_path(path):
+    return path.with_suffix(path.suffix + ".lock")
+
+
+def read_meter_activity(path):
+    """Read an atomic snapshot and see whether this day's writer is still sending.
+
+    Demo dispatch holds its global lock before opening a meter. Only that writer
+    uses this day's exclusive ledger lock. A shared probe never delays readers
+    behind the HTTP request and never takes the global dispatch lock.
+    """
+    ledger = json.loads(path.read_bytes())
+    calls = ledger["calls"]
+    if not calls or calls[-1]["status"] != "pending":
+        return ledger, False
+    try:
+        lock = _ledger_lock_path(path).open("rb")
+    except FileNotFoundError:
+        return ledger, False
+    with lock:
+        try:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sending = True
+        else:
+            sending = False
+        # The call may have settled between the first read and the lock probe.
+        # If we acquired a shared lock, no writer can change this second snapshot.
+        return json.loads(path.read_bytes()), sending
+
+
 class Meter:
     def __init__(self, path: Path, api_key: str, model="deepseek-flash", cap_yuan=8, *,
                  transport=None, maximum_cap_yuan=8, record_content=True):
@@ -144,7 +175,7 @@ class Meter:
 
     @contextmanager
     def _lock(self):
-        lock = self.path.with_suffix(self.path.suffix + ".lock")
+        lock = _ledger_lock_path(self.path)
         with lock.open("a+b") as stream:
             fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
             try:

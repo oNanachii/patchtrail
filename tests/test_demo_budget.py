@@ -7,7 +7,7 @@ import unittest
 import httpx
 
 from patchtrail.demo_budget import DemoBilling
-from patchtrail.metering import CapExceeded, MeterStopped
+from patchtrail.metering import CapExceeded, MeterStopped, estimate_request
 from patchtrail.providers import ProviderError
 from patchtrail.tasks import get_task, list_tasks
 
@@ -76,6 +76,54 @@ class DemoBudgetTests(unittest.TestCase):
         self.send(self.billing(), run="b")
         self.assertEqual(self.calls, 2)
         self.assertEqual(bill.totals()["unknown_calls"], 1)
+
+    def test_active_full_reservation_is_pending_but_can_queue(self):
+        payload = self.billing().provider_for("a" * 32).build_payload(self.messages)
+        cap = estimate_request(payload)["reservation_peak_yuan"]
+        observer = self.billing(cap=cap)
+
+        def observe(request):
+            self.assertTrue(observer.availability()["available"])
+            usage = observer.totals()
+            self.assertEqual((usage["confirmed_calls"], usage["pending_calls"], usage["unknown_calls"]), (0, 1, 0))
+            with self.assertRaisesRegex(ProviderError, "in progress"):
+                self.send(observer, run="b")
+            return self.response(request)
+
+        self.send(self.billing(handler=observe, cap=cap))
+        self.assertEqual(self.calls, 1)
+        self.assertEqual(observer.totals()["pending_calls"], 0)
+
+    def test_abandoned_pending_is_unknown_even_while_a_new_day_has_a_live_sender(self):
+        class SimulatedProcessExit(BaseException):
+            pass
+
+        def terminate(request):
+            self.calls += 1
+            raise SimulatedProcessExit()
+
+        with self.assertRaises(SimulatedProcessExit):
+            self.send(self.billing(handler=terminate))
+        self.assertEqual(json.loads(next(self.root.glob("*.json")).read_bytes())["calls"][0]["status"], "pending")
+        observer = self.billing()
+        self.assertEqual(observer.availability()["reason"], "unconfirmed_call")
+        self.assertEqual((observer.totals()["pending_calls"], observer.totals()["unknown_calls"]), (0, 1))
+        with self.assertRaises(MeterStopped):
+            self.send(observer, run="b")
+        self.day += timedelta(days=1)
+        self.assertTrue(observer.availability()["available"])
+
+        def next_day(request):
+            stats = observer.totals()
+            self.assertEqual((stats["calls"], stats["pending_calls"], stats["unknown_calls"]), (2, 1, 1))
+            self.assertEqual(observer.totals("a" * 32)["unknown_calls"], 1)
+            self.assertEqual(observer.totals("b" * 32)["pending_calls"], 1)
+            return self.response(request)
+
+        self.send(self.billing(handler=next_day), run="b")
+        with self.assertRaises(MeterStopped):
+            self.send(observer, call=2)
+        self.assertEqual(self.calls, 2)
 
     def test_over_cap_and_concurrent_calls_do_not_reach_the_network(self):
         too_small = self.billing(cap=0.000001)
